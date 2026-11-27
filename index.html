@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Gol Arena 27</title>
+<title>Futbol Zevki</title>
 <meta name="theme-color" content="#0b2b1d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="Gol Arena 27: tarayıcıda oynanan 3D mobil futbol oyunu. Hızlı maç, turnuva, teknik direktör ve oyuncu kariyeri, 32 takım.">
+<meta name="description" content="Futbol Zevki: tarayıcıda oynanan 3D mobil futbol oyunu. Hızlı maç, turnuva, teknik direktör ve oyuncu kariyeri, 32 takım.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2b1d'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23fff'/%3E%3Cpath d='M32 22l9 7-3 10H26l-3-10z' fill='%23111'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;600&display=swap" rel="stylesheet">
@@ -187,7 +187,7 @@ button:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
 </div>
 
 <div id="menu" class="scr on"><div class="mw">
-  <h1>GOL ARENA <b>27</b></h1>
+  <h1>FUTBOL <b>ZEVKİ</b></h1>
   <div class="modes">
     <button class="mode" data-go="quick"><i class="ic"></i><b>Hızlı Maç</b><span>32 takımdan seç, hemen oyna</span></button>
     <button class="mode" data-go="cup"><i class="ic"></i><b>Turnuva</b><span>Dünya Kupası ya da Şampiyonlar Kupası</span></button>
@@ -910,7 +910,7 @@ function init3D(){
  const cg=new THREE.BufferGeometry();cg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));cg.setAttribute('color',new THREE.Float32BufferAttribute(new Array(pos.length).fill(.5),3));
  G3.crowd=new THREE.Points(cg,new THREE.PointsMaterial({size:5,vertexColors:true}));SC.add(G3.crowd);
  // ad boards
- const at=tex(512,32,(g,w,h)=>{g.fillStyle='#ff4d3d';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='800 22px "Saira Condensed",sans-serif';g.textBaseline='middle';for(let x=8;x<w;x+=170)g.fillText('GOL ARENA 27',x,h/2+1)});at.wrapS=THREE.RepeatWrapping;
+ const at=tex(512,32,(g,w,h)=>{g.fillStyle='#ff4d3d';g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='800 22px "Saira Condensed",sans-serif';g.textBaseline='middle';for(let x=8;x<w;x+=170)g.fillText('FUTBOL ZEVKİ',x,h/2+1)});at.wrapS=THREE.RepeatWrapping;
  const bd=(len,x,z,ry)=>{const t=at.clone();t.needsUpdate=true;t.repeat.set(len/260,1);const m=new THREE.Mesh(new THREE.PlaneGeometry(len,8),new THREE.MeshBasicMaterial({map:t}));m.position.set(x,4,z);m.rotation.y=ry;SC.add(m)};
  bd(W+120,0,-(H/2+52),0);bd(H+100,-(W/2+52),0,Math.PI/2);bd(H+100,W/2+52,0,-Math.PI/2);
  // floodlights

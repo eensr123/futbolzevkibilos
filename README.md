@@ -1,5 +1,5 @@
-# Gol Arena 27
+# Futbol Zevki
 
-Tarayıcıda oynanan 3D futbol oyunu: hızlı maç, teknik direktör ve oyuncu kariyeri.
+Tarayıcıda oynanan 3D futbol oyunu: hızlı maç, turnuva, teknik direktör ve oyuncu kariyeri, takım editörü.
 
-Oyna: https://eensr123.github.io/gol-arena/
+Oyna: https://eensr123.github.io/futbolzevkibilos/
