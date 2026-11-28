@@ -485,7 +485,7 @@ const FK=Object.keys(FORMS),ROLE={KL:'Kaleci',DF:'Defans',OS:'Orta saha',FV:'For
 const DIFF=[{os:.86,st:.7,err:72,gk:.6,th:.55,sk:.08,sl:.25},{os:.94,st:1.1,err:52,gk:.72,th:.36,sk:.18,sl:.45},{os:1.03,st:1.7,err:32,gk:.84,th:.22,sk:.3,sl:.7}];
 const set={h:0,a:1,diff:1,dur:360,spd:.8,com:2,gfx:1,rep:1,vib:1};
 let S=null,C=null,K=null,ED={},paused=false,dpr=1,msgT=0,LASTM=null,TAB='mac',NC={mode:'mgr',team:0,pos:'FV'},HUBMSG='',SEL=null,ETEAM=0,PK=null,FIRST=true,SUBSEL={on:null,off:null};
-const inp={jx:0,jy:0,sh:false,shD:false,shU:false,pd:false,pT0:0,psE:null,sp:false,skE:false,plE:false};
+const inp={jx:0,jy:0,sh:false,shD:false,shU:false,pd:false,pT0:0,psE:null,sp:false,skE:false,plE:false,prH:false};
 
 /* ---------- storage + ratings ---------- */
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -895,6 +895,7 @@ const COML={
  pass:['{a} pası verdi, top şimdi {c} ayağında.','{a} ile {c} arasında güzel paslaşma.','{a} topu {c} için bıraktı.','Kısa pas, top {c} ayağında.','{a} buldu, {c} devam ediyor.'],
  thru:['{a} ara pası denedi, {c} topla buluştu!','Harika bir ara pas! {c} boşa çıktı!','{a} savunmanın arkasına attı, {c} yakaladı!'],
  long:['{a} uzun oynadı, {c} kontrol ediyor.','Havadan uzun top, {c} topla buluştu.'],
+ press:['{a} baskıya çıkıyor!','Yoğun pres, {a} rakibin üstüne gidiyor.','{a} alan daraltıyor, rakibe nefes aldırmıyor.'],
  steal:['{a} topu kaptı! {b} kontra atağa çıkabilir.','Araya giren {a}, top el değiştirdi.','{a} müdahale etti, top artık {b} takımında.','Güzel top kapma, {a}!'],
  gk:['Top kaleci {a} kucağında.','{a} topu güvenle aldı.'],
  skill:['{a} çalımı attı!','{a} rakibini geçiyor, ne hareket!','Ayak oyunları {a}, gösteri yapıyor!'],
@@ -910,13 +911,13 @@ const COML={
  fact:['{a}, {r} güç puanıyla sahadaki en etkili isimlerden.','{b} kadrosunda dikkat çeken isim {a}, güç puanı {r}.'],
  form:['{b} bugün {f} dizilişiyle sahada.','{b} sahaya {f} düzeniyle çıktı.'],
  crowd:['Tribünler coşkulu, müthiş bir atmosfer var.','Seyirciler takımlarını destekliyor, stat yıkılıyor.','Futbolun güzelliğini izliyoruz.']};
-const LV={gk:2,replay:3,kick:3,kick2:3,goal:3,end:3,half:3,pen:3,save:2.5,shot:2,miss:2.5,chip:2,head:2,foul:2,yellow:2,corner:2,fk:2,sub:2,thru:2,steal:2,skill:2,danger:2};
+const LV={press:2,gk:2,replay:3,kick:3,kick2:3,goal:3,end:3,half:3,pen:3,save:2.5,shot:2,miss:2.5,chip:2,head:2,foul:2,yellow:2,corner:2,fk:2,sub:2,thru:2,steal:2,skill:2,danger:2};
 let COMT=0,COMLAST=0,COMEND=0,COMLV=0,COMBUSY=0,TRV=null,COMK='',COMPREV={};
 const scl=()=>`${S.tm[0].a} ${S.score[0]} - ${S.score[1]} ${S.tm[1].a}`;
 function trVoice(){if(TRV)return TRV;const v=speechSynthesis.getVoices().filter(x=>/^tr/i.test(x.lang));TRV=v.find(x=>/natural|online|neural|google|yelda/i.test(x.name))||v[0]||null;return TRV}
 /* ---------- 4D: phone vibration + camera kick on big moments ---------- */
 const haptic=p=>{try{if(set.vib&&navigator.vibrate)navigator.vibrate(p)}catch(e){}};
-const FX4={goal:[[90,50,140,50,260],.6],save:[35,.3],shot:[18,.12],head:[18,.1],foul:[45,.2],yellow:[[40,40,40],.15],pen:[[60,40,60],.2],steal:[12,0],gk:[14,.1],end:[[200,80,200],0],half:[120,0],kick:[30,0],corner:[15,0],chip:[15,.1]};
+const FX4={goal:[[90,50,140,50,260],.6],save:[35,.3],shot:[18,.12],head:[18,.1],foul:[45,.2],yellow:[[40,40,40],.15],pen:[[60,40,60],.2],steal:[12,0],press:[10,0],gk:[14,.1],end:[[200,80,200],0],half:[120,0],kick:[30,0],corner:[15,0],chip:[15,.1]};
 function fx4d(k){const f=FX4[k];if(!f)return;haptic(f[0]);if(f[1]&&typeof G3!=='undefined')G3.shake=Math.max(G3.shake||0,f[1])}
 function com(k,a,b,c,x){fx4d(k);if(!S||!set.com||!COML[k])return;const now=performance.now(),lv=LV[k]||1,speak=set.com===2&&window.speechSynthesis,busy=speak?speechSynthesis.speaking||speechSynthesis.pending:now<COMBUSY;
  if(busy&&lv<=COMLV&&lv<3)return;if(busy&&lv<2)return;
@@ -1229,8 +1230,11 @@ function step(dt,rdt){
  const h=S.ctrl,own=b.o===h,jx=S.mjx,jy=S.mjy,jm=Math.hypot(jx,jy),hs=stf(h);
  if(h.sl<=0&&h.sk<=0){const sp=(inp.sp&&h.st>.2?SPR:RUN)*h.spd*hs*(own?.9:1);
   if(!b.o&&b.tg===h){const ip=icpt(h),dx=ip.x-h.x,dy=ip.y-h.y,d=Math.hypot(dx,dy),as=SPR*.85*h.spd*hs*Math.min(1,d/30);h.tvx=(d>3?dx/d*as:0)+jx*sp*.3;h.tvy=(d>3?dy/d*as:0)+jy*sp*.3}
-  else{h.tvx=jx*sp;h.tvy=jy*sp}}
- if(inp.skE){if(own){if(h.skc<=0)skill(h,jx,jy)}else{S.press=2.4;tip('PRES: iki oyuncu baskı yapıyor',1.2)}}
+  else{h.tvx=jx*sp;h.tvy=jy*sp}
+  /* PRES: while held (or for a few seconds after a tap) the controlled player sprints at the ball carrier on his own */
+  const prs=(S.press>0||inp.prH)&&b.o&&b.o.t!==h.t&&b.o.role!=='KL';
+  if(prs&&jm<.25&&!own){const o=b.o,tx=o.x+o.vx*.22,ty=o.y+o.vy*.22,dx=tx-h.x,dy=ty-h.y,d=Math.hypot(dx,dy)||1,ps=(h.st>.2?SPR:RUN)*h.spd*hs*(d<26?.7:1);h.tvx=dx/d*ps;h.tvy=dy/d*ps}}
+ if(inp.skE){if(own){if(h.skc<=0)skill(h,jx,jy)}else{S.press=3.5;msg('PRES','',.6);com('press',h.name)}}
  if(inp.plE&&own&&S.chg<0){const a_=Math.abs(jy)>.2?jy:(h.y<H/2?.75:-.75);wind(h,()=>finesse(h,a_));inp.shD=false}
  if(inp.shD){if(own){S.chg=0;S.cht=inp.sp?'c':'n'}else if(h.sl<=0)slide(h,jm>.2?jx:h.fx,jm>.2?jy:h.fy)}
  if(S.chg>=0){if(!own)S.chg=-1;else{S.chg=Math.min(1,S.chg+rdt/.85);if(inp.shU||!inp.sh){const aim=Math.abs(jy)>.2?jy:(h.y<H/2?.75:-.75);
@@ -1257,7 +1261,7 @@ function step(dt,rdt){
  if(b.o){const o=b.o;S.poss[o.t]+=dt;
   for(const p of S.P){if(p.t===o.t)continue;const d=dist(p,b);
    if(p.sl>0&&d<20){p.sl=0;if(Math.random()<(o.sk>0?.3:.7)){o.cd=.6;give(p);snd('kick',.5)}else if(dist(p,o)<24&&Math.random()<.7){foul(p,o);return}break}
-   if(o.sk<=0&&d<(p.role==='KL'?24:15)&&p.cd<=0&&o.role!=='KL'){const r=(p.role==='KL'?4:p.t?D.st:(p===h?2.4:1.5))*(1+(p.ov-o.ov)*.02);if(Math.random()<r*dt){o.cd=.6;give(p);break}}}}
+   if(o.sk<=0&&d<(p.role==='KL'?24:p.t===0&&(S.press>0||inp.prH)&&(p===h||p===S.ch2)?19:15)&&p.cd<=0&&o.role!=='KL'){const pz=p.t===0&&(S.press>0||inp.prH)&&(p===h||p===S.ch2)?2.2:1,r=(p.role==='KL'?4:p.t?D.st:(p===h?2.4:1.5))*pz*(1+(p.ov-o.ov)*.02);if(Math.random()<r*dt){o.cd=.6;give(p);break}}}}
  else if(b.z<BAR+8&&!b.pen){
   let done=false;const fast=b.shot&&Math.hypot(b.vx,b.vy)>330;
   if(b.z>=13&&b.z<40)for(const p of S.P){if(p.cd>0||p.role==='KL'||(fast&&p.t===S.last))continue;if(dist(p,b)<16){const near=Math.hypot((p.t?0:W)-p.x,H/2-p.y)<300;if(p.t===S.last&&!(b.cross&&near))give(p);else header(p);done=true;break}}
@@ -1688,8 +1692,8 @@ const K_={},bS=$('#bShoot'),bP=$('#bPass'),bR=$('#bSpr'),bK=$('#bSk'),jb=$('#jb'
 let jid=null,j0x=0,j0y=0;
 function passUp(){if(!inp.pd)return;inp.pd=false;const d=performance.now()-inp.pT0;inp.psE=inp.sp?'l':d>280?'t':'p'}
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(k===' '||k.startsWith('Arrow'))e.preventDefault();if(e.repeat)return;K_[k]=true;
- if(k===' '){inp.sh=true;inp.shD=true}if(k==='j'){inp.pd=true;inp.pT0=performance.now()}if(k==='l')inp.psE='l';if(k==='k')inp.skE=true;if(k==='e')inp.plE=true;if(k==='c'&&S)$('#bCam').click();if(k==='v'&&S)$('#bBack').click();if(k==='Shift')inp.sp=true;if(k==='Escape'&&S&&!S.over){paused=!paused;show('#pz',paused)}});
-addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;K_[k]=false;if(k===' '){inp.sh=false;inp.shU=true}if(k==='j')passUp();if(k==='Shift')inp.sp=false});
+ if(k===' '){inp.sh=true;inp.shD=true}if(k==='j'){inp.pd=true;inp.pT0=performance.now()}if(k==='l')inp.psE='l';if(k==='k'){inp.skE=true;inp.prH=true}if(k==='e')inp.plE=true;if(k==='c'&&S)$('#bCam').click();if(k==='v'&&S)$('#bBack').click();if(k==='Shift')inp.sp=true;if(k==='Escape'&&S&&!S.over){paused=!paused;show('#pz',paused)}});
+addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;K_[k]=false;if(k===' '){inp.sh=false;inp.shU=true}if(k==='j')passUp();if(k==='Shift')inp.sp=false;if(k==='k')inp.prH=false});
 function jset(x,y){jb.style.left=x+'px';jb.style.top=y+'px'}
 function toL(e){return ROT?{x:e.clientY,y:innerWidth-e.clientX-70}:{x:e.clientX,y:e.clientY-70}}
 jz.addEventListener('pointerdown',e=>{if(jid!==null)return;jid=e.pointerId;jz.setPointerCapture(jid);const q=toL(e);j0x=q.x;j0y=q.y;jset(j0x,j0y);jk.style.transform='';inp.jx=inp.jy=0});
@@ -1701,7 +1705,7 @@ hold(bS,()=>{inp.sh=true;inp.shD=true},()=>{inp.sh=false;inp.shU=true});
 hold($('#bPl'),()=>{inp.plE=true},()=>{});
 hold(bP,()=>{inp.pd=true;inp.pT0=performance.now()},passUp);
 hold(bR,()=>{inp.sp=true},()=>{inp.sp=false});
-hold(bK,()=>{inp.skE=true},()=>{});
+hold(bK,()=>{inp.skE=true;inp.prH=true},()=>{inp.prH=false});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 let lastTouch=0;
 document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTouch<320&&!e.target.closest('button,input,select,a,[data-act],[data-go],[data-k],[data-e],[data-so],[data-sb],.tcard'))e.preventDefault();lastTouch=n},{passive:false});
