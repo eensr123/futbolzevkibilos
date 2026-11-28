@@ -242,6 +242,7 @@ button:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
 .short .ft b{font-size:clamp(17px,2.4vw,24px)}.short .fbig b{font-size:clamp(26px,3.8vw,40px)}
 .scr.on .ft{animation:cardIn .55s cubic-bezier(.2,.9,.25,1.2) both}.scr.on .ft:nth-child(2){animation-delay:.07s}.scr.on .ft:nth-child(3){animation-delay:.14s}.scr.on .ft:nth-child(4){animation-delay:.21s}.scr.on .ft:nth-child(5){animation-delay:.28s}
 
+.vrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}.vrow select{max-width:260px}.vnote{font-size:12px;opacity:.7;flex-basis:100%}
 /* ---- 4D motion ---- */
 .scr.on>.mw,.scr.on>.panel{animation:scrIn .55s cubic-bezier(.2,.9,.25,1.15) both}
 @keyframes scrIn{from{opacity:0;transform:translateY(40px) rotateX(22deg) scale(.92)}to{opacity:1}}
@@ -337,6 +338,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:rgba(0,0,0,.35);b
     <div class="seg" id="vib"><button data-v="1" class="on">Titreşim: Açık</button><button data-v="0">Titreşim: Kapalı</button></div>
     <div class="seg" id="rep"><button data-v="1" class="on">Gol tekrarı: Açık</button><button data-v="0">Gol tekrarı: Kapalı</button></div>
     <div class="seg" id="gfx"><button data-v="1" class="on">Grafik: Yüksek</button><button data-v="0">Grafik: Hızlı</button></div>
+    <div class="vrow"><label class="lab">Spiker sesi <select id="vSel"></select></label><button class="ghost sm" id="vTest">▶ Dene</button><span class="vnote">★ doğal yazanlar insan gibi konuşan yapay zekâ sesleridir. En doğal ses için Edge veya Chrome kullan.</span></div>
     <div class="seg" id="com"><button data-v="0">Spiker yok</button><button data-v="1">Spiker yazı</button><button data-v="2" class="on">Spiker sesli</button></div>
     <div class="seg" id="spd"><button data-v="0.68">Yavaş</button><button data-v="0.8" class="on">Normal</button><button data-v="1">Hızlı</button></div>
   </div>
@@ -1001,7 +1003,13 @@ const COML={
 const LV={bad:2,press:2,gk:2,replay:3,kick:3,kick2:3,goal:3,end:3,half:3,pen:3,save:2.5,shot:2,miss:2.5,chip:2,head:2,foul:2,yellow:2,corner:2,fk:2,sub:2,thru:2,steal:2,skill:2,danger:2};
 let COMT=0,COMLAST=0,COMEND=0,COMLV=0,COMBUSY=0,TRV=null,COMK='',COMPREV={};
 const scl=()=>`${S.tm[0].n} ${S.score[0]}, ${S.tm[1].n} ${S.score[1]}`;
-function trVoice(){if(TRV)return TRV;const v=speechSynthesis.getVoices().filter(x=>/^tr/i.test(x.lang));TRV=v.find(x=>/natural|online|neural|google|yelda/i.test(x.name))||v[0]||null;return TRV}
+/* pick the most human-sounding Turkish voice on the device: neural/natural cloud voices first, robotic system voices last */
+function vScore(x){const n=x.name;let s=0;if(/natural|neural/i.test(n))s+=100;if(/online/i.test(n))s+=40;if(/premium|enhanced|plus|wavenet|studio/i.test(n))s+=60;if(/google/i.test(n))s+=30;if(/siri/i.test(n))s+=35;if(/ahmet|emel|cem|yelda/i.test(n))s+=10;if(/ahmet|cem/i.test(n))s+=5;if(!x.localService)s+=8;if(/espeak|robot|compact/i.test(n))s-=80;return s}
+function trVoices(){try{return speechSynthesis.getVoices().filter(x=>/^tr/i.test(x.lang)).sort((a,b)=>vScore(b)-vScore(a))}catch(e){return[]}}
+function trVoice(){if(TRV)return TRV;const v=trVoices(),want=ls.get('fz4v',null);TRV=(want&&v.find(x=>x.name===want))||v[0]||null;return TRV}
+function fillVoices(){const sel=$('#vSel');if(!sel)return;const v=trVoices(),cur=trVoice();
+ sel.innerHTML=v.length?v.map(x=>`<option value="${esc(x.name)}"${cur&&x.name===cur.name?' selected':''}>${esc(x.name.replace(/Microsoft |Google |\(Turkish.*\)|- Turkish.*$/g,'').trim())}${vScore(x)>=100?' ★ doğal':''}</option>`).join(''):'<option>Türkçe ses bulunamadı</option>'}
+function sayTest(){try{const sy=speechSynthesis;sy.cancel();const u=new SpeechSynthesisUtterance('Merhaba! Ben sizin spikerinizim. Ve gol! Muhteşem bir vuruş, top ağlarda!'),v=trVoice();u.lang='tr-TR';if(v)u.voice=v;u.rate=1;u.pitch=1;sy.speak(u)}catch(e){}}
 /* ---------- 4D: phone vibration + camera kick on big moments ---------- */
 const haptic=p=>{try{if(set.vib&&navigator.vibrate)navigator.vibrate(p)}catch(e){}};
 const FX4={goal:[[90,50,140,50,260],.6],save:[35,.3],shot:[18,.12],head:[18,.1],foul:[45,.2],yellow:[[40,40,40],.15],pen:[[60,40,60],.2],steal:[12,0],press:[10,0],bad:[25,.1],gk:[14,.1],end:[[200,80,200],0],half:[120,0],kick:[30,0],corner:[15,0],chip:[15,.1]};
@@ -1015,8 +1023,8 @@ function com(k,a,b,c,x){fx4d(k);a=spk(a);b=spk(b);if(!S||!set.com||!COML[k])retu
  let t=L[i];for(const[kk,v]of Object.entries(Object.assign({a,b,c},x||{})))t=t.split('{'+kk+'}').join(v==null?'':v);
  COMLAST=now;COMLV=lv;COMK=k;const e=$('#cmt');e.querySelector('span').textContent=t;e.classList.add('on');e.classList.toggle('hot',lv>=3);clearTimeout(COMT);
  COMBUSY=now+600+t.length*60;
- if(speak){try{const sy=speechSynthesis;if(busy)sy.cancel();const u=new SpeechSynthesisUtterance(t),v=trVoice();u.lang='tr-TR';if(v)u.voice=v;
-  u.rate=lv>=3?1.14:lv===2?1.1:1.03;u.pitch=k==='goal'?1.25:lv===2?1.08:1;u.volume=1;u.onend=()=>{COMEND=performance.now();COMLV=0};sy.speak(u)}catch(err){}}}
+ if(speak){try{const sy=speechSynthesis;if(busy&&lv>=3)sy.cancel();else if(busy)return;const u=new SpeechSynthesisUtterance(/[.!?]$/.test(t)?t:t+'.'),v=trVoice();u.lang='tr-TR';if(v)u.voice=v;
+  u.rate=lv>=3?1.08:lv===2?1.02:.97;u.pitch=k==='goal'?1.12:lv>=2?1.03:.98;u.volume=1;u.onend=()=>{COMEND=performance.now();COMLV=0};sy.speak(u)}catch(err){}}}
 function comFill(){const b=S.b,o=b.o,T=S.tm,ps=S.poss[0]+S.poss[1];
  const pick=()=>{const r=Math.random();return r<.12&&ps>8?'stat':r<.2?'time':r<.28?'score':r<.35?'fact':r<.4?'form':r<.45?'crowd':'play'};
  let k=pick();for(let i=0;i<4&&(k===COMK||(k==='score'&&(COMK==='tie'||COMK==='lead'))||(k==='time'&&S.lastFill===k));i++)k=pick();S.lastFill=k;
@@ -1035,7 +1043,8 @@ function comTick(){if(!S||S.over||!set.com)return;const b=S.b,o=b.o,now=performa
  if(S.phase==='play'&&o&&!S.dng){const gx=o.t?0:W;if(Math.hypot(o.x-gx,o.y-H/2)<330){S.dng=1;com('danger',o.name,S.tm[o.t].n)}}
  const speak=set.com===2&&window.speechSynthesis,idle=speak?!(speechSynthesis.speaking||speechSynthesis.pending)&&now-COMEND>450&&now-COMLAST>900:now>COMBUSY+500;
  if(idle&&now-COMLAST>700)comFill()}
-if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{TRV=null};
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>{TRV=null;fillVoices()};setTimeout(fillVoices,300)}
+try{$('#vSel').onchange=e=>{ls.set('fz4v',e.target.value);TRV=null;sayTest()};$('#vTest').onclick=()=>{initAudio();sayTest()}}catch(e){}
 let tipT=0;
 window.PAR={x:0,y:0,tx:0,ty:0};
 addEventListener('pointermove',e=>{PAR.tx=e.clientX/innerWidth-.5;PAR.ty=e.clientY/innerHeight-.5},{passive:true});
