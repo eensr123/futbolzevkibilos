@@ -165,6 +165,7 @@ button:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
 #tip{position:absolute;left:50%;top:104px;transform:translateX(-50%);background:rgba(0,0,0,.55);padding:5px 12px;border-radius:8px;font-size:13px;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}
 #tip.on{opacity:1}
 .stb{display:inline-block;width:64px;height:8px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden;vertical-align:middle}.stb i{display:block;height:100%}
+#bBack{pointer-events:auto;position:absolute;top:8px;right:186px;height:48px;padding:0 12px;border-radius:12px;background:rgba(8,14,12,.7);font:800 15px 'Saira Condensed'}#bBack.on{background:#e8b400;color:#111}#tip{display:none!important}
 #bCam{pointer-events:auto;position:absolute;top:8px;right:72px;height:48px;padding:0 12px;border-radius:12px;background:rgba(8,14,12,.7);font:800 15px 'Saira Condensed'}
 select{font:inherit;font-size:15px;color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--ln);border-radius:10px;min-height:44px;padding:0 10px}
 #subs .list div{cursor:pointer}
@@ -180,6 +181,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:rgba(0,0,0,.35);b
   <div id="sb"><span id="h0"></span><span id="sc">0 - 0</span><span id="h1"></span><span id="clk">0'</span></div>
   <button id="pause" aria-label="Duraklat">II</button>
   <button id="bCam" style="display:none">KAMERA</button>
+  <button id="bBack" style="display:none">↻ ARKA</button>
   <div id="tip"></div>
   <div id="msg"><b></b><small></small></div>
   <div id="joyz"><div id="jb"><div id="jk"></div></div></div>
@@ -316,22 +318,22 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 /* ---------- data: 32 teams, 2026-27 rosters. First 11 = default XI in 4-3-3 order (GK, RB, CB, CB, LB, CM, CM, CM, RW, ST, LW), rest = bench. Ratings are estimates. ---------- */
 const DB=[
-['Türkiye','TUR','#e30a17','#ffffff','n','Uğurcan Çakır:KL:83|Zeki Çelik:DF:77|Merih Demiral:DF:81|Ozan Kabak:DF:79|Ferdi Kadıoğlu:DF:82|İsmail Yüksek:OS:79|Hakan Çalhanoğlu:OS:85|Arda Güler:OS:86|Yunus Akgün:FV:81|Deniz Gül:FV:78|Barış Alper Yılmaz:FV:81|Berke Özer:KL:76|Abdülkerim Bardakcı:DF:79|Eren Elmalı:DF:77|Orkun Kökçü:OS:82|Can Uzun:OS:80|Salih Özcan:OS:77|Oğuz Aydın:FV:78|Enes Ünal:FV:77'],
-['Arjantin','ARG','#8ec5ef','#1b2a4a','n','E. Martínez:KL:87|N. Molina:DF:80|C. Romero:DF:85|Lisandro:DF:84|N. Tagliafico:DF:79|R. De Paul:OS:82|E. Fernández:OS:86|A. Mac Allister:OS:87|G. Simeone:FV:80|Lautaro:FV:88|J. Álvarez:FV:87|G. Rulli:KL:80|L. Balerdi:DF:80|L. Paredes:OS:80|N. Paz:OS:82|F. Mastantuono:OS:80|T. Almada:FV:80|A. Garnacho:FV:79'],
-['Fransa','FRA','#1f3a93','#ffffff','n','M. Maignan:KL:88|J. Koundé:DF:85|W. Saliba:DF:88|D. Upamecano:DF:85|T. Hernández:DF:84|A. Tchouaméni:OS:85|A. Rabiot:OS:82|M. Olise:OS:88|O. Dembélé:FV:90|K. Mbappé:FV:91|D. Doué:FV:86|L. Chevalier:KL:83|I. Konaté:DF:85|L. Hernández:DF:82|W. Zaïre-Emery:OS:82|R. Cherki:OS:85|M. Thuram:FV:85|B. Barcola:FV:84'],
-['Brezilya','BRA','#ffdc02','#0a7a3d','n','Alisson:KL:88|Wesley:DF:78|Marquinhos:DF:84|Gabriel:DF:87|Alex Sandro:DF:78|Casemiro:OS:80|B. Guimarães:OS:86|L. Paquetá:OS:82|Raphinha:FV:87|Vinícius Jr.:FV:89|Estêvão:FV:84|Ederson:KL:86|É. Militão:DF:85|L. Beraldo:DF:79|J. Gomes:OS:81|Andrey Santos:OS:80|Rodrygo:FV:84|M. Cunha:FV:84'],
-['Portekiz','POR','#c8102e','#0b6b3a','n','D. Costa:KL:86|D. Dalot:DF:80|R. Dias:DF:87|A. Silva:DF:82|N. Mendes:DF:87|J. Neves:OS:86|Vitinha:OS:89|B. Fernandes:OS:86|B. Silva:FV:85|G. Ramos:FV:82|R. Leão:FV:85|J. Sá:KL:81|G. Inácio:DF:83|A. Costa:DF:76|R. Mora:OS:79|F. Conceição:FV:82|P. Neto:FV:82|G. Quenda:FV:80'],
-['İngiltere','ENG','#f4f4f4','#1d2a5b','n','J. Pickford:KL:84|R. James:DF:84|M. Guéhi:DF:85|E. Konsa:DF:82|M. Lewis-Skelly:DF:79|E. Anderson:OS:84|D. Rice:OS:88|J. Bellingham:OS:89|B. Saka:FV:89|H. Kane:FV:90|M. Rogers:FV:83|D. Henderson:KL:80|J. Stones:DF:82|T. Alexander-Arnold:DF:85|C. Palmer:OS:87|E. Eze:OS:85|A. Gordon:FV:83|O. Watkins:FV:82'],
-['İspanya','ESP','#c60b1e','#f1bf00','n','U. Simón:KL:87|P. Porro:DF:83|P. Cubarsí:DF:86|D. Huijsen:DF:85|M. Cucurella:DF:85|M. Zubimendi:OS:86|Rodri:OS:89|Pedri:OS:90|L. Yamal:FV:92|M. Oyarzabal:FV:84|N. Williams:FV:85|D. Raya:KL:87|Á. Carreras:DF:82|A. Laporte:DF:81|F. Ruiz:OS:85|M. Merino:OS:84|Á. Baena:OS:83|F. Torres:FV:82'],
-['Almanya','GER','#f4f4f4','#111111','n','M. ter Stegen:KL:84|J. Kimmich:DF:87|A. Rüdiger:DF:84|J. Tah:DF:85|D. Raum:DF:82|A. Pavlović:OS:83|J. Musiala:OS:88|F. Wirtz:OS:88|L. Sané:FV:82|K. Havertz:FV:83|S. Gnabry:FV:81|O. Baumann:KL:81|N. Schlotterbeck:DF:84|N. Brown:DF:79|A. Stiller:OS:80|F. Nmecha:OS:81|N. Woltemade:FV:82|K. Adeyemi:FV:81'],
-['İtalya','ITA','#1f5fbf','#ffffff','n','G. Donnarumma:KL:88|G. Di Lorenzo:DF:83|A. Bastoni:DF:86|R. Calafiori:DF:82|F. Dimarco:DF:85|S. Tonali:OS:86|N. Barella:OS:87|D. Frattesi:OS:82|M. Politano:FV:80|M. Retegui:FV:82|M. Kean:FV:83|G. Vicario:KL:83|A. Buongiorno:DF:82|R. Bellanova:DF:79|M. Locatelli:OS:82|S. Ricci:OS:79|P. Esposito:FV:79|G. Raspadori:FV:80'],
-['Hollanda','NED','#ff7a00','#1b1b1b','n','B. Verbruggen:KL:82|D. Dumfries:DF:83|M. de Ligt:DF:82|M. van de Ven:DF:84|J. Hato:DF:80|R. Gravenberch:OS:86|F. de Jong:OS:86|T. Reijnders:OS:85|X. Simons:FV:84|D. Malen:FV:81|C. Gakpo:FV:85|M. Flekken:KL:80|J. Timber:DF:85|J. Frimpong:DF:84|T. Koopmeiners:OS:82|J. Schouten:OS:80|M. Depay:FV:79'],
-['Belçika','BEL','#c8102e','#f2c400','n','T. Courtois:KL:89|T. Castagne:DF:77|Z. Debast:DF:79|A. Theate:DF:79|M. De Cuyper:DF:78|A. Onana:OS:80|Y. Tielemans:OS:81|L. Trossard:OS:83|J. Doku:FV:84|L. Openda:FV:81|R. Lukaku:FV:81|M. Sels:KL:79|K. De Winter:DF:78|W. Faes:DF:78|H. Vanaken:OS:78|N. Raskin:OS:78|A. Saelemaekers:FV:79|J. Bakayoko:FV:78'],
-['Hırvatistan','CRO','#d6111e','#ffffff','n','D. Livaković:KL:81|J. Stanišić:DF:80|J. Šutalo:DF:81|J. Gvardiol:DF:86|B. Sosa:DF:77|M. Kovačić:OS:81|L. Modrić:OS:82|P. Sučić:OS:80|M. Pašalić:FV:80|A. Budimir:FV:78|A. Kramarić:FV:80|I. Nevistić:KL:76|L. Vušković:DF:78|M. Erlić:DF:78|M. Baturina:OS:79|L. Majer:OS:78|I. Perišić:FV:77'],
-['Uruguay','URU','#7ab8e8','#111111','n','S. Rochet:KL:79|N. Nández:DF:77|R. Araújo:DF:84|J. Giménez:DF:82|M. Olivera:DF:79|M. Ugarte:OS:80|F. Valverde:OS:89|G. De Arrascaeta:OS:82|F. Pellistri:FV:77|D. Núñez:FV:81|M. Araújo:FV:79|S. Mele:KL:76|S. Cáceres:DF:77|R. Bentancur:OS:81|N. De la Cruz:OS:79|R. Aguirre:FV:77|F. Viñas:FV:76'],
-['Kolombiya','COL','#fcd116','#003893','n','C. Vargas:KL:77|D. Muñoz:DF:82|D. Sánchez:DF:79|J. Lucumí:DF:81|J. Mojica:DF:77|J. Lerma:OS:79|R. Ríos:OS:81|J. Rodríguez:OS:80|J. Arias:FV:81|J. Durán:FV:80|L. Díaz:FV:88|Á. Montero:KL:75|S. Cuesta:DF:77|J. Carrascal:OS:78|K. Castaño:OS:77|R. Borré:FV:77|L. Suárez:FV:77'],
-['Fas','MAR','#c1272d','#006233','n','Y. Bounou:KL:84|A. Hakimi:DF:89|N. Aguerd:DF:82|C. Riad:DF:77|N. Mazraoui:DF:82|S. Amrabat:OS:80|A. Ounahi:OS:79|B. El Khannouss:OS:80|B. Díaz:FV:86|Y. En-Nesyri:FV:80|A. Ezzalzouli:FV:81|M. Munir:KL:77|A. Masina:DF:77|I. Saibari:OS:81|N. El Aynaoui:OS:79|A. El Kaabi:FV:79|I. Akhomach:FV:77'],
-['Japonya','JPN','#0b2a8a','#ffffff','n','Z. Suzuki:KL:79|Y. Sugawara:DF:78|K. Itakura:DF:79|T. Tomiyasu:DF:78|H. Ito:DF:80|W. Endo:OS:79|H. Morita:OS:80|D. Kamada:OS:80|T. Kubo:FV:84|A. Ueda:FV:80|K. Mitoma:FV:83|K. Osako:KL:74|K. Machida:DF:77|A. Tanaka:OS:79|T. Minamino:OS:79|R. Doan:FV:79|D. Maeda:FV:78'],
+['Türkiye','TUR','#e30a17','#ffffff','n','Uğurcan Çakır:KL:83|Zeki Çelik:DF:77|Merih Demiral:DF:81|Ozan Kabak:DF:79|Ferdi Kadıoğlu:DF:82|İsmail Yüksek:OS:79|Hakan Çalhanoğlu:OS:85|Arda Güler:OS:86|Yunus Akgün:FV:81|Deniz Gül:FV:78|Barış Alper Yılmaz:FV:81|Berke Özer:KL:76|Ersin Destanoğlu:KL:76|Abdülkerim Bardakcı:DF:79|Eren Elmalı:DF:77|Emirhan Topçu:DF:75|Ahmetcan Kaplan:DF:75|Mustafa Eskihellaç:DF:75|Orkun Kökçü:OS:82|Can Uzun:OS:80|Salih Özcan:OS:77|Oğuz Aydın:FV:78|Enes Ünal:FV:77|Aral Şimşir:FV:76|İlhan Fakılı:FV:74'],
+['Arjantin','ARG','#8ec5ef','#1b2a4a','n','E. Martínez:KL:87|G. Montiel:DF:79|L. Balerdi:DF:80|Lisandro:DF:84|N. Tagliafico:DF:79|Ez. Fernández:OS:78|E. Fernández:OS:86|A. Mac Allister:OS:87|G. Simeone:FV:80|J. Álvarez:FV:87|N. Paz:FV:82|G. Rulli:KL:80|J. Musso:KL:79|F. Medina:DF:79|A. Giay:DF:76|A. Anselmino:DF:75|M. Troilo:DF:75|R. Vega:DF:74|M. Perrone:OS:77|E. Palacios:OS:79|V. Barco:OS:77|F. Mastantuono:OS:80|M. Soulé:FV:79|T. Almada:FV:80|G. Prestianni:FV:76|J. López:FV:77|S. Castro:FV:77'],
+['Fransa','FRA','#1f3a93','#ffffff','n','M. Maignan:KL:88|M. Gusto:DF:80|I. Konaté:DF:85|D. Upamecano:DF:85|A. Truffert:DF:79|A. Tchouaméni:OS:85|A. Rabiot:OS:82|R. Cherki:OS:85|M. Olise:FV:88|K. Mbappé:FV:91|D. Doué:FV:86|R. Risser:KL:78|G. Restes:KL:77|P. Kalulu:DF:80|L. Yoro:DF:80|J. Jacquet:DF:77|A. Diouf:OS:78|E. Camavinga:OS:83|W. Zaïre-Emery:OS:82|L. Da Cunha:OS:77|B. Barcola:FV:84|M. Thuram:FV:85|P. Pagis:FV:76'],
+['Brezilya','BRA','#ffdc02','#0a7a3d','n','Bento:KL:80|Vanderson:DF:79|Gabriel:DF:87|V. Reis:DF:77|D. Santos:DF:77|J. Gomes:OS:81|B. Guimarães:OS:86|Andrey Santos:OS:80|Raphinha:FV:87|Endrick:FV:79|Vinícius Jr.:FV:89|L. Perri:KL:79|P. Morisco:KL:72|Wesley:DF:78|C. Augusto:DF:79|J. Cunha:DF:75|A. Dias:DF:72|J. Jesus:DF:72|André Luiz:OS:74|Danilo:OS:74|M. Gomes:OS:76|G. Bontempo:OS:72|Estêvão:FV:84|Rayan:FV:76|Allan:FV:74|A. Santana:FV:74'],
+['Portekiz','POR','#c8102e','#0b6b3a','n','D. Costa:KL:86|D. Dalot:DF:80|R. Dias:DF:87|A. Silva:DF:82|J. Cancelo:DF:81|J. Neves:OS:86|Vitinha:OS:89|B. Fernandes:OS:86|B. Silva:FV:85|G. Ramos:FV:82|R. Leão:FV:85|R. Silva:KL:80|S. Soares:KL:76|T. Araújo:DF:79|R. Veiga:DF:79|N. Tavares:DF:78|A. Costa:DF:76|J. Palhinha:OS:82|R. Neves:OS:80|M. Fernandes:OS:78|R. Mora:OS:79|F. Conceição:FV:82|P. Neto:FV:82|F. Trincão:FV:81|G. Quenda:FV:80|G. Varela:FV:72'],
+['İngiltere','ENG','#f4f4f4','#1d2a5b','n','J. Pickford:KL:84|T. Alexander-Arnold:DF:85|E. Konsa:DF:82|M. Guéhi:DF:85|L. Hall:DF:79|E. Anderson:OS:84|D. Rice:OS:88|J. Bellingham:OS:89|M. Rogers:FV:83|H. Kane:FV:90|A. Gordon:FV:83|J. Trafford:KL:79|J. Steele:KL:72|J. Branthwaite:DF:80|J. Quansah:DF:79|D. Spence:DF:79|B. White:DF:81|Jobe Bellingham:OS:80|J. King:OS:74|J. Garner:OS:77|E. Eze:OS:85|M. Lewis-Skelly:OS:79|M. Gibbs-White:FV:81|D. Calvert-Lewin:FV:77|R. Ngumoha:FV:75'],
+['İspanya','ESP','#c60b1e','#f1bf00','n','U. Simón:KL:87|P. Porro:DF:83|P. Cubarsí:DF:86|D. Huijsen:DF:85|M. Cucurella:DF:85|M. Zubimendi:OS:86|F. Ruiz:OS:85|Pedri:OS:90|L. Yamal:FV:92|M. Oyarzabal:FV:84|N. Williams:FV:85|D. Raya:KL:87|J. García:KL:85|Á. Vallés:KL:76|M. Pubill:DF:79|A. Laporte:DF:81|J. Ramón:DF:75|A. Grimaldo:DF:84|R. Fernández:DF:74|M. Merino:OS:84|Fermín:OS:82|P. Barrios:OS:84|M. Roca:OS:77|Á. Baena:OS:83|Y. Pino:FV:80|F. Torres:FV:82|A. Barrenetxea:FV:79'],
+['Almanya','GER','#f4f4f4','#111111','n','A. Nübel:KL:82|J. Kimmich:DF:87|J. Tah:DF:85|N. Schlotterbeck:DF:84|M. Mittelstädt:DF:79|A. Pavlović:OS:83|F. Nmecha:OS:81|F. Wirtz:OS:88|L. Karl:FV:79|K. Havertz:FV:83|S. El Mala:FV:78|M. ter Stegen:KL:83|J. Urbig:KL:79|W. Anton:DF:80|N. Brown:DF:79|M. Thiaw:DF:80|F. Jeltsch:DF:76|P. Treu:DF:74|T. Bischof:OS:79|B. Gruda:OS:77|D. Scherhant:OS:74|W. Mohya:OS:72|N. Füllkrug:FV:78|Y. Ebnoutalib:FV:74'],
+['İtalya','ITA','#1f5fbf','#ffffff','n','G. Donnarumma:KL:88|M. Palestra:DF:78|A. Bastoni:DF:86|R. Calafiori:DF:82|F. Dimarco:DF:85|S. Tonali:OS:86|N. Barella:OS:87|D. Frattesi:OS:82|N. Zaniolo:FV:78|F. P. Esposito:FV:80|N. Cambiaghi:FV:76|G. Vicario:KL:83|M. Carnesecchi:KL:81|G. Mancini:DF:81|G. Scalvini:DF:80|M. Kayode:DF:77|D. Ghilardi:DF:76|H. Ahanor:DF:75|S. Ricci:OS:80|N. Fagioli:OS:79|N. Pisilli:OS:77|I. Doumbia:OS:75|G. Scamacca:FV:80|A. Vergara:FV:76|S. Esposito:FV:77|L. Koleosho:FV:75'],
+['Hollanda','NED','#ff7a00','#1b1b1b','n','B. Verbruggen:KL:82|D. Dumfries:DF:83|V. van Dijk:DF:88|M. van de Ven:DF:84|I. Maatsen:DF:79|T. Koopmeiners:OS:81|F. de Jong:OS:86|T. Reijnders:OS:85|C. Summerville:FV:80|D. Malen:FV:83|C. Gakpo:FV:85|R. Roefs:KL:77|M. Flekken:KL:80|J. Timber:DF:85|J. P. van Hecke:DF:79|L. Geertruida:DF:78|G. Til:OS:77|J. Veerman:OS:78|Q. Timber:OS:77|G. Zechiël:OS:75|J. Kluivert:FV:80|N. Lang:FV:79|B. Brobbey:FV:78|R. van Bommel:FV:75|M. Meerdink:FV:74'],
+['Belçika','BEL','#c8102e','#f2c400','n','S. Lammens:KL:79|T. Castagne:DF:77|B. Mechele:DF:76|A. Theate:DF:79|M. De Cuyper:DF:78|N. Raskin:OS:78|Y. Tielemans:OS:81|K. De Bruyne:OS:85|J. Doku:FV:84|R. Lukaku:FV:80|L. Trossard:FV:83|M. Vandevoordt:KL:77|M. Penders:KL:74|N. Ngoy:DF:74|J. Seys:DF:74|K. Sabbe:DF:72|J. Kongolo:DF:72|R. Lavia:OS:80|H. Vanaken:OS:78|M. Keita:OS:76|C. De Ketelaere:FV:82|D. Lukebakio:FV:79|M. Godts:FV:76|D. Moreira:FV:76|H. Cuypers:FV:74'],
+['Hırvatistan','CRO','#d6111e','#ffffff','n','D. Livaković:KL:81|J. Stanišić:DF:81|L. Vušković:DF:79|J. Šutalo:DF:81|J. Gvardiol:DF:86|M. Kovačić:OS:81|L. Modrić:OS:82|P. Sučić:OS:80|M. Pašalić:FV:80|A. Budimir:FV:78|I. Perišić:FV:77|I. Pandur:KL:76|D. Kotarski:KL:76|M. Pongračić:DF:79|D. Ćaleta-Car:DF:77|N. Galešić:DF:75|L. Majer:OS:78|N. Vlašić:OS:79|M. Baturina:OS:79|L. Sučić:OS:79|K. Jakić:OS:76|A. Kramarić:FV:80|P. Musa:FV:77|I. Matanović:FV:76|D. Beljo:FV:75'],
+['Uruguay','URU','#7ab8e8','#111111','n','S. Mele:KL:77|G. Varela:DF:76|R. Araújo:DF:84|J. Giménez:DF:81|M. Olivera:DF:79|R. Bentancur:OS:81|F. Valverde:OS:89|G. De Arrascaeta:OS:82|F. Pellistri:FV:77|D. Núñez:FV:80|M. Araújo:FV:79|C. Fiermarín:KL:72|I. De Arruabarrena:KL:72|S. Mouriño:DF:77|S. Cáceres:DF:77|J. Piquerez:DF:77|J. Rodríguez:DF:76|L. Torreira:OS:81|N. De la Cruz:OS:79|R. Zalazar:OS:78|F. Bernal:OS:74|A. Canobbio:FV:75|M. Satriano:FV:74|R. Aguirre:FV:76|F. Viñas:FV:75'],
+['Kolombiya','COL','#fcd116','#003893','n','C. Vargas:KL:77|D. Muñoz:DF:82|D. Sánchez:DF:79|J. Lucumí:DF:81|J. Cabal:DF:75|J. Lerma:OS:79|G. Puerta:OS:77|J. Campaz:OS:77|J. Arias:FV:81|L. Suárez:FV:78|Y. Asprilla:FV:78|D. Vásquez:KL:76|A. Quintana:KL:70|J. Arizala:DF:74|É. Ocampo:DF:73|K. Andrade:DF:73|S. Velásquez:DF:72|J. Solís:OS:74|J. M. Rengifo:OS:74|N. Deossa:OS:74|M. Orozco:OS:72|C. Durán:FV:75|Ó. Perea:FV:74|D. Mosquera:FV:74|D. Arcila:FV:72|C. Mena:FV:72'],
+['Fas','MAR','#c1272d','#006233','n','Y. Bounou:KL:84|A. Hakimi:DF:89|N. Aguerd:DF:82|I. Diop:DF:79|N. Mazraoui:DF:82|A. Bouaddi:OS:79|N. El Aynaoui:OS:79|B. El Khannouss:OS:81|B. Díaz:FV:86|Y. En-Nesyri:FV:80|A. Ezzalzouli:FV:81|M. Munir:KL:76|A. R. Tagnaouti:KL:75|A. Salah-Eddine:DF:77|S. El Karouani:DF:75|R. Halhal:DF:73|A. Aït Boudlal:DF:74|O. Targhalline:OS:76|R. Belahyane:OS:75|A. Sbaï:OS:75|A. Ouazane:OS:72|Y. Gessime:FV:75|Y. Zabiri:FV:74|A. Oufkir:FV:72'],
+['Japonya','JPN','#0b2a8a','#ffffff','n','Z. Suzuki:KL:79|Y. Sugawara:DF:78|K. Itakura:DF:79|S. Taniguchi:DF:76|H. Ito:DF:80|A. Tanaka:OS:79|D. Kamada:OS:80|K. Sano:OS:79|T. Kubo:FV:84|K. Ogawa:FV:77|D. Maeda:FV:79|T. Hayakawa:KL:74|K. Osako:KL:74|K. Machida:DF:77|T. Minamino:OS:79|Ko. Sano:OS:75|K. Nakamura:FV:79|R. Doan:FV:79|T. Sakamoto:FV:75|Y. Soma:FV:76|K. Goto:FV:72'],
 ['Galatasaray','GS','#a6192e','#fdb912','c','Uğurcan Çakır:KL:83|W. Singo:DF:80|D. Sánchez:DF:79|A. Bardakcı:DF:79|I. Jakobs:DF:79|M. Lemina:OS:80|L. Ugochukwu:OS:78|İ. Gündoğan:OS:82|L. Sané:FV:82|V. Osimhen:FV:88|R. Leão:FV:85|G. Güvenç:KL:74|E. Elmalı:DF:77|R. Sallai:DF:78|L. Torreira:OS:81|G. Sara:OS:81|A. Batrakov:OS:80|Y. Akgün:FV:81|B. A. Yılmaz:FV:81|D. Gül:FV:78'],
 ['Fenerbahçe','FB','#002d72','#ffed00','c','Ederson:KL:86|N. Semedo:DF:80|M. Škriniar:DF:83|N. Aké:DF:81|A. Brown:DF:79|N. Kanté:OS:81|M. Guendouzi:OS:82|İ. Yüksek:OS:79|M. Greenwood:FV:84|R. Lukaku:FV:81|K. Aktürkoğlu:FV:81|M. Günok:KL:76|M. Müldür:DF:78|K. P. Oppong:DF:77|M. Asensio:OS:82|İ. C. Kahveci:OS:78|D. Nene:FV:79|V. Muriqi:FV:79|O. Aydın:FV:78'],
 ['Beşiktaş','BJK','#111111','#ffffff','c','A. Nübel:KL:82|A. Murillo:DF:78|E. Agbadou:DF:79|T. Djaló:DF:78|K. Ouattara:DF:78|W. Ndidi:OS:80|O. Kökçü:OS:82|S. Özcan:OS:77|E. Poku:FV:79|D. Vlahović:FV:84|L. Trossard:FV:83|D. Alemdar:KL:72|E. Topçu:DF:75|R. Yılmaz:DF:75|A. Hadžiahmetović:OS:77|F. Miretti:OS:77|J. Olaitan:OS:76|M. Rashica:FV:77|V. Černý:FV:77|H. Oh:FV:76'],
@@ -434,7 +436,8 @@ $('#quit').onclick=()=>{paused=false;const cm=S&&S.cm;S=null;go(cm==='cup'?'#cup
 $('#menuB').onclick=()=>{S=null;go('#menu')};
 $('#again').onclick=()=>{show('#end',0);newMatch(...LASTM)};
 $('#contB').onclick=()=>{const cm=S&&S.cm;S=null;TAB='mac';go(cm==='cup'?'#cupS':'#hub')};
-$('#bCam').onclick=()=>{if(S){S.pcam=!S.pcam;tip(S.pcam?'Oyuncu kamerası':'Yayın kamerası',1.2)}};
+$('#bCam').onclick=()=>{if(S){S.pcam=!S.pcam;$('#bBack').style.display=S.pcam&&S.lock?'':'none'}};
+$('#bBack').onclick=()=>{if(S&&S.pcam){S.yawT=S.yawT?0:Math.PI;$('#bBack').classList.toggle('on',!!S.yawT)}};
 function startGame(){initAudio();go(null);jset(110,(jz.clientHeight||LH-70)-120);if(COARSE)fullscreen(false)}
 
 /* ---------- substitutions ---------- */
@@ -667,7 +670,7 @@ function newMatch(h,a,o){
  LASTM=[h,a,o];const D=DIFF[set.diff];
  S={t:0,score:[0,0],shots:[0,0],poss:[0,0],fouls:[0,0],cards:[0,0],ti:[h,a],tm:[TEAMS[h],TEAMS[a]],P:[],b:{x:W/2,y:H/2,z:0,vx:0,vy:0,vz:0,o:null,tg:null,land:null,cv:0},ctrl:null,phase:'kick',pt:0,half:1,last:0,swc:0,chg:-1,cht:'n',D,over:false,next:null,
   cm:o.cm||null,ko:!!o.ko,golden:false,endAfter:false,tac:o.tac||0,lock:null,lastP:null,prevP:null,ms:{g:0,a:0,sh:0},ck:null,press:0,ch2:null,
-  dr:o.drift||[0,0],subs:[0,0],bench:[[],[]],out:[[],[]],aisub:0,pcam:false,fk:null,pen:null,adv:0};
+  dr:o.drift||[0,0],subs:[0,0],bench:[[],[]],out:[[],[]],aisub:0,pcam:false,yaw:0,yawT:0,fk:null,pen:null,adv:0};
  const forms=[o.form||'4-3-3',FK[Math.random()*FK.length|0]];S.forms=forms;
  for(let t=0;t<2;t++){const ti=S.ti[t],xi=t===0&&o.xi?o.xi:L11,sl=assign(ti,xi,forms[t]),F=FORMS[forms[t]];
   S.bench[t]=TEAMS[ti].P.map((_,j)=>j).filter(j=>!xi.includes(j));
@@ -679,9 +682,8 @@ function newMatch(h,a,o){
  S.col=[{c1:S.tm[0].c1,c2:S.tm[0].c2},{c1:S.tm[1].c1,c2:S.tm[1].c2}];if(cd(S.col[0].c1,S.col[1].c1)<.45)S.col[1]={c1:S.tm[1].c2,c2:S.tm[1].c1};if(cd(S.col[0].c1,S.col[1].c1)<.45)S.col[1]={c1:'#f4f4f4',c2:'#222222'};
  if(typeof THREE!=='undefined')build3D();
  const T=S.col;$('#h0').innerHTML=`<i style="background:${T[0].c1}"></i>${S.tm[0].a}`;$('#h1').innerHTML=`${S.tm[1].a}<i style="background:${T[1].c1}"></i>`;
- $('#bCam').style.display=S.lock?'':'none';
+ $('#bCam').style.display=S.lock?'':'none';$('#bBack').style.display=S.lock&&S.pcam?'':'none';$('#bBack').classList.remove('on');
  paused=false;show('#end',0);kickoff(0);hud();
- if(FIRST){FIRST=false;tip('Kısa ŞUT: plase · KOŞ+ŞUT: aşırtma · PAS basılı: ara pas · KOŞ+PAS: havadan · ÇALIM',6)}
 }
 let tipT=0;function tip(t,d){const e=$('#tip');e.textContent=t;e.classList.add('on');clearTimeout(tipT);tipT=setTimeout(()=>e.classList.remove('on'),d*1000)}
 function kickoff(team){
@@ -889,8 +891,9 @@ function goal(t){const b=S.b,sc=S.lastP;S.score[t]++;S.phase='goal';S.pt=2.8;S.n
 /* ---------- step ---------- */
 function readKeys(){if(jid!==null)return;let x=(K_.ArrowRight||K_.d?1:0)-(K_.ArrowLeft||K_.a?1:0),y=(K_.ArrowDown||K_.s?1:0)-(K_.ArrowUp||K_.w?1:0);const m=Math.hypot(x,y)||1;inp.jx=x/m;inp.jy=y/m}
 function clearIn(){inp.shD=inp.shU=inp.skE=false;inp.psE=null}
-function mapInput(){/* player camera looks along the attack: screen up = forward */
- if(S.pcam&&S.lock){S.mjx=-inp.jy;S.mjy=inp.jx}else{S.mjx=inp.jx;S.mjy=inp.jy}}
+function mapInput(){/* player camera: screen up = where the camera looks (forward or back) */
+ if(!S.pcam)S.yawT=0;S.yaw+=(S.yawT-S.yaw)*.12;
+ if(S.pcam&&S.lock){const c=Math.cos(S.yaw),s=Math.sin(S.yaw),f=-inp.jy,r=inp.jx;S.mjx=c*f-s*r;S.mjy=s*f+c*r}else{S.mjx=inp.jx;S.mjy=inp.jy}}
 function step(dt,rdt){
  const b=S.b,D=S.D;readKeys();mapInput();
  if(S.phase==='corner'){
@@ -1095,7 +1098,8 @@ function render3D(cw,ch){
  const h=S.ctrl,[hx,hz]=U(h.x,h.y);G3.ring.position.set(hx,.4,hz);G3.arrow.position.set(hx,30+Math.sin(performance.now()/180)*1.5,hz);
  if(S.pcam&&S.lock){/* player-eye camera: behind and above the player, looking toward the opponent goal */
   const L=S.lock,[lx,lz]=U(L.x,L.y),f=Math.max(1,1.4/(cw/ch));
-  TV[0].set(lx-125*f,62*f,lz*.92);TV[1].set(lx+150,4,lz*.85+(bz-lz)*.25);
+  const c=Math.cos(S.yaw),s=Math.sin(S.yaw);
+  TV[0].set(lx-125*f*c,62*f,lz*.92-125*f*s);TV[1].set(lx+150*c,4,lz*.85+150*s+(bz-lz)*.25);
   G3.cp.lerp(TV[0],.12);G3.ct.lerp(TV[1],.14);
  }else{
   const f=Math.max(1,1.75/(cw/ch)),tx=clamp(bx+(b.o?b.o.fx*40:b.vx*.12),-W/2+150,W/2-150),tz=S.phase==='corner'?bz*.15:bz*.55;
@@ -1116,11 +1120,6 @@ function draw(){
  cx.fillStyle='rgba(0,0,0,.55)';cx.fillRect(sx-20,sy-4,40,5);cx.fillStyle=h0.st<.45?'#ff4d3d':h0.st<.7?'#ffb020':'#7cf06a';cx.fillRect(sx-19,sy-3,38*h0.st,3);
  if(S.chg>.2){cx.fillStyle='rgba(0,0,0,.6)';cx.fillRect(sx-26,sy+4,52,8);cx.fillStyle=S.chg>.85?'#ff4d3d':S.chg>.6?'#ffb020':'#7cf06a';cx.fillRect(sx-25,sy+5,50*S.chg,6)}
  if(inp.pd&&b.o===h0&&performance.now()-inp.pT0>280){cx.fillStyle='#7cc7ff';cx.font='800 12px Saira Condensed,sans-serif';cx.fillText('ARA PAS',sx,sy+22)}
- const rw=Math.min(140,cw*.24),rh=rw*H/W,rx=cw/2-rw/2,ry=8;
- cx.fillStyle='rgba(6,20,12,.6)';cx.fillRect(rx,ry,rw,rh);cx.strokeStyle='rgba(255,255,255,.5)';cx.lineWidth=1;cx.strokeRect(rx,ry,rw,rh);
- cx.beginPath();cx.moveTo(rx+rw/2,ry);cx.lineTo(rx+rw/2,ry+rh);cx.stroke();
- for(const p of S.P){cx.fillStyle=p.role==='KL'?(p.t?'#ff5fa2':'#11d6c4'):S.col[p.t].c1;cx.beginPath();cx.arc(rx+p.x/W*rw,ry+p.y/H*rh,p===h0?3.4:2.2,0,7);cx.fill();if(p===h0){cx.strokeStyle='#ffe14d';cx.lineWidth=1.5;cx.stroke()}}
- cx.fillStyle='#fff';cx.beginPath();cx.arc(rx+b.x/W*rw,ry+b.y/H*rh,2,0,7);cx.fill();
  $('#clk').textContent=S.golden?"90+'":Math.floor(Math.min(90,S.t/set.dur*90))+"'";
  let lb;
  if(S.phase==='corner'&&S.ck&&S.ck.t===0&&S.ctrl===S.ck)lb=['ORTA','KISA','—'];
@@ -1136,7 +1135,7 @@ const K_={},bS=$('#bShoot'),bP=$('#bPass'),bR=$('#bSpr'),bK=$('#bSk'),jb=$('#jb'
 let jid=null,j0x=0,j0y=0;
 function passUp(){if(!inp.pd)return;inp.pd=false;const d=performance.now()-inp.pT0;inp.psE=inp.sp?'l':d>280?'t':'p'}
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(k===' '||k.startsWith('Arrow'))e.preventDefault();if(e.repeat)return;K_[k]=true;
- if(k===' '){inp.sh=true;inp.shD=true}if(k==='j'){inp.pd=true;inp.pT0=performance.now()}if(k==='l')inp.psE='l';if(k==='k')inp.skE=true;if(k==='c'&&S)$('#bCam').click();if(k==='Shift')inp.sp=true;if(k==='Escape'&&S&&!S.over){paused=!paused;show('#pz',paused)}});
+ if(k===' '){inp.sh=true;inp.shD=true}if(k==='j'){inp.pd=true;inp.pT0=performance.now()}if(k==='l')inp.psE='l';if(k==='k')inp.skE=true;if(k==='c'&&S)$('#bCam').click();if(k==='v'&&S)$('#bBack').click();if(k==='Shift')inp.sp=true;if(k==='Escape'&&S&&!S.over){paused=!paused;show('#pz',paused)}});
 addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;K_[k]=false;if(k===' '){inp.sh=false;inp.shU=true}if(k==='j')passUp();if(k==='Shift')inp.sp=false});
 function jset(x,y){jb.style.left=x+'px';jb.style.top=y+'px'}
 function toL(e){return ROT?{x:e.clientY,y:innerWidth-e.clientX-70}:{x:e.clientX,y:e.clientY-70}}
