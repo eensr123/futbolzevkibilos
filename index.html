@@ -1462,10 +1462,10 @@ function render3D(cw,ch){
  }else if(S.pcam&&S.lock){/* player-eye camera: behind and above the player, looking toward the opponent goal */
   const L=S.lock,[lx,lz]=U(L.x,L.y),f=Math.max(1,1.4/(cw/ch));
   const c=Math.cos(S.yaw),s=Math.sin(S.yaw);
-  TV[0].set(lx-125*f*c,62*f,lz*.92-125*f*s);TV[1].set(lx+150*c,4,lz*.85+150*s+(bz-lz)*.25);
+  TV[0].set(lx-125*f*c,62*f,lz-125*f*s);TV[1].set(lx+150*c,4,lz+150*s+(bz-lz)*.25);
   G3.cp.lerp(TV[0],.12);G3.ct.lerp(TV[1],.14);
  }else{
-  const f=Math.max(1,1.75/(cw/ch)),tx=clamp(bx+(b.o?b.o.fx*40:b.vx*.12),-W/2+150,W/2-150),tz=S.phase==='corner'?bz*.15:bz*.55;
+  const f=Math.max(1,1.75/(cw/ch)),tx=clamp(bx+(b.o?b.o.fx*40:b.vx*.12),-W/2+150,W/2-150),tz=S.phase==='corner'?bz*.4:bz>0?bz*.95+28:bz*.86;
   TV[0].set(tx,148*f,tz+238*f);TV[1].set(tx,0,tz-20);G3.cp.lerp(TV[0],.07);G3.ct.lerp(TV[1],.09);
  }
  CAM.position.copy(G3.cp);if(G3.shake>0){const k=G3.shake*G3.shake*5;CAM.position.x+=(Math.random()-.5)*k;CAM.position.y+=(Math.random()-.5)*k}CAM.lookAt(G3.ct);
