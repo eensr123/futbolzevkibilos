@@ -256,6 +256,20 @@ button:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
 .onStat{font:700 15px Saira;color:#ffd23f}.onStat.ok{color:#00e68a}
 #onPz{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.75);padding:12px 22px;border-radius:10px;font:900 22px 'Saira Condensed';display:none;pointer-events:none}#onPz.on{display:block}
 .narrow .onGrid{grid-template-columns:1fr}
+/* ---- online 2 + compact quick ---- */
+.fgrid{grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr))}
+.rkBody{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin:8px 0}
+.rkDiv{background:linear-gradient(135deg,#4c1d95,#1e1b4b);border:1px solid #a78bfa;border-radius:12px;padding:10px 18px;min-width:220px;text-align:center}
+.rkDiv small{font:800 11px 'Saira Condensed';letter-spacing:.2em;opacity:.75}.rkDiv b{display:block;font:italic 900 34px/1.1 'Saira Condensed';color:#fff}
+.rkBar{height:8px;border-radius:4px;background:rgba(255,255,255,.15);margin:6px 0 3px;overflow:hidden}.rkBar i{display:block;height:100%;background:linear-gradient(90deg,#a78bfa,#22d3ee)}
+.rkDiv span{font-size:12px;opacity:.8}.rkRec{display:flex;gap:8px}.rkRec div{background:rgba(6,10,24,.82);border-radius:10px;padding:6px 12px;text-align:center}.rkRec b{font:900 24px 'Saira Condensed';display:block}.rkRec small{font:800 11px 'Saira Condensed';opacity:.7}
+.rkAfter{margin-top:8px;font:700 15px Saira;text-align:center}.rkAfter .up{color:#00e68a}.rkAfter .down{color:#ff6b6b}
+.botTag{font:900 10px 'Saira Condensed';background:#a78bfa;color:#140a2e;border-radius:4px;padding:1px 5px;margin-left:5px;vertical-align:middle}
+.qsw{width:min(760px,100%)}.qsel{gap:10px;margin:4px 0 8px}.qside{padding:8px 10px;gap:3px}
+.crest.xl{width:clamp(56px,10vh,84px);height:clamp(66px,12vh,100px)}.qnm{font-size:clamp(18px,2.6vw,26px)}.qst{font-size:15px}
+.qb{font-size:11px;grid-template-columns:30px 22px 1fr}.qb i{height:5px}.qft .kit{width:30px;height:33px}.qft b{font-size:20px}.qlist{min-height:28px;font-size:12px}
+.qlg button,.qcr button{flex-basis:32px;width:32px;height:32px;min-height:32px;font-size:13px}.qlg b{font-size:13px}.qh{font-size:22px;margin:0 0 2px}.qvs{font-size:30px}
+.short .crest.xl{width:48px;height:56px}.short .qnm{font-size:17px}.short .qrt{gap:1px}.short .qst{font-size:13px}.short .qside{gap:2px;padding:6px 8px}.short .qlg button,.short .qcr button{flex-basis:28px;width:28px;height:28px;min-height:28px}
 /* ---- 4D motion ---- */
 .scr.on>.mw,.scr.on>.panel{animation:scrIn .55s cubic-bezier(.2,.9,.25,1.15) both}
 @keyframes scrIn{from{opacity:0;transform:translateY(40px) rotateX(22deg) scale(.92)}to{opacity:1}}
@@ -333,13 +347,15 @@ select{font:inherit;font-size:15px;color:var(--ink);background:rgba(0,0,0,.35);b
    <button class="ft" data-go="pl" style="--c:#ff9f1c"><small>KARİYER</small><b>OYUNCU KARİYERİ</b><span>Futbolcunu yarat, yıldız ol</span></button>
    <button class="ft fleg" data-go="legends" style="--c:#ffd23f"><small>YENİ · EFSANELER</small><b>EFSANELER LİGİ</b><span>Maradona · Zidane · Ronaldo · Messi</span></button>
    <button class="ft" data-go="cup" style="--c:#ff4d6d"><small>TURNUVA</small><b>KUPALAR</b><span>Dünya · Şampiyonlar · Efsaneler</span></button>
-   <button class="ft fon" data-go="online" style="--c:#22d3ee"><small>YENİ · ÇOK OYUNCULU</small><b>ONLINE MAÇ</b><span>Arkadaşınla kodla eşleş, karşı karşıya oyna</span></button>
+   <button class="ft fon" data-go="online" style="--c:#22d3ee"><small>ONLINE 1 · ARKADAŞINLA</small><b>ONLINE MAÇ</b><span>Kodla eşleş, karşı karşıya oyna</span></button>
+   <button class="ft fon" data-go="rank" style="--c:#a78bfa"><small>ONLINE 2 · RAKİP BUL</small><b>BÖLÜMLER</b><span>Herkesle ya da botla · kazandıkça zorlaşır</span></button>
   </div><div class="conts" id="cont"></div></section>
   <section class="fp" data-fp="play"><div class="fgrid f3">
    <button class="ft fbig" data-go="quick" style="--c:#00e68a"><small>OYNA</small><b>HIZLI MAÇ</b><span>İstediğin iki takımı seç</span></button>
    <button class="ft fleg" data-go="legends" style="--c:#ffd23f"><small>EFSANELER</small><b>EFSANE MAÇI</b><span>Tarihin en büyük kadroları</span></button>
    <button class="ft" data-go="cup" style="--c:#ff4d6d"><small>TURNUVA</small><b>KUPA MODU</b><span>Eleme usulü, şampiyon ol</span></button>
-   <button class="ft fon" data-go="online" style="--c:#22d3ee"><small>ÇOK OYUNCULU</small><b>ONLINE MAÇ</b><span>Oda kur ya da kodla katıl</span></button>
+   <button class="ft fon" data-go="online" style="--c:#22d3ee"><small>ONLINE 1</small><b>ONLINE MAÇ</b><span>Oda kur ya da kodla katıl</span></button>
+   <button class="ft fon" data-go="rank" style="--c:#a78bfa"><small>ONLINE 2</small><b>BÖLÜMLER</b><span>Rakip bul, lig atla</span></button>
   </div></section>
   <section class="fp" data-fp="car"><div class="fgrid f3">
    <button class="ft fbig" data-go="mgr" style="--c:#3d8bff"><small>KARİYER</small><b>TEKNİK DİREKTÖR</b><span>Diziliş, taktik, transfer ve lig şampiyonluğu</span></button>
@@ -369,8 +385,17 @@ select{font:inherit;font-size:15px;color:var(--ink);background:rgba(0,0,0,.35);b
   </div>
   <div id="onBody" class="onBody"></div>
   <p id="onStat" class="onStat">Oda kur ya da bir odaya katıl.</p>
-  <p class="note">Oda sahibi ev sahibi takımı, katılan oyuncu deplasman takımını yönetir. Bağlantı cihazdan cihaza kurulur, iki taraf da internete bağlı olmalı.</p>
+  <p class="note">Oda sahibi ev sahibi takımı, katılan oyuncu deplasman takımını yönetir. İki taraf da internete bağlı olmalı; Wi-Fi ve mobil veride çalışır.</p>
   <div class="row"><button class="ghost" id="onBack">Geri</button></div>
+</div></div>
+
+<div id="rank" class="scr"><div class="mw onw">
+  <h2 class="h2 qh">ONLINE 2 · BÖLÜMLER</h2>
+  <div id="rkBody" class="rkBody"></div>
+  <button class="big" id="rkGo">RAKİP BUL</button>
+  <p id="rkStat" class="onStat"></p>
+  <p class="note">Çevrimiçi başka bir oyuncu da rakip arıyorsa onunla eşleşirsin. 12 saniye içinde kimse bulunamazsa BOT etiketli bir rakiple oynarsın. Galibiyet +3, beraberlik +1, mağlubiyet −1 puan; 9 puanda bir üst lige çıkarsın ve rakipler güçlenir.</p>
+  <div class="row"><button class="ghost" id="rkBack">Geri</button></div>
 </div></div>
 
 <div id="quick" class="scr"><div class="mw qsw">
@@ -560,9 +585,9 @@ function assign(ti,xi,form){
 }
 
 /* ---------- screens ---------- */
-const SCR=['#menu','#online','#quick','#picker','#newc','#hub','#cupS','#edit','#help','#pz','#end','#subs'];
+const SCR=['#menu','#online','#rank','#quick','#picker','#newc','#hub','#cupS','#edit','#help','#pz','#end','#subs'];
 function go(id){if(id==='#hub')world(1);else if(id&&!['#picker','#pz','#subs','#help','#end'].includes(id))world(0);for(const s of SCR)$(s).classList.toggle('on',s===id);$('#hud').style.display=id?'none':'block';
- if(id==='#menu')renderMenu();if(id==='#hub')renderHub();if(id==='#cupS')renderCup();if(id==='#edit')renderEdit();if(id==='#quick')drawQuick();if(id==='#online')drawOnline()}
+ if(id==='#menu')renderMenu();if(id==='#hub')renderHub();if(id==='#cupS')renderCup();if(id==='#edit')renderEdit();if(id==='#quick')drawQuick();if(id==='#online')drawOnline();if(id==='#rank'){drawRank();onStat('Rakip bul ile çevrimiçi bir oyuncu aranır; kimse yoksa bot ile oynarsın.')}}
 function show(id,on){$(id).classList.toggle('on',!!on)}
 /* ---------- crests: national teams get a flag shield, clubs get an original heraldic badge in their colours ---------- */
 let CRN=0;
@@ -624,6 +649,7 @@ document.querySelectorAll('[data-ft]').forEach(b=>b.onclick=()=>{document.queryS
 $('#app').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const v=g.dataset.go;initAudio();
  if(v==='legends'){const e=TEAMS.map((T,i)=>T.cat==='e'?i:-1).filter(i=>i>=0);set.h=e[Math.random()*e.length|0];do set.a=e[Math.random()*e.length|0];while(set.a===set.h);go('#quick');return}
  if(v==='online'){go('#online');drawOnline();return}
+ if(v==='rank'){go('#rank');drawRank();return}
  if(v==='quick')go('#quick');else if(v==='hub'){TAB='mac';go('#hub')}else if(v==='cupS')go('#cupS');else if(v==='edit')go('#edit');
  else if(v==='help')show('#help',1);
  else{NC.mode=v;openNew()}});
@@ -677,12 +703,13 @@ $('#fsB').onclick=()=>fullscreen(true);
 function fullscreen(toggle){try{const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(document.fullscreenElement){if(toggle)document.exitFullscreen()}else if(f){const q=f.call(d);q&&q.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{}).finally(()=>setTimeout(resize,300))}}catch(e){}}
 $('#pause').onclick=()=>{if(!S||S.over)return;paused=S.online!=='guest';$('#subB').style.display=S.lock?'none':'';show('#pz',1)};
 $('#resume').onclick=()=>{paused=false;show('#pz',0)};
-$('#onHost').onclick=()=>{initAudio();hostRoom()};$('#onJoin').onclick=()=>{initAudio();joinRoom()};$('#onBack').onclick=()=>{netClose();go('#menu')};
+$('#onHost').onclick=()=>{initAudio();NET.rk=false;hostRoom()};$('#onJoin').onclick=()=>{initAudio();NET.rk=false;joinRoom()};$('#onBack').onclick=()=>{netClose();go('#menu')};
+$('#rkGo').onclick=()=>{initAudio();seekMatch()};$('#rkBack').onclick=()=>{netClose();go('#menu')};
 $('#gwP').onclick=()=>goalList('#pz');$('#gwE').onclick=()=>goalList('#end');
 $('#glist').onclick=e=>{const b=e.target.closest('[data-gi]'),bk=$('#glist').dataset.back;if(b){show('#glist',0);startReplay(S.goals[+b.dataset.gi],'view',bk)}else if(e.target.id==='glX'){show('#glist',0);show(bk,1)}};
 $('#quit').onclick=()=>{if(S&&S.online){NET.role=null;netClose()}paused=false;try{speechSynthesis.cancel()}catch(e){}$('#cmt').classList.remove('on');const cm=S&&S.cm;S=null;go(cm==='cup'?'#cupS':cm?'#hub':'#menu')};
-$('#menuB').onclick=()=>{S=null;go('#menu')};
-$('#again').onclick=()=>{show('#end',0);newMatch(...LASTM)};
+$('#menuB').onclick=()=>{if(NET.role)netClose();S=null;go('#menu')};
+$('#again').onclick=()=>{if(S&&(S.rk||S.online)){const rk=S.rk;if(NET.role)netClose();show('#end',0);S=null;go(rk?'#rank':'#online');return}show('#end',0);newMatch(...LASTM)};
 $('#contB').onclick=()=>{const cm=S&&S.cm;S=null;TAB='mac';go(cm==='cup'?'#cupS':'#hub')};
 $('#bCam').onclick=()=>{if(S){S.pcam=!S.pcam;$('#bBack').style.display=S.pcam&&S.lock?'':'none'}};
 $('#bBack').onclick=()=>{if(S&&S.pcam){S.yawT=S.yawT?0:Math.PI;S.camMan=5;$('#bBack').classList.toggle('on',!!S.yawT)}};
@@ -961,37 +988,79 @@ function newMatch(h,a,o){
  S.introT=performance.now()/1000;S.pt+=3.2;try{const v=$('#vs');$('#vsA').textContent=S.tm[0].n;$('#vsB').textContent=S.tm[1].n;v.style.setProperty('--a',T[0].c1);v.style.setProperty('--b',T[1].c1);
   v.classList.remove('on');void v.offsetWidth;v.classList.add('on');clearTimeout(S.vsT);S.vsT=setTimeout(()=>v.classList.remove('on'),3300)}catch(e){}
 }
-/* ---------- ONLINE: host simulates, guest sends input and draws host snapshots (WebRTC via PeerJS) ---------- */
-const NET={peer:null,conn:null,role:null,code:'',team:0,oppTeam:null,lastSend:0,snaps:[],evq:[]};
-function loadPeer(cb){if(window.Peer)return cb();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js';s.onload=cb;
- s.onerror=()=>{const t=document.createElement('script');t.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';t.onload=cb;t.onerror=()=>onStat('Bağlantı kütüphanesi yüklenemedi. İnternetini kontrol et.');document.head.appendChild(t)};document.head.appendChild(s)}
-const ICE={config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'},{urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},{urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}]}};
-function onStat(t,ok){const e=$('#onStat');if(e){e.textContent=t;e.classList.toggle('ok',!!ok)}}
-function netSend(o){try{if(NET.conn&&NET.conn.open)NET.conn.send(o)}catch(e){}}
-function netClose(why){if(S&&S.online&&!why)S.online=null;try{NET.conn&&NET.conn.close()}catch(e){}try{NET.peer&&NET.peer.destroy()}catch(e){}const was=NET.role;NET.peer=NET.conn=null;NET.role=null;NET.oppTeam=null;drawOnline();
- if(why&&was&&S&&S.online&&!S.over){msg('BAĞLANTI KOPTU',why,3);S.over=true;setTimeout(()=>go('#menu'),2500)}}
-function hostRoom(){netClose();NET.code=Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('');NET.role='host';onStat('Oda açılıyor...');drawOnline();
- loadPeer(()=>{const p=NET.peer=new Peer('futbolzevki-'+NET.code,ICE);
-  p.on('open',()=>{onStat('Oda hazır. Arkadaşın bu kodu girsin: '+NET.code,1);drawOnline()});
-  p.on('error',e=>{if(e.type==='unavailable-id'){hostRoom();return}onStat('Hata: '+(e.type||e))});
-  p.on('connection',c=>{if(NET.conn&&NET.conn.open){c.close();return}NET.conn=c;c.on('open',()=>{onStat('Rakip bağlandı!',1);netSend({t:'hi',team:set.h});drawOnline()});c.on('data',onNet);c.on('close',()=>netClose('Rakip oyundan çıktı'))})})}
-function joinRoom(){const code=($('#onCode').value||'').trim().toUpperCase();if(code.length<4){onStat('Önce oda kodunu yaz');return}netClose();NET.role='guest';NET.code=code;onStat('Bağlanılıyor...');drawOnline();
- loadPeer(()=>{const p=NET.peer=new Peer(undefined,ICE);
-  p.on('open',()=>{const c=NET.conn=p.connect('futbolzevki-'+code,{reliable:true,serialization:'json'});
-   c.on('open',()=>{onStat('Bağlandın! Oda sahibi maçı başlatacak.',1);netSend({t:'hi',team:set.h});drawOnline()});c.on('data',onNet);c.on('close',()=>netClose('Oda sahibi oyundan çıktı'))});
-  p.on('error',e=>onStat(e.type==='peer-unavailable'?'Bu kodla oda bulunamadı':'Hata: '+(e.type||e)))})}
-function hostStart(){if(!NET.conn||NET.oppTeam==null)return;const o={h:set.h,a:NET.oppTeam,form:$('#qForm')?$('#qForm').value:'4-3-3',dur:set.dur,spd:set.spd,diff:set.diff};netSend({t:'start',...o});startOnline(o,'host')}
-function startOnline(o,role){set.dur=o.dur;set.spd=o.spd;startGame();newMatch(o.h,o.a,{form:o.form,online:role});S.online=role;
+/* ---------- ONLINE: host simulates, guest sends input and draws host snapshots.
+   Transport: public MQTT-over-WebSocket brokers (works behind any NAT / mobile network, no own server needed) ---------- */
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const NET={cli:null,bi:0,role:null,code:'',id:Math.random().toString(36).slice(2,10),peer:null,last:0,lastSend:0,snaps:[],evq:[],oppTeam:null,auto:false,rk:false,seek:null,hiT:null};
+function loadMqtt(cb,fail){if(window.mqtt)return cb();const s=document.createElement('script');s.src='https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js';s.onload=cb;
+ s.onerror=()=>{const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js';t.onload=cb;t.onerror=()=>{onStat('Bağlantı kütüphanesi yüklenemedi. İnternetini kontrol et.');fail&&fail()};document.head.appendChild(t)};document.head.appendChild(s)}
+function mqConnect(cb,bi=0,fail){if(NET.cli&&NET.cli.connected)return cb();
+ loadMqtt(()=>{let done=false;const c=mqtt.connect(BROKERS[bi],{clientId:'fz_'+NET.id+'_'+Math.random().toString(36).slice(2,6),clean:true,connectTimeout:5000,reconnectPeriod:0,keepalive:15});
+  c.on('connect',()=>{if(done)return;done=true;NET.cli=c;NET.bi=bi;c.on('message',onMq);c.on('close',()=>{if(NET.cli===c&&NET.peer)netClose('Sunucu bağlantısı koptu')});cb()});
+  c.on('error',()=>{});
+  setTimeout(()=>{if(done)return;done=true;try{c.end(true)}catch(e){}if(bi+1<BROKERS.length){onStat('Başka sunucu deneniyor...');mqConnect(cb,bi+1,fail)}else{onStat('Online sunucuya bağlanılamadı. İnternetini kontrol et.');fail&&fail()}},6000)},fail)}
+const topic=s=>'futbolzevki/v2/'+NET.code+'/'+s;
+function onStat(t,ok){const e=$('#onStat')||$('#rkStat');[$('#onStat'),$('#rkStat')].forEach(x=>{if(x){x.textContent=t;x.classList.toggle('ok',!!ok)}})}
+function netSend(o){if(!NET.cli||!NET.cli.connected||!NET.code)return;o.f=NET.id;try{NET.cli.publish(topic(NET.role==='host'?'g':'h'),JSON.stringify(o),{qos:o.t==='s'||o.t==='i'||o.t==='ping'?0:1})}catch(e){}}
+function onMq(tp,pl){let d;try{d=JSON.parse(pl.toString())}catch(e){return}if(!d||d.f===NET.id)return;
+ if(tp==='futbolzevki/v2/lobby'){lobbyMsg(d);return}
+ if(d.t==='hi'){if(NET.role==='host'&&NET.peer&&NET.peer!==d.f)return;NET.peer=d.f}else if(NET.peer&&d.f!==NET.peer)return;
+ NET.last=performance.now();if(d.t==='bye'){netClose(NET.role==='host'?'Rakip oyundan çıktı':'Oda sahibi oyundan çıktı');return}if(d.t==='ping')return;onNet(d)}
+{const iv_=setInterval(()=>{if(!NET.cli||!NET.code)return;const now=performance.now();if(!(S&&S.online))netSend({t:'ping'});if(NET.peer&&NET.last&&now-NET.last>9000)netClose('Bağlantı koptu')},2000);if(iv_&&iv_.unref)iv_.unref()}
+function netClose(why){if(S&&S.online&&!why)S.online=null;const was=NET.role,c=NET.cli;if(NET.peer)netSend({t:'bye'});stopSeek();clearInterval(NET.hiT);
+ NET.role=null;NET.peer=null;NET.oppTeam=null;NET.auto=false;NET.code='';NET.last=0;
+ if(c)setTimeout(()=>{try{c.end(true)}catch(e){}if(NET.cli===c)NET.cli=null},250);drawOnline();
+ if(why&&was&&S&&S.online&&!S.over){msg('BAĞLANTI KOPTU',why,3);S.over=true;S.online=null;setTimeout(()=>go('#menu'),2500)}else if(why)onStat(why)}
+function newCode(){return Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('')}
+function hostRoom(code,auto){if(NET.role)netClose();NET.role='host';NET.code=code||newCode();NET.auto=!!auto;onStat('Oda açılıyor...');drawOnline();
+ mqConnect(()=>{NET.cli.subscribe(topic('h'),{qos:1},()=>{onStat(auto?'Rakip bağlanıyor...':'Oda hazır. Arkadaşın bu kodu girsin: '+NET.code,1);drawOnline()})})}
+function joinRoom(code,auto){code=(code||($('#onCode')?$('#onCode').value:'')||'').trim().toUpperCase();if(code.length<4){onStat('Önce oda kodunu yaz');return}
+ if(NET.role)netClose();NET.role='guest';NET.code=code;NET.auto=!!auto;onStat('Bağlanılıyor...');drawOnline();
+ mqConnect(()=>{NET.cli.subscribe(topic('g'),{qos:1},()=>{let n=0;clearInterval(NET.hiT);const hi=()=>{if(NET.peer){clearInterval(NET.hiT);return}if(++n>6){clearInterval(NET.hiT);onStat('Bu kodla açık oda bulunamadı');return}netSend({t:'hi',team:set.h})};hi();NET.hiT=setInterval(hi,1500)})})}
+function hostStart(){if(!NET.peer||NET.oppTeam==null)return;const o={t:'start',h:set.h,a:NET.oppTeam,form:$('#qForm')?$('#qForm').value:'4-3-3',dur:set.dur,spd:set.spd,diff:set.diff,rk:NET.rk?1:0};
+ if(o.a===o.h){const alt=TEAMS.findIndex((T,i)=>i!==o.h&&T.lg===TEAMS[o.h].lg);if(alt>=0)o.a=alt}netSend(o);startOnline(o,'host')}
+function startOnline(o,role){if(S&&S.online)return;set.dur=o.dur;set.spd=o.spd;startGame();newMatch(o.h,o.a,{form:o.form,online:role});S.online=role;S.rk=!!o.rk;
  if(role==='host'){S.R2={ctrl:S.P.filter(p=>p.t===1&&p.role!=='KL').sort((a,b)=>dist(a,S.b)-dist(b,S.b))[0],swc:0,press:0,chg:-1,cht:'n',mjx:0,mjy:0}}
  else{S.ctrl=null;NET.snaps=[]}}
-const r1=v=>Math.round(v*10)/10;
-function hostSnap(now){if(!S||S.online!=='host'||now-NET.lastSend<50)return;NET.lastSend=now;const b=S.b,ix=p=>p?S.P.indexOf(p):-1;
- netSend({t:'s',P:S.P.map(p=>[r1(p.x),r1(p.y),r1(p.vx),r1(p.vy),r1(p.fx),r1(p.fy),r1(p.an),r1(p.kk),r1(p.sl),r1(p.sk),p.wind?1:0,p.jk>0?1:0,r1(p.st),p.kt||0]),
+/* ---------- ONLINE 2: find a real opponent in the public lobby, otherwise a clearly-labelled bot; divisions get harder as you win ---------- */
+const RKN=['Lig 10','Lig 9','Lig 8','Lig 7','Lig 6','Lig 5','Lig 4','Lig 3','Lig 2','Lig 1','Elit Lig'];
+let RK=ls.get('fz4r',null)||{d:0,p:0,w:0,dr:0,l:0,best:0};
+const saveRK=()=>ls.set('fz4r',RK);
+const BOTN=['Kartal','Şimşek','Aslan','Fırtına','Yıldırım','Kaplan','Bozkurt','Tayfun','Kasırga','Çelik','Atmaca','Poyraz'];
+function rkDiff(){return{lvl:RK.d<3?0:RK.d<7?1:2,drift:Math.round(-4+RK.d*1.7)}}
+function drawRank(){const e=$('#rkBody');if(!e)return;const T=TEAMS[set.h],need=9,pc=Math.min(1,RK.p/need);
+ e.innerHTML=`<div class="rkDiv"><small>BÖLÜM</small><b>${RKN[RK.d]}</b><div class="rkBar"><i style="width:${pc*100}%"></i></div><span>${RK.p}/${need} puan · terfi için</span></div>
+ <div class="rkRec"><div><b>${RK.w}</b><small>G</small></div><div><b>${RK.dr}</b><small>B</small></div><div><b>${RK.l}</b><small>M</small></div></div>
+ <div class="onTeam">${crest(set.h,'s')}<div><small>TAKIMIN</small><b>${esc(T.n)}</b></div><button class="ghost sm" id="rkPick">Değiştir</button></div>
+ <p class="note">Rakip zorluğu: ${['Kolay','Orta','Zor'][rkDiff().lvl]} · Rakip güç bonusu ${rkDiff().drift>=0?'+':''}${rkDiff().drift}</p>`;
+ $('#rkPick').onclick=()=>openPicker('Takımını seç',i=>{set.h=i},'#rank',null,null)}
+let SEEKT=null;
+function stopSeek(){if(NET.seek){clearInterval(NET.seek.iv);clearTimeout(NET.seek.to);try{NET.cli&&NET.cli.unsubscribe('futbolzevki/v2/lobby')}catch(e){}NET.seek=null}}
+function seekMatch(){if(NET.seek||NET.role)return;onStat('Rakip aranıyor...');let left=12;
+ mqConnect(()=>{NET.cli.subscribe('futbolzevki/v2/lobby',{qos:0});const pub=()=>{try{NET.cli.publish('futbolzevki/v2/lobby',JSON.stringify({t:'seek',f:NET.id,d:RK.d,team:set.h}))}catch(e){}};
+  NET.seek={iv:setInterval(()=>{pub();left--;onStat(`Rakip aranıyor... ${Math.max(0,left)}`);if(left<=0){stopSeek();botMatch()}},1000)};pub()},0,()=>{NET.seek=null;botMatch()});NET.seek=NET.seek||{iv:0,to:0}}
+function lobbyMsg(d){if(!NET.seek)return;
+ if(d.t==='seek'&&d.f!==NET.id&&NET.id<d.f){const code='R'+NET.id.slice(0,5).toUpperCase();stopSeek();
+  try{NET.cli.publish('futbolzevki/v2/lobby',JSON.stringify({t:'pair',f:NET.id,to:d.f,code}),{qos:1})}catch(e){}NET.rk=true;onStat('Rakip bulundu! Bağlanılıyor...',1);hostRoom(code,true)}
+ else if(d.t==='pair'&&d.to===NET.id){stopSeek();NET.rk=true;onStat('Rakip bulundu! Bağlanılıyor...',1);joinRoom(d.code,true)}}
+function botMatch(){const my=tOvr(set.h),{lvl,drift}=rkDiff(),pool=TEAMS.map((T,i)=>i).filter(i=>i!==set.h&&T_ok(i)).sort((a,b)=>Math.abs(tOvr(a)-my)-Math.abs(tOvr(b)-my)).slice(0,8),opp=pool[Math.random()*pool.length|0];
+ const bn='BOT · '+BOTN[Math.random()*BOTN.length|0]+(10+Math.random()*90|0);onStat(`Şu an çevrimiçi rakip yok. Bot ile eşleştin: ${bn}`,1);
+ setTimeout(()=>{if(!$('#rank').classList.contains('on'))return;const keep=set.diff;set.diff=lvl;startGame();newMatch(set.h,opp,{form:'4-3-3',drift:[0,drift]});set.diff=keep;S.rk=true;S.bot=bn;
+  $('#h1').innerHTML+=`<small class="botTag">BOT</small>`},1600)}
+const T_ok=i=>TEAMS[i].cat!=='e';
+function rankAfter(my,op){const r=my>op?'w':my<op?'l':'d',old=RK.d;if(r==='w'){RK.w++;RK.p+=3}else if(r==='d'){RK.dr++;RK.p+=1}else{RK.l++;RK.p-=1}
+ let note='';if(RK.p>=9&&RK.d<RKN.length-1){RK.d++;RK.p=0;note=`<b class="up">▲ TERFİ! ${RKN[RK.d]}</b> · Rakipler artık daha zor.`}else if(RK.p<0){if(RK.d>0){RK.d--;RK.p=4;note=`<b class="down">▼ Küme düştün: ${RKN[RK.d]}</b>`}else RK.p=0}
+ RK.best=Math.max(RK.best,RK.d);saveRK();
+ return `<div class="rkAfter">${RKN[old]} · ${r==='w'?'+3':r==='d'?'+1':'−1'} puan ${note?'<br>'+note:''}<br><small>${RK.p}/9 puan · ${RK.w}G ${RK.dr}B ${RK.l}M</small></div>`}
+const r1=v=>Math.round(v*10)/10,r0=Math.round;
+function hostSnap(now){if(!S||S.online!=='host'||now-NET.lastSend<66)return;NET.lastSend=now;const b=S.b,ix=p=>p?S.P.indexOf(p):-1;
+ netSend({t:'s',P:S.P.map(p=>[r0(p.x),r0(p.y),r0(p.vx),r0(p.vy),r1(p.fx),r1(p.fy),r1(p.an),r1(p.kk),r1(p.sl),r1(p.sk),p.wind?1:0,p.jk>0?1:0,r1(p.st),p.kt||0]),
   b:[r1(b.x),r1(b.y),r1(b.z),r1(b.vx),r1(b.vy),r1(b.vz),ix(b.o),b.shot?1:0],sc:S.score,tt:r1(S.t),ph:S.phase,c0:ix(S.ctrl),c1:ix(S.R2&&S.R2.ctrl),hf:S.half,pz:paused?1:0,
   cel:S.cel?[ix(S.cel.p),S.cel.type,r1(S.cel.t),S.cel.arr?1:0,r1(S.cel.at||0)]:null,ev:NET.evq.splice(0)})}
 function onNet(d){if(!d||!d.t)return;
- if(d.t==='hi'){NET.oppTeam=d.team;drawOnline();return}
+ if(d.t==='hi'){NET.oppTeam=d.team;if(NET.role==='host'){netSend({t:'hi',team:set.h});onStat('Rakip bağlandı!',1);if(NET.auto&&!(S&&S.online))setTimeout(hostStart,900)}else{clearInterval(NET.hiT);onStat(NET.auto?'Bağlandın! Maç başlıyor...':'Bağlandın! Oda sahibi maçı başlatacak.',1)}drawOnline();return}
  if(d.t==='start'&&NET.role==='guest'){startOnline(d,'guest');return}
+ if(d.t==='hi2')return;
  if(d.t==='i'&&S&&S.online==='host'){inp2.jx=d.jx;inp2.jy=d.jy;inp2.sh=!!d.sh;inp2.sp=!!d.sp;inp2.prH=!!d.pr;if(d.e){const e=d.e;if(e.shD)inp2.shD=true;if(e.shU)inp2.shU=true;if(e.skE)inp2.skE=true;if(e.plE)inp2.plE=true;if(e.psE)inp2.psE=e.psE}return}
  if(d.t==='s'&&S&&S.online==='guest'){d.at=performance.now();NET.snaps.push(d);if(NET.snaps.length>3)NET.snaps.shift();(d.ev||[]).forEach(guestEvent);return}
  if(d.t==='end'&&S&&S.online==='guest'){S.score=d.sc;hud();S.over=false;endMatch();return}}
@@ -1000,7 +1069,7 @@ function guestEvent(e){try{if(e.k==='com')com(e.a[0],e.a[1],e.a[2],e.a[3],e.a[4]
 /* guest: interpolate between the two latest host snapshots, send own input ~30x/s */
 const gEdge={};
 function guestTick(now){if(!S||S.online!=='guest')return;
- if(now-NET.lastSend>33){NET.lastSend=now;netSend({t:'i',jx:r1(inp.jx),jy:r1(inp.jy),sh:inp.sh?1:0,sp:inp.sp?1:0,pr:inp.prH?1:0,e:{shD:inp.shD,shU:inp.shU,skE:inp.skE,plE:inp.plE,psE:inp.psE}});clearIn()}
+ if(now-NET.lastSend>50){NET.lastSend=now;netSend({t:'i',jx:r1(inp.jx),jy:r1(inp.jy),sh:inp.sh?1:0,sp:inp.sp?1:0,pr:inp.prH?1:0,e:{shD:inp.shD,shU:inp.shU,skE:inp.skE,plE:inp.plE,psE:inp.psE}});clearIn()}
  const N=NET.snaps;if(!N.length)return;const B=N[N.length-1],dt_=Math.min(.1,(now-B.at)/1000);
  S.P.forEach((p,k)=>{const q=B.P[k];if(!q)return;const tx=q[0]+q[2]*dt_,ty=q[1]+q[3]*dt_;
   if(Math.hypot(tx-p.x,ty-p.y)>40){p.x=tx;p.y=ty}else{p.x+=(tx-p.x)*.45;p.y+=(ty-p.y)*.45}
@@ -1493,10 +1562,10 @@ function ballPhys(dt){
 }
 function endMatch(){
  if(S.over)return;S.over=true;snd('wh',3);if(S.online==='host')netSend({t:'end',sc:S.score});com('end','',scl());const[a,c]=S.score,T=S.tm,ps=S.poss[0]+S.poss[1]||1,p0=Math.round(S.poss[0]/ps*100);
- $('#eT').textContent=a>c?'KAZANDIN!':a<c?'KAYBETTİN':'BERABERE';
+ const my=S.online==='guest'?c:a,op=S.online==='guest'?a:c;$('#eT').textContent=my>op?'KAZANDIN!':my<op?'KAYBETTİN':'BERABERE';
  $('#eS').textContent=`${T[0].a} ${a} - ${c} ${T[1].a}`;
  $('#eSt').innerHTML=`<b>${S.shots[0]}</b><span>Şut</span><b>${S.shots[1]}</b><b>%${p0}</b><span>Topla oynama</span><b>%${100-p0}</b><b>${S.fouls[0]}</b><span>Faul</span><b>${S.fouls[1]}</b><b>${S.cards[0]}</b><span>Sarı kart</span><b>${S.cards[1]}</b>`;
- const car=!!S.cm;$('#eC').innerHTML=S.cm==='cup'?cupAfter(a,c):car?careerAfter(a,c):'';
+ const car=!!S.cm;$('#eC').innerHTML=S.rk?rankAfter(my,op):S.cm==='cup'?cupAfter(a,c):car?careerAfter(a,c):'';$('#again').textContent=S.rk?'YENİ RAKİP BUL':S.online?'YENİ ODA':'TEKRAR OYNA';
  $('#again').style.display=$('#menuB').style.display=car?'none':'';$('#contB').style.display=car?'':'none';
  setTimeout(()=>show('#end',1),900);
 }
