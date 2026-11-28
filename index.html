@@ -175,6 +175,48 @@ button:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
 .seg button.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 3px 8px rgba(0,0,0,.3)}
 .cb{box-shadow:0 6px 0 rgba(0,0,0,.3),0 10px 18px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.35)!important;background-image:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),rgba(255,255,255,0) 60%)!important}.cb:active{transform:translateY(4px) scale(.97)}
 #sb{box-shadow:0 6px 16px rgba(0,0,0,.45)}
+/* ---- EA FC style home ---- */
+#menu{padding:0;align-items:stretch;background:linear-gradient(90deg,rgba(4,7,18,.88) 0%,rgba(4,7,18,.62) 48%,rgba(4,7,18,.05) 75%,rgba(4,7,18,.25) 100%)}
+.fmw{display:flex;flex-direction:column;width:100%;min-height:100%;padding:14px 22px 10px;gap:12px;text-align:left}
+.fh{display:flex;align-items:center;gap:22px}
+.flogo{font:italic 900 26px/1 'Saira Condensed',sans-serif;letter-spacing:.02em;color:#fff;transform:skewX(-6deg);white-space:nowrap}
+.flogo b{color:#00e68a;margin-left:4px}
+.ftabs{display:flex;gap:4px;flex:1}
+.ftabs button{flex:0 0 auto;background:none;border:0;border-radius:0;min-height:36px;padding:0 14px;font:800 17px 'Saira Condensed';letter-spacing:.08em;color:rgba(255,255,255,.55);opacity:1;position:relative;box-shadow:none}
+.ftabs button.on{color:#fff}.ftabs button.on:after{content:'';position:absolute;left:10px;right:10px;bottom:0;height:3px;background:#00e68a;border-radius:2px;box-shadow:0 0 12px #00e68a}
+.fic{flex:0 0 40px;width:40px;height:40px;min-height:40px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:18px;opacity:1;padding:0}
+.fp{display:none;flex:1;flex-direction:column;gap:10px}.fp.on{display:flex;animation:fpIn .45s cubic-bezier(.2,.9,.25,1.1) both}
+@keyframes fpIn{from{opacity:0;transform:translateX(-30px)}}
+.fgrid{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;width:min(64%,820px);flex:1;min-height:220px;max-height:440px}
+.fgrid.f3{grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr}
+.ft{position:relative;overflow:hidden;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;padding:14px 16px;border-radius:6px;min-height:0;
+ background:linear-gradient(155deg,rgba(255,255,255,.1),rgba(255,255,255,0) 45%),linear-gradient(0deg,rgba(6,10,24,.92),rgba(14,22,46,.78));border:1px solid rgba(255,255,255,.12);opacity:1;
+ box-shadow:0 10px 24px rgba(0,0,0,.45);transition:transform .16s ease,box-shadow .16s ease,border-color .16s}
+.ft:before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.ft:after{content:'';position:absolute;right:-30%;top:-40%;width:80%;height:140%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.22;transform:rotate(18deg)}
+.ft small{font:800 12px 'Saira Condensed';letter-spacing:.18em;color:var(--c)}
+.ft b{font:italic 900 clamp(20px,2.6vw,30px)/1 'Saira Condensed';letter-spacing:.01em;color:#fff}
+.ft span{font-size:13px;color:rgba(255,255,255,.72)}
+.ft:hover,.ft:focus-visible{transform:scale(1.035);border-color:#fff;box-shadow:0 0 0 2px #fff,0 0 26px color-mix(in srgb,var(--c) 70%,transparent),0 14px 30px rgba(0,0,0,.5);z-index:2;outline:none}
+.ft:active{transform:scale(.98)}
+.fbig{grid-row:span 2}.fbig b{font-size:clamp(30px,4.2vw,50px)}
+.fbig em{position:absolute;top:16px;left:18px;right:16px;display:flex;align-items:center;gap:8px;font-style:normal}
+.fbig em b{font:900 20px 'Saira Condensed'}.fbig em i{font:italic 900 16px 'Saira Condensed';color:#00e68a;font-style:italic}
+.fleg{background:linear-gradient(155deg,rgba(255,210,63,.22),rgba(255,210,63,0) 50%),linear-gradient(0deg,rgba(24,18,4,.92),rgba(46,36,10,.8))}
+.fleg b{background:linear-gradient(90deg,#fff3b0,#ffd23f,#fff3b0);-webkit-background-clip:text;background-clip:text;color:transparent}
+#menu .conts{width:min(64%,820px)}#menu .cont{border-radius:6px;background:#00e68a;color:#04120a;text-align:left}
+.fset{width:min(64%,820px);display:flex;flex-direction:column;gap:10px;background:rgba(6,10,24,.78);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:14px}
+.fset .opts{justify-content:flex-start;margin:0}
+.ff{display:flex;gap:18px;align-items:center;font:700 13px 'Saira Condensed';letter-spacing:.05em;color:rgba(255,255,255,.75);flex-wrap:wrap}
+.ff i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:#111;font:900 11px Saira;font-style:normal;margin-right:4px}
+.ff .fnote{margin-left:auto;opacity:.55;font-weight:500}#fFeat b{color:#fff}#fFeat .fr{color:#00e68a}
+.narrow .fgrid,.narrow #menu .conts,.narrow .fset{width:100%}.narrow .fgrid{grid-template-columns:1fr 1fr;grid-template-rows:none}.narrow .fbig{grid-row:auto;grid-column:span 2;min-height:120px}.narrow .ft{min-height:84px}
+.short .fmw{padding:8px 14px 6px;gap:8px}.short .ft{padding:10px 12px}.short .ft span{font-size:12px}.short .fgrid{min-height:0;gap:8px}.short .ff .fnote{display:none}
+.fbig em>*:not(b):not(i){width:30px!important;height:36px!important;flex:0 0 30px;font-size:9px!important}
+.short .fset{width:min(94%,820px)}.short .fset .seg button{min-height:34px;padding:4px 10px;font-size:13px}.short .fbig em b{font-size:16px}
+.short .ft b{font-size:clamp(17px,2.4vw,24px)}.short .fbig b{font-size:clamp(26px,3.8vw,40px)}
+.scr.on .ft{animation:cardIn .55s cubic-bezier(.2,.9,.25,1.2) both}.scr.on .ft:nth-child(2){animation-delay:.07s}.scr.on .ft:nth-child(3){animation-delay:.14s}.scr.on .ft:nth-child(4){animation-delay:.21s}.scr.on .ft:nth-child(5){animation-delay:.28s}
+
 /* ---- 4D motion ---- */
 .scr.on>.mw,.scr.on>.panel{animation:scrIn .55s cubic-bezier(.2,.9,.25,1.15) both}
 @keyframes scrIn{from{opacity:0;transform:translateY(40px) rotateX(22deg) scale(.92)}to{opacity:1}}
@@ -182,8 +224,8 @@ button:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
 .scr.on .modes .mode:nth-child(1){animation-delay:.05s}.scr.on .modes .mode:nth-child(2){animation-delay:.11s}.scr.on .modes .mode:nth-child(3){animation-delay:.17s}.scr.on .modes .mode:nth-child(4){animation-delay:.23s}.scr.on .modes .mode:nth-child(5){animation-delay:.29s}
 @keyframes cardIn{from{opacity:0;transform:translateZ(-200px) rotateY(-50deg) translateY(40px)}to{opacity:1}}
 .scr.on .tcard{animation:cardIn .45s cubic-bezier(.2,.9,.25,1.2) both}
-#menu .mw{transform:rotateY(calc(var(--px,0)*8deg)) rotateX(calc(var(--py,0)*-7deg));transform-style:preserve-3d}
-#menu h1{animation:titleIn .9s cubic-bezier(.2,.9,.25,1.3) both}@keyframes titleIn{from{opacity:0;transform:translateZ(-300px) rotateX(70deg)}}
+#menu .fgrid{transform:rotateY(calc(var(--px,0)*5deg)) rotateX(calc(var(--py,0)*-4deg));transform-style:preserve-3d}
+#menu .flogo{animation:titleIn .9s cubic-bezier(.2,.9,.25,1.3) both}@keyframes titleIn{from{opacity:0;transform:translateZ(-300px) rotateX(70deg)}}
 #sc.pop{animation:scPop .9s cubic-bezier(.2,.9,.25,1.3)}@keyframes scPop{0%{transform:rotateX(0)}30%{transform:rotateX(180deg) scale(1.6);background:#ffd23f;color:#111}60%{transform:rotateX(360deg) scale(1.25)}100%{transform:none}}
 #sc{display:inline-block}
 #vs{position:absolute;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none;perspective:900px;z-index:3}#vs.on{display:flex}
@@ -242,17 +284,29 @@ select{font:inherit;font-size:15px;color:var(--ink);background:rgba(0,0,0,.35);b
   </div>
 </div>
 
-<div id="menu" class="scr on"><div class="mw">
-  <h1>FUTBOL <b>ZEVKİ</b></h1>
-  <div class="modes">
-    <button class="mode" data-go="quick"><i class="ic"></i><b>Hızlı Maç</b><span>11'e 11, 32 takımdan seç, hemen oyna</span></button>
-    <button class="mode" data-go="cup"><i class="ic"></i><b>Turnuva</b><span>Dünya Kupası ya da Şampiyonlar Kupası</span></button>
-    <button class="mode" data-go="mgr"><i class="ic"></i><b>Teknik Direktör</b><span>Kadro, diziliş, taktik ve lig</span></button>
-    <button class="mode" data-go="pl"><i class="ic"></i><b>Oyuncu Kariyeri</b><span>Futbolcunu yarat, geliş, transfer ol</span></button>
-    <button class="mode" data-go="edit"><i class="ic"></i><b>Takım Editörü</b><span>Oyuncu güçlerini artır ya da azalt</span></button>
-  </div>
-  <div class="conts" id="cont"></div>
-  <div class="opts">
+<div id="menu" class="scr on"><div class="fmw">
+  <header class="fh"><div class="flogo">FUTBOL<b>ZEVKİ</b></div>
+   <nav class="ftabs"><button data-ft="home" class="on">ANA SAYFA</button><button data-ft="play">OYNA</button><button data-ft="car">KARİYER</button><button data-ft="set">AYARLAR</button></nav>
+   <button class="fic" id="fsB" title="Tam ekran">⛶</button></header>
+  <section class="fp on" data-fp="home"><div class="fgrid">
+   <button class="ft fbig" data-go="quick" style="--c:#00e68a"><small>OYNA</small><b>HIZLI MAÇ</b><span>40 takım · 11'e 11 · hemen başla</span><em id="fVs"></em></button>
+   <button class="ft" data-go="mgr" style="--c:#3d8bff"><small>KARİYER</small><b>TEKNİK DİREKTÖR</b><span>Kadro · transfer · lig</span></button>
+   <button class="ft" data-go="pl" style="--c:#ff9f1c"><small>KARİYER</small><b>OYUNCU KARİYERİ</b><span>Futbolcunu yarat, yıldız ol</span></button>
+   <button class="ft fleg" data-go="legends" style="--c:#ffd23f"><small>YENİ · EFSANELER</small><b>EFSANELER LİGİ</b><span>Maradona · Zidane · Ronaldo · Messi</span></button>
+   <button class="ft" data-go="cup" style="--c:#ff4d6d"><small>TURNUVA</small><b>KUPALAR</b><span>Dünya · Şampiyonlar · Efsaneler</span></button>
+  </div><div class="conts" id="cont"></div></section>
+  <section class="fp" data-fp="play"><div class="fgrid f3">
+   <button class="ft fbig" data-go="quick" style="--c:#00e68a"><small>OYNA</small><b>HIZLI MAÇ</b><span>İstediğin iki takımı seç</span></button>
+   <button class="ft fleg" data-go="legends" style="--c:#ffd23f"><small>EFSANELER</small><b>EFSANE MAÇI</b><span>Tarihin en büyük kadroları</span></button>
+   <button class="ft" data-go="cup" style="--c:#ff4d6d"><small>TURNUVA</small><b>KUPA MODU</b><span>Eleme usulü, şampiyon ol</span></button>
+  </div></section>
+  <section class="fp" data-fp="car"><div class="fgrid f3">
+   <button class="ft fbig" data-go="mgr" style="--c:#3d8bff"><small>KARİYER</small><b>TEKNİK DİREKTÖR</b><span>Diziliş, taktik, transfer ve lig şampiyonluğu</span></button>
+   <button class="ft" data-go="pl" style="--c:#ff9f1c"><small>KARİYER</small><b>OYUNCU KARİYERİ</b><span>Göz kamerası, transfer teklifleri</span></button>
+   <button class="ft" data-go="edit" style="--c:#b36bff"><small>KULÜP</small><b>TAKIM EDİTÖRÜ</b><span>Oyuncu güçlerini ayarla</span></button>
+  </div></section>
+  <section class="fp" data-fp="set"><div class="fset">
+   <div class="opts">
     <div class="seg" id="diff"><button data-v="0">Amatör</button><button data-v="1" class="on">Profesyonel</button><button data-v="2">Efsane</button></div>
     <div class="seg" id="dur"><button data-v="240">4 dk</button><button data-v="360" class="on">6 dk</button><button data-v="540">9 dk</button></div>
     <div class="seg" id="vib"><button data-v="1" class="on">Titreşim: Açık</button><button data-v="0">Titreşim: Kapalı</button></div>
@@ -261,8 +315,8 @@ select{font:inherit;font-size:15px;color:var(--ink);background:rgba(0,0,0,.35);b
     <div class="seg" id="com"><button data-v="0">Spiker yok</button><button data-v="1">Spiker yazı</button><button data-v="2" class="on">Spiker sesli</button></div>
     <div class="seg" id="spd"><button data-v="0.68">Yavaş</button><button data-v="0.8" class="on">Normal</button><button data-v="1">Hızlı</button></div>
   </div>
-  <div class="row" style="margin-top:4px"><button class="ghost sm" data-go="help">Kontroller</button><button class="ghost sm" id="fsB">Tam ekran</button></div>
-  <p class="note">Kadrolar ve güç puanları temsilidir, resmi lisanslı değildir.</p>
+  <div class="row"><button class="ghost sm" data-go="help">Kontroller</button></div></div></section>
+  <footer class="ff"><span><i>A</i> Seç</span><span><i>☰</i> Sekmeler</span><span id="fFeat"></span><span class="fnote">Kadrolar ve güç puanları temsilidir, resmi lisanslı değildir.</span></footer>
 </div></div>
 
 <div id="quick" class="scr"><div class="mw">
@@ -465,8 +519,11 @@ function renderMenu(){
  if(C)h+=`<button class="cont" data-go="hub">Kariyere devam · ${C.mode==='mgr'?'Teknik direktör':esc(C.pl.name)} · ${TEAMS[C.team].a} · Sezon ${C.season}</button>`;
  if(K&&!K.done)h+=`<button class="cont" data-go="cupS">Turnuvaya devam · ${CUPN[K.cat]} · ${TEAMS[K.team].a}</button>`;
  $('#cont').innerHTML=h;
+ try{$('#fVs').innerHTML=`${crest(set.h,'s')}<b>${TEAMS[set.h].a}</b><i>VS</i><b>${TEAMS[set.a].a}</b>${crest(set.a,'s')}`}catch(e){}
 }
+document.querySelectorAll('[data-ft]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-ft]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('[data-fp]').forEach(p=>p.classList.toggle('on',p.dataset.fp===b.dataset.ft))});
 $('#app').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const v=g.dataset.go;initAudio();
+ if(v==='legends'){const e=TEAMS.map((T,i)=>T.cat==='e'?i:-1).filter(i=>i>=0);set.h=e[Math.random()*e.length|0];do set.a=e[Math.random()*e.length|0];while(set.a===set.h);go('#quick');return}
  if(v==='quick')go('#quick');else if(v==='hub'){TAB='mac';go('#hub')}else if(v==='cupS')go('#cupS');else if(v==='edit')go('#edit');
  else if(v==='help')show('#help',1);
  else{NC.mode=v;openNew()}});
@@ -1524,11 +1581,13 @@ function buildShow(){if(!window.THREE)return;init3D();const keep=S;
  const pick=[0,1+Math.random()*15|0,16+Math.random()*16|0].map(i=>{const T=TEAMS[i],P=T.P.map((p,j)=>[p,j]).filter(([p])=>p.pos!=='KL').sort((a,b)=>b[0].r-a[0].r)[0];return{T,p:P[0],j:P[1]}});
  S={P:pick.map((o,k)=>({t:k===1?1:0,role:'OS',num:[10,7,9][k],name:o.p.nm,ov:o.p.r,x:0,y:0,fx:0,fy:1,vx:0,vy:0,an:0})),col:[{c1:pick[0].T.c1,c2:pick[0].T.c2},{c1:pick[1].T.c1,c2:pick[1].T.c2}]};
  const k3=S.P[2];S.col.push({c1:pick[2].T.c1,c2:pick[2].T.c2});k3.t=2;
- try{build3D()}finally{S=keep}G3.mode='menu';G3.show=pick;G3.ball.visible=true}
+ try{build3D()}finally{S=keep}G3.mode='menu';G3.show=pick;G3.ball.visible=true;
+ try{const c=pick[1];document.getElementById('fFeat').innerHTML=`★ Öne çıkan: <b>${c.p.nm}</b> · ${c.T.n} · <b class="fr">${c.p.r}</b>`}catch(e){}}
 function menuRender(cw,ch){if(!window.THREE)return;if(G3.mode!=='menu')buildShow();if(!R)return;TV=TV||[V3(),V3()];
  if(R.__w!==cw||R.__h!==ch){R.setSize(cw,ch,false);CAM.aspect=cw/ch;CAM.updateProjectionMatrix();R.__w=cw;R.__h=ch}
  const now=performance.now()/1000,a=now*.12,f=Math.max(1,1.3/(cw/ch));fxTick(now);if(G3.ring)G3.ring.visible=false;if(G3.arrow)G3.arrow.visible=false;
  PAR.x+=(PAR.tx-PAR.x)*.06;PAR.y+=(PAR.ty-PAR.y)*.06;document.documentElement.style.setProperty('--px',PAR.x.toFixed(3));document.documentElement.style.setProperty('--py',PAR.y.toFixed(3));
+ if(cw>ch*1.25&&!document.querySelector('.narrow'))CAM.setViewOffset(cw,ch,-cw*.2,0,cw,ch);else if(CAM.view&&CAM.view.enabled)CAM.clearViewOffset();
  CAM.position.set(Math.sin(a+PAR.x*.8)*150*f,46+Math.sin(now*.3)*8-PAR.y*30,Math.cos(a+PAR.x*.8)*150*f);G3.ct.set(0,13,0);CAM.lookAt(G3.ct);
  const pos=[[-26,-6],[0,0],[26,-6]];
  G3.pl.forEach((o,k)=>{const[x,z]=pos[k],B=o.body,UP=o.up;o.g.position.set(x,0,z);o.g.rotation.set(0,Math.atan2(CAM.position.x-x,CAM.position.z-z)*.6,0);
@@ -1543,7 +1602,7 @@ function menuRender(cw,ch){if(!window.THREE)return;if(G3.mode!=='menu')buildShow
  if(Math.random()<.006&&G3.fw)G3.fw.q.push({t:now,x:(Math.random()-.5)*W,y:120+Math.random()*50,z:-(H/2+150),c:['#ffd23f','#ff4d3d','#ffffff','#22e06b'][Math.random()*4|0]});
  if(G3.dl&&R.shadowMap.enabled){G3.dl.position.set(-300,600,400);G3.dl.target.position.set(0,0,0);R.shadowMap.needsUpdate=true}
  R.render(SC,CAM)}
-function render3D(cw,ch){G3.mode='match';
+function render3D(cw,ch){G3.mode='match';if(CAM.view&&CAM.view.enabled)CAM.clearViewOffset();
  const b=S.b;TV=TV||[V3(),V3()];
  if(R.__w!==cw||R.__h!==ch){R.setSize(cw,ch,false);CAM.aspect=cw/ch;CAM.updateProjectionMatrix();R.__w=cw;R.__h=ch}
  const now=performance.now()/1000,bb=S.b;fxTick(now);
