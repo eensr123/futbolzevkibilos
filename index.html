@@ -1237,11 +1237,13 @@ function init3D(){
  const pm=new THREE.Mesh(new THREE.PlaneGeometry(W+92,H+92),new THREE.MeshLambertMaterial({map:pt,color:'#e4ece4'}));pm.rotation.x=-Math.PI/2;pm.receiveShadow=true;SC.add(pm);
  /* 3D grass: stacked shells, each keeps only the blades taller than its height */
  G3.shells=[];{const nt=tex(256,256,(g,w,h)=>{const id=g.createImageData(w,h);for(let i=0;i<w*h;i++){const v=Math.pow(Math.random(),.75)*255;id.data[i*4]=id.data[i*4+1]=id.data[i*4+2]=v;id.data[i*4+3]=255}g.putImageData(id,0,0)});
-  nt.wrapS=nt.wrapT=THREE.RepeatWrapping;const NSH=6;
+  nt.wrapS=nt.wrapT=THREE.RepeatWrapping;const NSH=COARSE?4:5,sg=new THREE.PlaneGeometry(420,300);
   for(let i=0;i<NSH;i++){const h=(i+1)/(NSH+1),mat=new THREE.MeshLambertMaterial({map:pt,color:'#e4ece4'});
    mat.onBeforeCompile=sh=>{sh.uniforms.nMap={value:nt};sh.uniforms.uH={value:h};sh.uniforms.uRep={value:new THREE.Vector2((W+92)/38,(H+92)/38)};
-    sh.fragmentShader='uniform sampler2D nMap;uniform float uH;uniform vec2 uRep;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n float gn=texture2D(nMap,vUv*uRep+vec2(uH*.004,0.)).r;if(gn<.4+.52*uH)discard;diffuseColor.rgb*=.8+.45*uH;')};
-   const m=new THREE.Mesh(pm.geometry,mat);m.rotation.x=-Math.PI/2;m.position.y=h*2.3;m.receiveShadow=true;m.visible=set.gfx>0;SC.add(m);G3.shells.push(m)}}
+    sh.vertexShader='varying vec2 vGW;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vGW=(modelMatrix*vec4(transformed,1.)).xz;');
+    sh.fragmentShader='uniform sampler2D nMap;uniform float uH;uniform vec2 uRep;varying vec2 vGW;\n'+sh.fragmentShader.replace('#include <map_fragment>',
+     'vec2 gu=vec2((vGW.x+'+((W+92)/2).toFixed(1)+')/'+(W+92).toFixed(1)+',1.-(vGW.y+'+((H+92)/2).toFixed(1)+')/'+(H+92).toFixed(1)+');float gn=texture2D(nMap,gu*uRep+vec2(uH*.004,0.)).r;if(gn<.4+.52*uH||gu.x<0.||gu.x>1.||gu.y<0.||gu.y>1.)discard;vec4 texelColor=mapTexelToLinear(texture2D(map,gu));diffuseColor*=texelColor;diffuseColor.rgb*=.8+.45*uH;')};
+   const m=new THREE.Mesh(sg,mat);m.rotation.x=-Math.PI/2;m.position.y=h*2.3;m.receiveShadow=true;m.visible=set.gfx>0;SC.add(m);G3.shells.push(m)}}
  const gr=new THREE.Mesh(new THREE.PlaneGeometry(W+1000,H+1000),new THREE.MeshLambertMaterial({color:'#2a3039'}));gr.rotation.x=-Math.PI/2;gr.position.y=-.5;SC.add(gr);
  const ap=new THREE.Mesh(new THREE.PlaneGeometry(W+150,H+150),new THREE.MeshLambertMaterial({color:'#2a6e2d'}));ap.rotation.x=-Math.PI/2;ap.position.y=-.2;ap.receiveShadow=true;SC.add(ap);
  /* corner flags */
@@ -1265,7 +1267,7 @@ function init3D(){
  const tier=(len,hor,sg)=>{for(let i=0;i<8;i++){const dep=18,hg=9*(i+1),off=66+i*dep;
   const m=new THREE.Mesh(new THREE.BoxGeometry(hor?len:dep,hg,hor?dep:len),sms[i%2]);
   if(hor)m.position.set(0,hg/2,sg*(H/2+off+dep/2));else m.position.set(sg*(W/2+off+dep/2),hg/2,0);SC.add(m);
-  for(let k=0;k<len/3.6;k++){const a=(Math.random()-.5)*len,d=sg*((hor?H/2:W/2)+off+3+Math.random()*(dep-6));if(hor)pos.push(a,hg+2.5,d);else pos.push(d,hg+2.5,a)}}};
+  for(let k=0;k<len/(COARSE?5:3.6);k++){const a=(Math.random()-.5)*len,d=sg*((hor?H/2:W/2)+off+3+Math.random()*(dep-6));if(hor)pos.push(a,hg+2.5,d);else pos.push(d,hg+2.5,a)}}};
  tier(W+300,true,-1);tier(H+70,false,-1);tier(H+70,false,1);
  const rfm=new THREE.MeshLambertMaterial({color:'#151a22'}),lgm=new THREE.MeshBasicMaterial({color:'#fffbe8'}),wl=new THREE.MeshLambertMaterial({color:'#1a202b'});
  const roof=(len,hor,sg)=>{const base=hor?H/2:W/2,mk=(geo,mat,y,off)=>{const m=new THREE.Mesh(geo,mat);if(hor)m.position.set(0,y,sg*(base+off));else{m.position.set(sg*(base+off),y,0);m.rotation.y=Math.PI/2}SC.add(m);return m};
@@ -1280,7 +1282,7 @@ function init3D(){
    for(let i=0;i<n;i++){const x=pos[i*3],y=pos[i*3+1]-2.5,z=pos[i*3+2],face=Math.abs(z)>H/2+40&&Math.abs(x)<W/2+60?0:(x>0?-Math.PI/2:Math.PI/2),sc=.85+ph[i]*.3;
     m4.compose(v.set(x,y,z),q.setFromEuler(e.set(0,face+(ph[i]-.5)*.5,0)),s.set(sc,sc,sc));im.setMatrixAt(i,m4);im.setColorAt(i,c.set(cols[i%cols.length]))}
    im.frustumCulled=false;SC.add(im);return im};
-  const body=new THREE.BoxGeometry(3.4,4.6,2.2);body.translate(0,2.3,0);const head=new THREE.SphereGeometry(1.3,6,4);head.translate(0,5.9,0);
+  const body=new THREE.BoxGeometry(3.4,4.6,2.2);body.translate(0,2.3,0);const head=new THREE.OctahedronGeometry(1.45,0);head.translate(0,5.9,0);
   G3.crowd=mkI(body,['#5b6375']);G3.heads=mkI(head,['#f1c7a3','#d9a37c','#a8724e','#6b4429','#e8b896'])}
  const ADS=[['#ff4d3d','#fff','FUTBOL ZEVKİ'],['#0b1e3f','#ffd23f','GOL ARENA'],['#ffd23f','#111','BİLOS SPOR'],['#12a35a','#fff','FAIR PLAY'],['#6a2bd9','#fff','FUTBOL ZEVKİ'],['#111','#22e06b','SAHA 27']];
  const at=tex(1024,32,(g,w,h)=>{const sw=w/ADS.length;ADS.forEach(([bg,fg,t],i)=>{g.fillStyle=bg;g.fillRect(i*sw,0,sw,h);g.fillStyle=fg;g.font='800 22px "Saira Condensed",sans-serif';g.textBaseline='middle';g.textAlign='center';g.fillText(t,i*sw+sw/2,h/2+1)})});at.wrapS=THREE.RepeatWrapping;G3.ads=[];
@@ -1524,6 +1526,7 @@ function render3D(cw,ch){G3.mode='match';
   o.sh.position.set(X+2,.25,Z+2)});
  if(G3.ads)G3.ads.forEach((t,i)=>t.offset.x=Math.floor(now/6+i)*(1/6)%1+(now%6>5.6?(now%6-5.6)*.42:0));
  if(G3.flags)G3.flags.forEach((f,i)=>{f.rotation.y=Math.sin(now*3+i)*.35});
+ if(G3.shells){const sx=G3.cp.x*.45+G3.ct.x*.55,sz=G3.cp.z*.45+G3.ct.z*.55;G3.shells.forEach(m=>{m.position.x=sx;m.position.z=sz})}
  if(G3.dl&&R.shadowMap.enabled){G3.dl.position.set(G3.ct.x-300,600,G3.ct.z+400);G3.dl.target.position.copy(G3.ct);G3.sf=(G3.sf||0)+1;R.shadowMap.needsUpdate=G3.sf%2===1}
  const [bx,bz]=U(b.x,b.y);G3.ball.position.set(bx,2.2+b.z*.83,bz);
  G3.ball.rotation.x+=b.vy*.004;G3.ball.rotation.z-=b.vx*.004;
