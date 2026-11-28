@@ -1226,6 +1226,13 @@ function init3D(){
  SC.add(new THREE.DirectionalLight('#9fc4ff',.14).translateX(400).translateY(300).translateZ(-500));
  const PS=COARSE?1.5:2,pt=tex(Math.round(PS*(W+92)),Math.round(PS*(H+92)),g=>{g.scale(PS,PS);g.translate(46,46);drawPitch(g)});pt.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());
  const pm=new THREE.Mesh(new THREE.PlaneGeometry(W+92,H+92),new THREE.MeshLambertMaterial({map:pt,color:'#e4ece4'}));pm.rotation.x=-Math.PI/2;pm.receiveShadow=true;SC.add(pm);
+ /* 3D grass: stacked shells, each keeps only the blades taller than its height */
+ G3.shells=[];{const nt=tex(256,256,(g,w,h)=>{const id=g.createImageData(w,h);for(let i=0;i<w*h;i++){const v=Math.pow(Math.random(),.75)*255;id.data[i*4]=id.data[i*4+1]=id.data[i*4+2]=v;id.data[i*4+3]=255}g.putImageData(id,0,0)});
+  nt.wrapS=nt.wrapT=THREE.RepeatWrapping;const NSH=6;
+  for(let i=0;i<NSH;i++){const h=(i+1)/(NSH+1),mat=new THREE.MeshLambertMaterial({map:pt,color:'#e4ece4'});
+   mat.onBeforeCompile=sh=>{sh.uniforms.nMap={value:nt};sh.uniforms.uH={value:h};sh.uniforms.uRep={value:new THREE.Vector2((W+92)/38,(H+92)/38)};
+    sh.fragmentShader='uniform sampler2D nMap;uniform float uH;uniform vec2 uRep;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n float gn=texture2D(nMap,vUv*uRep+vec2(uH*.004,0.)).r;if(gn<.4+.52*uH)discard;diffuseColor.rgb*=.8+.45*uH;')};
+   const m=new THREE.Mesh(pm.geometry,mat);m.rotation.x=-Math.PI/2;m.position.y=h*2.3;m.receiveShadow=true;m.visible=set.gfx>0;SC.add(m);G3.shells.push(m)}}
  const gr=new THREE.Mesh(new THREE.PlaneGeometry(W+1000,H+1000),new THREE.MeshLambertMaterial({color:'#2a3039'}));gr.rotation.x=-Math.PI/2;gr.position.y=-.5;SC.add(gr);
  const ap=new THREE.Mesh(new THREE.PlaneGeometry(W+150,H+150),new THREE.MeshLambertMaterial({color:'#2a6e2d'}));ap.rotation.x=-Math.PI/2;ap.position.y=-.2;ap.receiveShadow=true;SC.add(ap);
  /* corner flags */
@@ -1309,6 +1316,7 @@ const BOOTS=['#111111','#f4f4f4','#ff3b30','#1fd16b','#2b7bff','#ffd23f','#ff5fd
 function applyGfx(){if(!R)return;const on=set.gfx>0;
  if(R.shadowMap.enabled!==on){R.shadowMap.enabled=on;SC.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>m.needsUpdate=true)})}
  R.setPixelRatio(on?Math.min(COARSE?1.25:1.5,window.devicePixelRatio||1):Math.min(1,window.devicePixelRatio||1)*(set.gfx===-1?.75:1));R.__w=0;
+ if(G3.shells)G3.shells.forEach(m=>m.visible=on);
  if(G3.pl)G3.pl.forEach(o=>{o.sh.visible=!on;o.g.traverse(q=>{if(q.isMesh)q.castShadow=on})})}
 function build3D(){
  init3D();SEGD=set.gfx>0?16:10;
@@ -1393,6 +1401,34 @@ function fxTick(now){const dt=Math.min(.05,now-(G3.lt||now));G3.lt=now;const F=G
  if(G3.netB)for(const s of[-1,1]){const n=G3.netB[s];n.position.x=n.userData.bx+(G3.netS===s?s*9*(G3.netT||0)*Math.abs(Math.cos((1-(G3.netT||0))*9)):0)}
  G3.netT=Math.max(0,(G3.netT||0)-dt*.9);G3.shake=Math.max(0,(G3.shake||0)-dt*1.6)}
 const V3=()=>new THREE.Vector3();let PV=null,TV=null;
+/* ---------- goalkeeper saves: read the shot, then dive / stretch / smother / get up ---------- */
+function gkPose(p,o,now,bb,bd,amp,lat){const B=o.body,UP=o.up,AL=o.aL,AR=o.aR,LL=o.lL,LR=o.lR;
+ const gx=p.t?W:0,toward=p.t?bb.vx>60:bb.vx<-60,sp=Math.hypot(bb.vx,bb.vy);
+ if(!o.dv&&bb.shot&&!bb.o&&toward&&sp>220&&bd<190&&S.phase==='play'){
+  const tt=Math.abs((p.x-bb.x)/(bb.vx||1)),yAt=bb.y+bb.vy*tt,zAt=Math.max(0,bb.z+bb.vz*tt-260*tt*tt),dy=yAt-p.y,ll=-dy*p.fx;
+  o.dv={t0:now,s:Math.abs(ll)<10?0:Math.sign(ll),hi:zAt>15?1:0,a:Math.min(1,Math.abs(ll)/45+.35)}}
+ if(o.dv&&(now-o.dv.t0>1.75||S.phase==='kick'))o.dv=null;
+ const hold=bb.o===p;
+ if(o.dv){const t=now-o.dv.t0,{s,hi,a}=o.dv,e=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+  if(s){/* side dive */
+   const up=e(t/.3),down=t>1.15?e((t-1.15)/.55):0,k=(hi?1.2:1.5)*a*up*(1-down);
+   B.rotation.z=-s*k;B.position.y=Math.sin(Math.min(1,t/.65)*Math.PI)*(hi?9:4.5)*(1-down)+(t>.6?1.2*(1-down):0);
+   B.rotation.y=s*.15*up*(1-down);UP.rotation.x=-.15*up;UP.rotation.z=-s*.12*up;
+   AL.rotation.set(-2.95*up*(1-down),0,(s>0?.25:-.15)*up);AR.rotation.set(-2.95*up*(1-down),0,(s>0?.15:-.25)*up);AL.el.rotation.x=AR.el.rotation.x=-.1;
+   LL.rotation.x=-.15*up;LR.rotation.x=.25*up;LL.kn.rotation.x=.25+.5*up*(s<0?1:.3);LR.kn.rotation.x=.25+.5*up*(s>0?1:.3);LL.rotation.z=-.08;LR.rotation.z=.08;
+   if(hold){AL.rotation.x=AR.rotation.x=-1.7*(1-down)-1.1*down;AL.el.rotation.x=AR.el.rotation.x=-1.3;AL.rotation.z=.35;AR.rotation.z=-.35}
+   if(t>1.15){B.position.y+=0;LL.kn.rotation.x=LR.kn.rotation.x=.9*(1-down)+.1}}
+  else if(hi){/* straight up, two hands over the head */
+   const j=Math.sin(Math.min(1,t/.7)*Math.PI);B.position.y=j*7;LL.kn.rotation.x=LR.kn.rotation.x=.5*j+.1;LL.rotation.x=LR.rotation.x=-.25*j;
+   AL.rotation.set(-2.95*Math.min(1,t/.25),0,.2);AR.rotation.set(-2.95*Math.min(1,t/.25),0,-.2);AL.el.rotation.x=AR.el.rotation.x=hold?-.9:-.15;UP.rotation.x=-.12}
+  else{/* low ball at the body: drop and smother */
+   const k=e(t/.25)*(t>1.2?1-e((t-1.2)/.5):1);B.position.y=-4.5*k;LL.rotation.x=LR.rotation.x=-.9*k;LL.kn.rotation.x=LR.kn.rotation.x=1.9*k;UP.rotation.x=.55*k;
+   AL.rotation.set(-.9*k,0,.3*k);AR.rotation.set(-.9*k,0,-.3*k);AL.el.rotation.x=AR.el.rotation.x=-1.25*k;o.head.rotation.x=.35*k}
+  return}
+ if(hold){AL.rotation.x=AR.rotation.x=-1.25;AL.el.rotation.x=AR.el.rotation.x=-.9;AL.rotation.z=.25;AR.rotation.z=-.25}
+ else if(bd<340&&amp<.6){/* set position: on the toes, knees bent, hands ready */
+  const br=Math.sin(now*7+p.t)*.15;B.position.y=-1.4+br;LL.rotation.x=LR.rotation.x=-.4;LL.kn.rotation.x=LR.kn.rotation.x=.85;LL.rotation.z=-.14;LR.rotation.z=.14;UP.rotation.x=.32;
+  AL.rotation.set(-.55,0,-.5);AR.rotation.set(-.55,0,.5);AL.el.rotation.x=AR.el.rotation.x=-.45}}
 function celPose(p,o){const c=S.cel,P0=c.p,t=c.t;
  if(p!==P0){if(p.t===P0.t&&t>1.2&&Math.hypot(p.x-P0.x,p.y-P0.y)<60){const w=Math.sin(t*9+p.i);o.aL.rotation.x=-2.6+w*.3;o.aR.rotation.x=-2.6-w*.3;o.aL.el.rotation.x=o.aR.el.rotation.x=-.3;o.mo.scale.y=2.5}
   else if(p.t!==P0.t&&p.role!=='KL'){o.body.rotation.x=.28;o.aL.rotation.x=o.aR.rotation.x=.1}return}
@@ -1441,10 +1477,7 @@ function render3D(cw,ch){
     B.position.y=Math.sin(Math.min(1,q*1.4)*Math.PI)*1.6-.3;UP.rotation.x=(p.kt===2?-.1:.28)*Math.sin(q*Math.PI);UP.rotation.y=.3-.55*e;
     AL.rotation.z=-1;AL.rotation.x=-.35;AR.rotation.z=.55;AR.rotation.x=.45*e;AL.el.rotation.x=AR.el.rotation.x=-.3}
    else if(p.kk>0){const q=p.kk/.25;LR.rotation.x=-1.6*Math.sin(q*Math.PI)+.35*q;LR.kn.rotation.x=.2+1.1*Math.max(0,q-.45);AL.rotation.z=-.5;UP.rotation.x=-.1}
-   if(p.role==='KL'){
-    if(bb.o===p){AL.rotation.x=AR.rotation.x=-1.25;AL.el.rotation.x=AR.el.rotation.x=-.9;AL.rotation.z=.25;AR.rotation.z=-.25}
-    else if(bb.shot&&!bb.o&&bd<75){const sd=lat>0?1:-1,q=Math.min(1,(75-bd)/45);B.rotation.z=-sd*1.25*q;B.position.y=2.5*q;AL.rotation.x=AR.rotation.x=-2.9*q;AL.el.rotation.x=AR.el.rotation.x=0;LL.rotation.z=-.2;LR.rotation.z=.2}
-    else if(bd<340&&amp<.6){B.position.y=-1.4;LL.rotation.x=LR.rotation.x=-.4;LL.kn.rotation.x=LR.kn.rotation.x=.85;LL.rotation.z=-.14;LR.rotation.z=.14;UP.rotation.x=.32;AL.rotation.set(-.55,0,-.5);AR.rotation.set(-.55,0,.5);AL.el.rotation.x=AR.el.rotation.x=-.45}}
+   if(p.role==='KL')gkPose(p,o,now,bb,bd,amp,lat);
    if(bb.o===p)o.head.rotation.x=.28;else o.head.rotation.y=clamp(Math.atan2(lat,fw),-1,1)*.75}
   if(S.phase==='goal'&&S.cel)celPose(p,o);
   o.sh.position.set(X+2,.25,Z+2)});
