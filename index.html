@@ -161,11 +161,12 @@ button:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
 .help table{font-size:14px}.help td{white-space:normal;text-align:left;padding:5px 4px}.help td:first-child{font-weight:600;white-space:nowrap;color:var(--sel);width:40%}
 .narrow .help{grid-template-columns:minmax(0,1fr)}
 #btns{width:300px;height:262px}
+#bPl{right:244px;bottom:12px;width:80px;height:80px;font-size:17px;background:rgba(190,110,255,.4);border-color:#e0bfff}#bPl.dim{opacity:.4}
 #bSk{right:150px;bottom:116px;width:80px;height:80px;font-size:18px;background:rgba(80,170,255,.32);border-color:#a9d6ff}
 #tip{position:absolute;left:50%;top:104px;transform:translateX(-50%);background:rgba(0,0,0,.55);padding:5px 12px;border-radius:8px;font-size:13px;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}
 #tip.on{opacity:1}
 .stb{display:inline-block;width:64px;height:8px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden;vertical-align:middle}.stb i{display:block;height:100%}
-#cmt{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);max-width:min(520px,44%);background:rgba(6,14,10,.78);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:6px 12px;font:600 14px/1.3 Saira,sans-serif;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center}#cmt.on{opacity:1}#cmt.hot{background:rgba(120,20,10,.85);border-color:#ffcf3a}#cmt span{font-size:15px}#cmt b{display:block;font:800 11px "Saira Condensed";letter-spacing:.12em;color:var(--sel)}
+#cmt{position:absolute;left:41%;bottom:12px;transform:translateX(-50%);max-width:min(440px,35%);background:rgba(6,14,10,.78);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:6px 12px;font:600 14px/1.3 Saira,sans-serif;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center}#cmt.on{opacity:1}#cmt.hot{background:rgba(120,20,10,.85);border-color:#ffcf3a}#cmt span{font-size:15px}#cmt b{display:block;font:800 11px "Saira Condensed";letter-spacing:.12em;color:var(--sel)}
 .mini{min-height:30px;padding:0 10px;border-radius:8px;background:var(--sel);color:#111;font:800 14px "Saira Condensed";margin-left:6px}.mini:disabled{opacity:.35}.mini.sellb{background:#ff8a6a}
 #pkTab button{white-space:nowrap}
 #bBack{pointer-events:auto;position:absolute;top:8px;right:186px;height:48px;padding:0 12px;border-radius:12px;background:rgba(8,14,12,.7);font:800 15px 'Saira Condensed'}#bBack.on{background:#e8b400;color:#111}#tip{display:none!important}
@@ -194,6 +195,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:rgba(0,0,0,.35);b
     <button id="bSpr" class="cb">KOŞ</button>
     <button id="bPass" class="cb">PAS</button>
     <button id="bShoot" class="cb">ŞUT</button>
+    <button id="bPl" class="cb">PLASE</button>
   </div>
 </div>
 
@@ -269,7 +271,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:rgba(0,0,0,.35);b
     <div><p class="lab">Telefon (dokunmatik)</p><table>
       <tr><td>Joystick (sol)</td><td>Oyuncuyu yönet</td></tr>
       <tr><td>ŞUT basılı tut</td><td>Sert şut (güç çubuğu)</td></tr>
-      <tr><td>ŞUT kısa dokun</td><td>Plase: falsolu, köşeye isabetli şut</td></tr>
+      <tr><td>PLASE</td><td>Plase: falsolu, uzak köşeye isabetli şut (joystick ile köşe seç)</td></tr>
       <tr><td>KOŞ + ŞUT</td><td>Aşırtma (kalecinin üstünden)</td></tr>
       <tr><td>PAS kısa dokun</td><td>Yerden pas</td></tr>
       <tr><td>PAS basılı tut</td><td>Ara pas (koşu yoluna)</td></tr>
@@ -287,7 +289,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:rgba(0,0,0,.35);b
     <div><p class="lab">Bilgisayar (klavye)</p><table>
       <tr><td>WASD / Yön tuşları</td><td>Hareket</td></tr>
       <tr><td>Boşluk basılı tut</td><td>Sert şut</td></tr>
-      <tr><td>Boşluk kısa bas</td><td>Plase şut</td></tr>
+      <tr><td>E</td><td>Plase şut</td></tr>
       <tr><td>Shift + Boşluk</td><td>Aşırtma</td></tr>
       <tr><td>J kısa bas</td><td>Yerden pas · savunmada oyuncu değiştir</td></tr>
       <tr><td>J basılı tut</td><td>Ara pas</td></tr>
@@ -300,7 +302,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:rgba(0,0,0,.35);b
   </div>
   <div class="row"><button class="big" id="helpX">TAMAM</button></div></div></div>
 
-<div id="pz" class="scr ov"><div class="panel"><h2>DURAKLATILDI</h2><p style="opacity:.75;margin:0 0 10px">Kısa ŞUT plase, KOŞ+ŞUT aşırtma, PAS basılı ara pas, KOŞ+PAS havadan, ÇALIM çalım/pres.</p>
+<div id="pz" class="scr ov"><div class="panel"><h2>DURAKLATILDI</h2><p style="opacity:.75;margin:0 0 10px">PLASE tuşu (PC: E) plase, KOŞ+ŞUT aşırtma, PAS basılı ara pas, KOŞ+PAS havadan, ÇALIM çalım/pres.</p>
   <div class="row"><button class="big" id="resume">DEVAM</button><button class="ghost" id="subB">Oyuncu değişikliği</button><button class="ghost" data-go="help">Kontroller</button><button class="ghost" id="quit">Maçtan çık</button></div></div></div>
 
 <div id="subs" class="scr ov"><div class="panel" style="width:min(780px,100%)"><h2>OYUNCU DEĞİŞİKLİĞİ</h2><p class="lab" id="subInfo"></p>
@@ -372,7 +374,7 @@ const FK=Object.keys(FORMS),ROLE={KL:'Kaleci',DF:'Defans',OS:'Orta saha',FV:'For
 const DIFF=[{os:.86,st:.7,err:72,gk:.6,th:.55,sk:.08,sl:.25},{os:.94,st:1.1,err:52,gk:.72,th:.36,sk:.18,sl:.45},{os:1.03,st:1.7,err:32,gk:.84,th:.22,sk:.3,sl:.7}];
 const set={h:0,a:1,diff:1,dur:360,spd:.8,com:2};
 let S=null,C=null,K=null,ED={},paused=false,dpr=1,msgT=0,LASTM=null,TAB='mac',NC={mode:'mgr',team:0,pos:'FV'},HUBMSG='',SEL=null,ETEAM=0,PK=null,FIRST=true,SUBSEL={on:null,off:null};
-const inp={jx:0,jy:0,sh:false,shD:false,shU:false,pd:false,pT0:0,psE:null,sp:false,skE:false};
+const inp={jx:0,jy:0,sh:false,shD:false,shU:false,pd:false,pT0:0,psE:null,sp:false,skE:false,plE:false};
 
 /* ---------- storage + ratings ---------- */
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -1016,7 +1018,7 @@ function celebrate(dt,rdt){const c=S.cel;if(!c)return;c.t+=rdt;const P0=c.p;
 
 /* ---------- step ---------- */
 function readKeys(){if(jid!==null)return;let x=(K_.ArrowRight||K_.d?1:0)-(K_.ArrowLeft||K_.a?1:0),y=(K_.ArrowDown||K_.s?1:0)-(K_.ArrowUp||K_.w?1:0);const m=Math.hypot(x,y)||1;inp.jx=x/m;inp.jy=y/m}
-function clearIn(){inp.shD=inp.shU=inp.skE=false;inp.psE=null}
+function clearIn(){inp.shD=inp.shU=inp.skE=inp.plE=false;inp.psE=null}
 function mapInput(){/* player camera: screen up = where the camera looks (forward or back) */
  if(!S.pcam)S.yawT=0;
  else if(S.lock){const L=S.lock,dx=(S.b.x-L.x)*(L.t?-1:1);/* auto-turn: face where the play is, like a real player's eyes */
@@ -1035,13 +1037,13 @@ function step(dt,rdt){
  }
  if(S.phase==='fk'){
   S.pt-=rdt;const k=S.fk.k,human=k.t===0&&S.ctrl===k;
-  if(human&&inp.shD)takeFK(k,'s');else if(human&&inp.psE)takeFK(k,'p');
+  if(human&&(inp.shD||inp.plE))takeFK(k,'s');else if(human&&inp.psE)takeFK(k,'p');
   else if(S.pt<=0)takeFK(k,S.fk.dg<380&&Math.random()<.65?'s':'p');
   clearIn();return;
  }
  if(S.phase==='pen'){
   S.pt-=rdt;const P_=S.pen,human=P_.t===0;
-  if(human&&inp.shD)takePen(Math.abs(S.mjy)>.3?S.mjy:0);
+  if(human&&(inp.shD||inp.plE))takePen(Math.abs(S.mjy)>.3?S.mjy:(inp.plE?(Math.random()<.5?.9:-.9):0));
   else if(S.pt<=0)takePen(human?0:[-1,0,1][Math.random()*3|0]*.9);
   clearIn();return;
  }
@@ -1062,6 +1064,7 @@ function step(dt,rdt){
   if(!b.o&&b.tg===h){const ip=icpt(h),dx=ip.x-h.x,dy=ip.y-h.y,d=Math.hypot(dx,dy),as=SPR*.85*h.spd*hs*Math.min(1,d/30);h.tvx=(d>3?dx/d*as:0)+jx*sp*.3;h.tvy=(d>3?dy/d*as:0)+jy*sp*.3}
   else{h.tvx=jx*sp;h.tvy=jy*sp}}
  if(inp.skE){if(own){if(h.skc<=0)skill(h,jx,jy)}else{S.press=2.4;tip('PRES: iki oyuncu baskı yapıyor',1.2)}}
+ if(inp.plE&&own&&S.chg<0){finesse(h,Math.abs(jy)>.2?jy:(h.y<H/2?.75:-.75));inp.shD=false}
  if(inp.shD){if(own){S.chg=0;S.cht=inp.sp?'c':'n'}else if(h.sl<=0)slide(h,jm>.2?jx:h.fx,jm>.2?jy:h.fy)}
  if(S.chg>=0){if(!own)S.chg=-1;else{S.chg=Math.min(1,S.chg+rdt/.85);if(inp.shU||!inp.sh){const aim=Math.abs(jy)>.2?jy:(h.y<H/2?.75:-.75);
    if(S.cht==='c'||inp.sp)chip(h,Math.abs(jy)>.2?jy:0);else if(S.chg<.2)finesse(h,aim);else shoot(h,S.chg,aim);S.chg=-1}}}
@@ -1292,6 +1295,7 @@ function draw(){
  else if(S.phase==='pen')lb=S.pen&&S.pen.t===0?['ŞUT','—','—']:['—','—','—'];
  else if(S.lock)lb=b.o===S.lock?['ŞUT','PAS','ÇALIM']:b.o&&b.o.t===0?['KAY','İSTE','PRES']:['KAY','—','PRES'];
  else lb=b.o!==h0?['KAY','DEĞİŞ','PRES']:['ŞUT','PAS','ÇALIM'];
+ {const ok=S.phase==='play'?b.o===h0:(S.phase==='fk'&&S.fk&&S.fk.k.t===0)||(S.phase==='pen'&&S.pen&&S.pen.t===0);$('#bPl').classList.toggle('dim',!ok)}
  if(bS.textContent!==lb[0]||bP.textContent!==lb[1]||bK.textContent!==lb[2]){bS.textContent=lb[0];bP.textContent=lb[1];bK.textContent=lb[2]}
 }
 
@@ -1300,7 +1304,7 @@ const K_={},bS=$('#bShoot'),bP=$('#bPass'),bR=$('#bSpr'),bK=$('#bSk'),jb=$('#jb'
 let jid=null,j0x=0,j0y=0;
 function passUp(){if(!inp.pd)return;inp.pd=false;const d=performance.now()-inp.pT0;inp.psE=inp.sp?'l':d>280?'t':'p'}
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(k===' '||k.startsWith('Arrow'))e.preventDefault();if(e.repeat)return;K_[k]=true;
- if(k===' '){inp.sh=true;inp.shD=true}if(k==='j'){inp.pd=true;inp.pT0=performance.now()}if(k==='l')inp.psE='l';if(k==='k')inp.skE=true;if(k==='c'&&S)$('#bCam').click();if(k==='v'&&S)$('#bBack').click();if(k==='Shift')inp.sp=true;if(k==='Escape'&&S&&!S.over){paused=!paused;show('#pz',paused)}});
+ if(k===' '){inp.sh=true;inp.shD=true}if(k==='j'){inp.pd=true;inp.pT0=performance.now()}if(k==='l')inp.psE='l';if(k==='k')inp.skE=true;if(k==='e')inp.plE=true;if(k==='c'&&S)$('#bCam').click();if(k==='v'&&S)$('#bBack').click();if(k==='Shift')inp.sp=true;if(k==='Escape'&&S&&!S.over){paused=!paused;show('#pz',paused)}});
 addEventListener('keyup',e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;K_[k]=false;if(k===' '){inp.sh=false;inp.shU=true}if(k==='j')passUp();if(k==='Shift')inp.sp=false});
 function jset(x,y){jb.style.left=x+'px';jb.style.top=y+'px'}
 function toL(e){return ROT?{x:e.clientY,y:innerWidth-e.clientX-70}:{x:e.clientX,y:e.clientY-70}}
@@ -1310,6 +1314,7 @@ const jend=e=>{if(e.pointerId!==jid)return;jid=null;inp.jx=inp.jy=0;jk.style.tra
 jz.addEventListener('pointerup',jend);jz.addEventListener('pointercancel',jend);
 function hold(el,dn,up){el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);el.classList.add('on');dn()});const u=()=>{if(!el.classList.contains('on'))return;el.classList.remove('on');up()};el.addEventListener('pointerup',u);el.addEventListener('pointercancel',u)}
 hold(bS,()=>{inp.sh=true;inp.shD=true},()=>{inp.sh=false;inp.shU=true});
+hold($('#bPl'),()=>{inp.plE=true},()=>{});
 hold(bP,()=>{inp.pd=true;inp.pT0=performance.now()},passUp);
 hold(bR,()=>{inp.sp=true},()=>{inp.sp=false});
 hold(bK,()=>{inp.skE=true},()=>{});
