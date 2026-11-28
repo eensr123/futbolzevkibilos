@@ -895,6 +895,7 @@ const COML={
  pass:['{a} pası verdi, top şimdi {c} ayağında.','{a} ile {c} arasında güzel paslaşma.','{a} topu {c} için bıraktı.','Kısa pas, top {c} ayağında.','{a} buldu, {c} devam ediyor.'],
  thru:['{a} ara pası denedi, {c} topla buluştu!','Harika bir ara pas! {c} boşa çıktı!','{a} savunmanın arkasına attı, {c} yakaladı!'],
  long:['{a} uzun oynadı, {c} kontrol ediyor.','Havadan uzun top, {c} topla buluştu.'],
+ bad:['{a} baskı altında topu kontrol edemedi!','{b} baskısı işe yaradı, {a} topu kaçırdı.','Kötü kontrol, {a} topu ayağından açtı!'],
  press:['{a} baskıya çıkıyor!','Yoğun pres, {a} rakibin üstüne gidiyor.','{a} alan daraltıyor, rakibe nefes aldırmıyor.'],
  steal:['{a} topu kaptı! {b} kontra atağa çıkabilir.','Araya giren {a}, top el değiştirdi.','{a} müdahale etti, top artık {b} takımında.','Güzel top kapma, {a}!'],
  gk:['Top kaleci {a} kucağında.','{a} topu güvenle aldı.'],
@@ -911,13 +912,13 @@ const COML={
  fact:['{a}, {r} güç puanıyla sahadaki en etkili isimlerden.','{b} kadrosunda dikkat çeken isim {a}, güç puanı {r}.'],
  form:['{b} bugün {f} dizilişiyle sahada.','{b} sahaya {f} düzeniyle çıktı.'],
  crowd:['Tribünler coşkulu, müthiş bir atmosfer var.','Seyirciler takımlarını destekliyor, stat yıkılıyor.','Futbolun güzelliğini izliyoruz.']};
-const LV={press:2,gk:2,replay:3,kick:3,kick2:3,goal:3,end:3,half:3,pen:3,save:2.5,shot:2,miss:2.5,chip:2,head:2,foul:2,yellow:2,corner:2,fk:2,sub:2,thru:2,steal:2,skill:2,danger:2};
+const LV={bad:2,press:2,gk:2,replay:3,kick:3,kick2:3,goal:3,end:3,half:3,pen:3,save:2.5,shot:2,miss:2.5,chip:2,head:2,foul:2,yellow:2,corner:2,fk:2,sub:2,thru:2,steal:2,skill:2,danger:2};
 let COMT=0,COMLAST=0,COMEND=0,COMLV=0,COMBUSY=0,TRV=null,COMK='',COMPREV={};
 const scl=()=>`${S.tm[0].a} ${S.score[0]} - ${S.score[1]} ${S.tm[1].a}`;
 function trVoice(){if(TRV)return TRV;const v=speechSynthesis.getVoices().filter(x=>/^tr/i.test(x.lang));TRV=v.find(x=>/natural|online|neural|google|yelda/i.test(x.name))||v[0]||null;return TRV}
 /* ---------- 4D: phone vibration + camera kick on big moments ---------- */
 const haptic=p=>{try{if(set.vib&&navigator.vibrate)navigator.vibrate(p)}catch(e){}};
-const FX4={goal:[[90,50,140,50,260],.6],save:[35,.3],shot:[18,.12],head:[18,.1],foul:[45,.2],yellow:[[40,40,40],.15],pen:[[60,40,60],.2],steal:[12,0],press:[10,0],gk:[14,.1],end:[[200,80,200],0],half:[120,0],kick:[30,0],corner:[15,0],chip:[15,.1]};
+const FX4={goal:[[90,50,140,50,260],.6],save:[35,.3],shot:[18,.12],head:[18,.1],foul:[45,.2],yellow:[[40,40,40],.15],pen:[[60,40,60],.2],steal:[12,0],press:[10,0],bad:[25,.1],gk:[14,.1],end:[[200,80,200],0],half:[120,0],kick:[30,0],corner:[15,0],chip:[15,.1]};
 function fx4d(k){const f=FX4[k];if(!f)return;haptic(f[0]);if(f[1]&&typeof G3!=='undefined')G3.shake=Math.max(G3.shake||0,f[1])}
 function com(k,a,b,c,x){fx4d(k);if(!S||!set.com||!COML[k])return;const now=performance.now(),lv=LV[k]||1,speak=set.com===2&&window.speechSynthesis,busy=speak?speechSynthesis.speaking||speechSynthesis.pending:now<COMBUSY;
  if(busy&&lv<=COMLV&&lv<3)return;if(busy&&lv<2)return;
@@ -1082,12 +1083,14 @@ function ai(p,dt,ch){
  if(b.tg===p&&!b.o){const ip=icpt(p);tx=ip.x;ty=ip.y;sp=SPR*p.spd*.85*sf}
  else if((ch[p.t]===p||p===S.ch2)&&!(b.o&&b.o.role==='KL')){
   if(b.land&&!b.o){tx=b.land.x;ty=b.land.y}else{tx=b.x+b.vx*.2;ty=b.y+b.vy*.2}
+  if(p===S.ch2&&b.o&&b.o.t!==p.t){let rc=null,rd=320;for(const q of S.P){if(q.t!==b.o.t||q===b.o||q.role==='KL')continue;const d=dist(q,b.o);if(d<rd){rd=d;rc=q}}
+   if(rc){tx=b.o.x+(rc.x-b.o.x)*.6;ty=b.o.y+(rc.y-b.o.y)*.6;if(dist(p,{x:tx,y:ty})<14){p.jk=1}}}
   sp=SPR*p.spd*(p.t?.93:.9)*sf;
   if(b.o&&dist(p,b.o)<55){sp=RUN*1.1*p.spd*sf;
    if(p.t===1&&b.o.t===0&&p.sl<=0&&p.cd<=0&&dist(p,b.o)<30&&Math.random()<S.D.sl*dt){const u=unit(p,b);slide(p,u.x,u.y)}}}
  else{
   const base=p.t?W-p.bx*W:p.bx*W;
-  tx=base+(b.x-W/2)*.55+(mine?dir*95:-dir*25)+(p.t?0:S.tac);
+  tx=base+(b.x-W/2)*.55+(mine?dir*95:-dir*25)+(p.t?0:S.tac)+(!p.t&&!mine&&(S.press>0||inp.prH)?dir*(p.role==='DF'?45:70):0);
   if(mine&&p.role==='FV')tx+=dir*70;if(mine&&p.role==='DF')tx=Math.min(tx*dir,(W/2+dir*60)*dir)*dir;
   ty=p.by*H+(b.y-p.by*H)*.28;
   if(!mine&&b.o&&p.role!=='FV'){let mk=null,md=150;for(const q of S.P){if(q.t===p.t||q.role==='KL'||q===b.o)continue;const d=Math.hypot(q.x-tx,q.y-ty);if(d<md){md=d;mk=q}}
@@ -1103,6 +1106,8 @@ function aiOwner(p,dt){
  for(const q of S.P){if(q.t===p.t)continue;const dx=p.x-q.x,dy=p.y-q.y,dd=Math.hypot(dx,dy)||1;if(dd<th){th=dd;tq=q}if(dd<85&&(q.x-p.x)*dir>-10){ax+=dx/dd*(85-dd)/50*.8;ay+=dy/dd*(85-dd)/50*1.4}}
  n=Math.hypot(ax,ay)||1;const sp=(th<90?SPR:RUN)*p.spd*.9*sf;p.tvx=ax/n*sp;p.tvy=ay/n*sp;
  if(p.y<30)p.tvy=Math.abs(p.tvy);if(p.y>H-30)p.tvy=-Math.abs(p.tvy);
+ const pr_=th<34&&tq&&tq.jk>0;
+ if(pr_){p.ai=Math.min(p.ai,.12);if(Math.random()<dt*(.35+(tq.ov-p.ov)*.02)){const b=S.b;b.o=null;p.cd=.5;S.last=p.t;b.vx=p.fx*170+(Math.random()-.5)*120;b.vy=p.fy*170+(Math.random()-.5)*120;b.vz=25;com('bad',p.name,tq.name);return}}
  p.ai-=dt;if(p.ai>0)return;p.ai=D.th*(.6+Math.random()*.8);
  const dg=Math.hypot(gx-p.x,H/2-p.y);
  if(dg<160||(dg<270&&Math.random()<.42)){const g=S.P.find(q=>q.t!==p.t&&q.role==='KL'),off=Math.abs(g.x-(p.t?16:W-16)),aim=(Math.random()*2-1)*.95,r=Math.random();
@@ -1233,7 +1238,12 @@ function step(dt,rdt){
   else{h.tvx=jx*sp;h.tvy=jy*sp}
   /* PRES: while held (or for a few seconds after a tap) the controlled player sprints at the ball carrier on his own */
   const prs=(S.press>0||inp.prH)&&b.o&&b.o.t!==h.t&&b.o.role!=='KL';
-  if(prs&&jm<.25&&!own){const o=b.o,tx=o.x+o.vx*.22,ty=o.y+o.vy*.22,dx=tx-h.x,dy=ty-h.y,d=Math.hypot(dx,dy)||1,ps=(h.st>.2?SPR:RUN)*h.spd*hs*(d<26?.7:1);h.tvx=dx/d*ps;h.tvy=dy/d*ps}}
+  if(prs&&!own){const o=b.o,dc=dist(h,o),ex=o.x+o.vx*.3,ey=o.y+o.vy*.3,gx=(h.t?W:0)-ex,gy=H/2-ey,gd=Math.hypot(gx,gy)||1,
+    gs=dc>60?8:22,tx=ex+gx/gd*gs,ty=ey+gy/gd*gs,dx=tx-h.x,dy=ty-h.y,d=Math.hypot(dx,dy)||1,os=Math.hypot(o.vx,o.vy);
+   /* close down at a sprint, check the run when near, then shuffle goal-side matching the carrier's pace */
+   let ps=dc>90?(h.st>.2?SPR:RUN)*h.spd*hs:dc>40?RUN*1.05*h.spd*hs:Math.min(RUN*.95*h.spd*hs,os+45);ps=Math.min(ps,d*7);
+   if(jm<.25){h.tvx=dx/d*ps;h.tvy=dy/d*ps}else{h.tvx=h.tvx*.6+dx/d*ps*.4;h.tvy=h.tvy*.6+dy/d*ps*.4}
+   if(dc<55)h.jk=1;h.st=Math.max(.15,h.st-dt*.012)}}
  if(inp.skE){if(own){if(h.skc<=0)skill(h,jx,jy)}else{S.press=3.5;msg('PRES','',.6);com('press',h.name)}}
  if(inp.plE&&own&&S.chg<0){const a_=Math.abs(jy)>.2?jy:(h.y<H/2?.75:-.75);wind(h,()=>finesse(h,a_));inp.shD=false}
  if(inp.shD){if(own){S.chg=0;S.cht=inp.sp?'c':'n'}else if(h.sl<=0)slide(h,jm>.2?jx:h.fx,jm>.2?jy:h.fy)}
@@ -1252,7 +1262,8 @@ function step(dt,rdt){
   if(p.wind){p.vx*=1-6*dt;p.vy*=1-6*dt;p.wind.t-=dt;if(p.wind.t<=0){const w=p.wind;p.wind=null;if(b.o===p&&S.phase==='play')w.f()}}
   if(p.sl>0){p.sl-=dt;p.vx*=1-3*dt;p.vy*=1-3*dt}else if(p.sk>0){p.sk-=dt}else{const a=Math.min(1,8*dt);p.vx+=(p.tvx-p.vx)*a;p.vy+=(p.tvy-p.vy)*a}
   p.x=clamp(p.x+p.vx*dt,-20,W+20);p.y=clamp(p.y+p.vy*dt,-15,H+15);
-  const s=Math.hypot(p.vx,p.vy);if(s>25&&p.sl<=0){p.fx+=(p.vx/s-p.fx)*.25;p.fy+=(p.vy/s-p.fy)*.25;const n=Math.hypot(p.fx,p.fy)||1;p.fx/=n;p.fy/=n}
+  if(p.jk>0){p.jk=Math.max(0,p.jk-dt*3);const u=unit(p,b);p.fx+=(u.x-p.fx)*.3;p.fy+=(u.y-p.fy)*.3;const n=Math.hypot(p.fx,p.fy)||1;p.fx/=n;p.fy/=n}
+  const s=Math.hypot(p.vx,p.vy);if(s>25&&p.sl<=0&&!(p.jk>0)){p.fx+=(p.vx/s-p.fx)*.25;p.fy+=(p.vy/s-p.fy)*.25;const n=Math.hypot(p.fx,p.fy)||1;p.fx/=n;p.fy/=n}
   p.an+=s*dt*.09;p.kk=Math.max(0,p.kk-dt);
  }
  const N=S.P.length;for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const p=S.P[i],q=S.P[j],dx=q.x-p.x,dy=q.y-p.y;if(dx>15||dx<-15||dy>15||dy<-15)continue;const d=Math.hypot(dx,dy);if(d<15&&d>0){const k=(15-d)/d*.5;p.x-=dx*k;p.y-=dy*k;q.x+=dx*k;q.y+=dy*k}}
@@ -1261,7 +1272,7 @@ function step(dt,rdt){
  if(b.o){const o=b.o;S.poss[o.t]+=dt;
   for(const p of S.P){if(p.t===o.t)continue;const d=dist(p,b);
    if(p.sl>0&&d<20){p.sl=0;if(Math.random()<(o.sk>0?.3:.7)){o.cd=.6;give(p);snd('kick',.5)}else if(dist(p,o)<24&&Math.random()<.7){foul(p,o);return}break}
-   if(o.sk<=0&&d<(p.role==='KL'?24:p.t===0&&(S.press>0||inp.prH)&&(p===h||p===S.ch2)?19:15)&&p.cd<=0&&o.role!=='KL'){const pz=p.t===0&&(S.press>0||inp.prH)&&(p===h||p===S.ch2)?2.2:1,r=(p.role==='KL'?4:p.t?D.st:(p===h?2.4:1.5))*pz*(1+(p.ov-o.ov)*.02);if(Math.random()<r*dt){o.cd=.6;give(p);break}}}}
+   if(o.sk<=0&&d<(p.role==='KL'?24:p.t===0&&(S.press>0||inp.prH)&&(p===h||p===S.ch2)?17:15)&&p.cd<=0&&o.role!=='KL'){const os_=Math.hypot(o.vx,o.vy),pz=p.t===0&&(S.press>0||inp.prH)&&(p===h||p===S.ch2)?(os_<RUN*.6?1.9:os_>RUN*1.1?.85:1.35):1,r=(p.role==='KL'?4:p.t?D.st:(p===h?2.4:1.5))*pz*(1+(p.ov-o.ov)*.02);if(Math.random()<r*dt){o.cd=.6;give(p);break}}}}
  else if(b.z<BAR+8&&!b.pen){
   let done=false;const fast=b.shot&&Math.hypot(b.vx,b.vy)>330;
   if(b.z>=13&&b.z<40)for(const p of S.P){if(p.cd>0||p.role==='KL'||(fast&&p.t===S.last))continue;if(dist(p,b)<16){const near=Math.hypot((p.t?0:W)-p.x,H/2-p.y)<300;if(p.t===S.last&&!(b.cross&&near))give(p);else header(p);done=true;break}}
@@ -1633,6 +1644,9 @@ function render3D(cw,ch){G3.mode='match';if(CAM.view&&CAM.view.enabled)CAM.clear
     B.position.y=Math.sin(Math.min(1,q*1.4)*Math.PI)*1.6-.3;UP.rotation.x=(p.kt===2?-.1:.28)*Math.sin(q*Math.PI);UP.rotation.y=.3-.55*e;
     AL.rotation.z=-1;AL.rotation.x=-.35;AR.rotation.z=.55;AR.rotation.x=.45*e;AL.el.rotation.x=AR.el.rotation.x=-.3}
    else if(p.kk>0){const q=p.kk/.25;LR.rotation.x=-1.6*Math.sin(q*Math.PI)+.35*q;LR.kn.rotation.x=.2+1.1*Math.max(0,q-.45);AL.rotation.z=-.5;UP.rotation.x=-.1}
+   if(p.jk>0&&p.role!=='KL'&&!p.kk&&!p.wind){/* jockey stance: low, side-on, arms out, short shuffling steps */
+    const sh=Math.sin(now*11+k)*amp;B.position.y=-1.3;UP.rotation.x=.3;UP.rotation.y=.35;LL.rotation.x=-.35+sh*.25;LR.rotation.x=-.25-sh*.25;LL.kn.rotation.x=LR.kn.rotation.x=.75;
+    LL.rotation.z=-.16;LR.rotation.z=.16;AL.rotation.set(-.35,0,-.55);AR.rotation.set(-.25,0,.5);AL.el.rotation.x=AR.el.rotation.x=-.5;o.head.rotation.y=0}
    if(p.role==='KL')gkPose(p,o,now,bb,bd,amp,lat);
    if(bb.o===p)o.head.rotation.x=.28;else o.head.rotation.y=clamp(Math.atan2(lat,fw),-1,1)*.75}
   if(S.phase==='goal'&&S.cel)celPose(p,o);
