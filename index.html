@@ -243,6 +243,19 @@ button:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
 .scr.on .ft{animation:cardIn .55s cubic-bezier(.2,.9,.25,1.2) both}.scr.on .ft:nth-child(2){animation-delay:.07s}.scr.on .ft:nth-child(3){animation-delay:.14s}.scr.on .ft:nth-child(4){animation-delay:.21s}.scr.on .ft:nth-child(5){animation-delay:.28s}
 
 .vrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}.vrow select{max-width:260px}.vnote{font-size:12px;opacity:.7;flex-basis:100%}
+/* ---- online ---- */
+.fgrid{grid-template-rows:1fr 1fr 1fr}.fbig{grid-row:span 3}.fon b{color:#a5f3fc}
+.onw{width:min(820px,100%)}.onGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.onBox{background:rgba(6,10,24,.82);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.onBox small{font:800 12px 'Saira Condensed';letter-spacing:.18em;color:#22d3ee}.onBox p{margin:0;font-size:14px;opacity:.8}
+.onJ{display:flex;gap:8px}.onJ input{flex:1;min-width:0;font:900 26px 'Saira Condensed';letter-spacing:.3em;text-align:center;text-transform:uppercase;background:rgba(0,0,0,.4);color:#fff;border:2px solid rgba(255,255,255,.25);border-radius:10px;padding:6px}
+.onBody{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:10px 0}
+.onTeam{display:flex;align-items:center;gap:10px;background:rgba(6,10,24,.82);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 12px;text-align:left}
+.onTeam small,.onCode small{display:block;font:800 10px 'Saira Condensed';letter-spacing:.2em;opacity:.7}.onTeam b{font:italic 900 20px 'Saira Condensed'}
+.onTeam.opp{border-color:#22d3ee}.onCode{background:#22d3ee;color:#04121a;border-radius:10px;padding:6px 16px;text-align:center}.onCode b{font:900 34px 'Saira Condensed';letter-spacing:.25em}
+.onStat{font:700 15px Saira;color:#ffd23f}.onStat.ok{color:#00e68a}
+#onPz{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.75);padding:12px 22px;border-radius:10px;font:900 22px 'Saira Condensed';display:none;pointer-events:none}#onPz.on{display:block}
+.narrow .onGrid{grid-template-columns:1fr}
 /* ---- 4D motion ---- */
 .scr.on>.mw,.scr.on>.panel{animation:scrIn .55s cubic-bezier(.2,.9,.25,1.15) both}
 @keyframes scrIn{from{opacity:0;transform:translateY(40px) rotateX(22deg) scale(.92)}to{opacity:1}}
@@ -299,7 +312,7 @@ select{font:inherit;font-size:15px;color:var(--ink);background:rgba(0,0,0,.35);b
   <div id="cmt"><b>SPİKER</b><span></span></div>
   <div id="tip"></div>
   <div id="msg"><b></b><small></small></div>
-  <div id="flash"></div><div id="vs"><div class="vt l"><i></i><b id="vsA"></b></div><span>VS</span><div class="vt r"><b id="vsB"></b><i></i></div></div><div id="gban"><div class="gbar"></div><div class="gtx"><b>GOOOL!</b><i id="gbT"></i><span id="gbN"></span></div></div><div id="repl">● TEKRAR <span id="replT" style="letter-spacing:.04em;margin-left:6px"></span> <small>ŞUT: geç</small></div>
+  <div id="flash"></div><div id="onPz">RAKİP OYUNU DURAKLATTI</div><div id="vs"><div class="vt l"><i></i><b id="vsA"></b></div><span>VS</span><div class="vt r"><b id="vsB"></b><i></i></div></div><div id="gban"><div class="gbar"></div><div class="gtx"><b>GOOOL!</b><i id="gbT"></i><span id="gbN"></span></div></div><div id="repl">● TEKRAR <span id="replT" style="letter-spacing:.04em;margin-left:6px"></span> <small>ŞUT: geç</small></div>
   <div id="joyz"><div id="jb"><div id="jk"></div></div></div>
   <div id="btns">
     <button id="bSk" class="cb">ÇALIM</button>
@@ -320,11 +333,13 @@ select{font:inherit;font-size:15px;color:var(--ink);background:rgba(0,0,0,.35);b
    <button class="ft" data-go="pl" style="--c:#ff9f1c"><small>KARİYER</small><b>OYUNCU KARİYERİ</b><span>Futbolcunu yarat, yıldız ol</span></button>
    <button class="ft fleg" data-go="legends" style="--c:#ffd23f"><small>YENİ · EFSANELER</small><b>EFSANELER LİGİ</b><span>Maradona · Zidane · Ronaldo · Messi</span></button>
    <button class="ft" data-go="cup" style="--c:#ff4d6d"><small>TURNUVA</small><b>KUPALAR</b><span>Dünya · Şampiyonlar · Efsaneler</span></button>
+   <button class="ft fon" data-go="online" style="--c:#22d3ee"><small>YENİ · ÇOK OYUNCULU</small><b>ONLINE MAÇ</b><span>Arkadaşınla kodla eşleş, karşı karşıya oyna</span></button>
   </div><div class="conts" id="cont"></div></section>
   <section class="fp" data-fp="play"><div class="fgrid f3">
    <button class="ft fbig" data-go="quick" style="--c:#00e68a"><small>OYNA</small><b>HIZLI MAÇ</b><span>İstediğin iki takımı seç</span></button>
    <button class="ft fleg" data-go="legends" style="--c:#ffd23f"><small>EFSANELER</small><b>EFSANE MAÇI</b><span>Tarihin en büyük kadroları</span></button>
    <button class="ft" data-go="cup" style="--c:#ff4d6d"><small>TURNUVA</small><b>KUPA MODU</b><span>Eleme usulü, şampiyon ol</span></button>
+   <button class="ft fon" data-go="online" style="--c:#22d3ee"><small>ÇOK OYUNCULU</small><b>ONLINE MAÇ</b><span>Oda kur ya da kodla katıl</span></button>
   </div></section>
   <section class="fp" data-fp="car"><div class="fgrid f3">
    <button class="ft fbig" data-go="mgr" style="--c:#3d8bff"><small>KARİYER</small><b>TEKNİK DİREKTÖR</b><span>Diziliş, taktik, transfer ve lig şampiyonluğu</span></button>
@@ -344,6 +359,18 @@ select{font:inherit;font-size:15px;color:var(--ink);background:rgba(0,0,0,.35);b
   </div>
   <div class="row"><button class="ghost sm" data-go="help">Kontroller</button></div></div></section>
   <footer class="ff"><span><i>A</i> Seç</span><span><i>☰</i> Sekmeler</span><span id="fFeat"></span><span class="fnote">Kadrolar ve güç puanları temsilidir, resmi lisanslı değildir.</span></footer>
+</div></div>
+
+<div id="online" class="scr"><div class="mw onw">
+  <h2 class="h2 qh">ONLINE MAÇ</h2>
+  <div class="onGrid">
+   <div class="onBox"><small>1 · ODA KUR</small><p>Odayı sen kur, çıkan kodu arkadaşına söyle.</p><button class="big" id="onHost">ODA KUR</button></div>
+   <div class="onBox"><small>2 · ODAYA KATIL</small><p>Arkadaşının verdiği 5 haneli kodu gir.</p><div class="onJ"><input id="onCode" maxlength="6" placeholder="KOD" autocomplete="off" autocapitalize="characters"><button class="big" id="onJoin">KATIL</button></div></div>
+  </div>
+  <div id="onBody" class="onBody"></div>
+  <p id="onStat" class="onStat">Oda kur ya da bir odaya katıl.</p>
+  <p class="note">Oda sahibi ev sahibi takımı, katılan oyuncu deplasman takımını yönetir. Bağlantı cihazdan cihaza kurulur, iki taraf da internete bağlı olmalı.</p>
+  <div class="row"><button class="ghost" id="onBack">Geri</button></div>
 </div></div>
 
 <div id="quick" class="scr"><div class="mw qsw">
@@ -533,9 +560,9 @@ function assign(ti,xi,form){
 }
 
 /* ---------- screens ---------- */
-const SCR=['#menu','#quick','#picker','#newc','#hub','#cupS','#edit','#help','#pz','#end','#subs'];
+const SCR=['#menu','#online','#quick','#picker','#newc','#hub','#cupS','#edit','#help','#pz','#end','#subs'];
 function go(id){if(id==='#hub')world(1);else if(id&&!['#picker','#pz','#subs','#help','#end'].includes(id))world(0);for(const s of SCR)$(s).classList.toggle('on',s===id);$('#hud').style.display=id?'none':'block';
- if(id==='#menu')renderMenu();if(id==='#hub')renderHub();if(id==='#cupS')renderCup();if(id==='#edit')renderEdit();if(id==='#quick')drawQuick()}
+ if(id==='#menu')renderMenu();if(id==='#hub')renderHub();if(id==='#cupS')renderCup();if(id==='#edit')renderEdit();if(id==='#quick')drawQuick();if(id==='#online')drawOnline()}
 function show(id,on){$(id).classList.toggle('on',!!on)}
 /* ---------- crests: national teams get a flag shield, clubs get an original heraldic badge in their colours ---------- */
 let CRN=0;
@@ -596,6 +623,7 @@ function renderMenu(){
 document.querySelectorAll('[data-ft]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-ft]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('[data-fp]').forEach(p=>p.classList.toggle('on',p.dataset.fp===b.dataset.ft))});
 $('#app').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const v=g.dataset.go;initAudio();
  if(v==='legends'){const e=TEAMS.map((T,i)=>T.cat==='e'?i:-1).filter(i=>i>=0);set.h=e[Math.random()*e.length|0];do set.a=e[Math.random()*e.length|0];while(set.a===set.h);go('#quick');return}
+ if(v==='online'){go('#online');drawOnline();return}
  if(v==='quick')go('#quick');else if(v==='hub'){TAB='mac';go('#hub')}else if(v==='cupS')go('#cupS');else if(v==='edit')go('#edit');
  else if(v==='help')show('#help',1);
  else{NC.mode=v;openNew()}});
@@ -647,11 +675,12 @@ $('#ncPick').onclick=()=>openPicker('Takımını seç',i=>{NC.team=i;$('#ncTeam'
 $('#ncGo').onclick=()=>{if(NC.mode==='cup'){newCup(NC.team);go('#cupS')}else{newCareer();TAB='mac';go('#hub')}};
 $('#fsB').onclick=()=>fullscreen(true);
 function fullscreen(toggle){try{const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(document.fullscreenElement){if(toggle)document.exitFullscreen()}else if(f){const q=f.call(d);q&&q.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{}).finally(()=>setTimeout(resize,300))}}catch(e){}}
-$('#pause').onclick=()=>{if(!S||S.over)return;paused=true;$('#subB').style.display=S.lock?'none':'';show('#pz',1)};
+$('#pause').onclick=()=>{if(!S||S.over)return;paused=S.online!=='guest';$('#subB').style.display=S.lock?'none':'';show('#pz',1)};
 $('#resume').onclick=()=>{paused=false;show('#pz',0)};
+$('#onHost').onclick=()=>{initAudio();hostRoom()};$('#onJoin').onclick=()=>{initAudio();joinRoom()};$('#onBack').onclick=()=>{netClose();go('#menu')};
 $('#gwP').onclick=()=>goalList('#pz');$('#gwE').onclick=()=>goalList('#end');
 $('#glist').onclick=e=>{const b=e.target.closest('[data-gi]'),bk=$('#glist').dataset.back;if(b){show('#glist',0);startReplay(S.goals[+b.dataset.gi],'view',bk)}else if(e.target.id==='glX'){show('#glist',0);show(bk,1)}};
-$('#quit').onclick=()=>{paused=false;try{speechSynthesis.cancel()}catch(e){}$('#cmt').classList.remove('on');const cm=S&&S.cm;S=null;go(cm==='cup'?'#cupS':cm?'#hub':'#menu')};
+$('#quit').onclick=()=>{if(S&&S.online){NET.role=null;netClose()}paused=false;try{speechSynthesis.cancel()}catch(e){}$('#cmt').classList.remove('on');const cm=S&&S.cm;S=null;go(cm==='cup'?'#cupS':cm?'#hub':'#menu')};
 $('#menuB').onclick=()=>{S=null;go('#menu')};
 $('#again').onclick=()=>{show('#end',0);newMatch(...LASTM)};
 $('#contB').onclick=()=>{const cm=S&&S.cm;S=null;TAB='mac';go(cm==='cup'?'#cupS':'#hub')};
@@ -932,6 +961,61 @@ function newMatch(h,a,o){
  S.introT=performance.now()/1000;S.pt+=3.2;try{const v=$('#vs');$('#vsA').textContent=S.tm[0].n;$('#vsB').textContent=S.tm[1].n;v.style.setProperty('--a',T[0].c1);v.style.setProperty('--b',T[1].c1);
   v.classList.remove('on');void v.offsetWidth;v.classList.add('on');clearTimeout(S.vsT);S.vsT=setTimeout(()=>v.classList.remove('on'),3300)}catch(e){}
 }
+/* ---------- ONLINE: host simulates, guest sends input and draws host snapshots (WebRTC via PeerJS) ---------- */
+const NET={peer:null,conn:null,role:null,code:'',team:0,oppTeam:null,lastSend:0,snaps:[],evq:[]};
+function loadPeer(cb){if(window.Peer)return cb();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js';s.onload=cb;
+ s.onerror=()=>{const t=document.createElement('script');t.src='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';t.onload=cb;t.onerror=()=>onStat('Bağlantı kütüphanesi yüklenemedi. İnternetini kontrol et.');document.head.appendChild(t)};document.head.appendChild(s)}
+const ICE={config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:global.stun.twilio.com:3478'},{urls:'turn:openrelay.metered.ca:80',username:'openrelayproject',credential:'openrelayproject'},{urls:'turn:openrelay.metered.ca:443?transport=tcp',username:'openrelayproject',credential:'openrelayproject'}]}};
+function onStat(t,ok){const e=$('#onStat');if(e){e.textContent=t;e.classList.toggle('ok',!!ok)}}
+function netSend(o){try{if(NET.conn&&NET.conn.open)NET.conn.send(o)}catch(e){}}
+function netClose(why){if(S&&S.online&&!why)S.online=null;try{NET.conn&&NET.conn.close()}catch(e){}try{NET.peer&&NET.peer.destroy()}catch(e){}const was=NET.role;NET.peer=NET.conn=null;NET.role=null;NET.oppTeam=null;drawOnline();
+ if(why&&was&&S&&S.online&&!S.over){msg('BAĞLANTI KOPTU',why,3);S.over=true;setTimeout(()=>go('#menu'),2500)}}
+function hostRoom(){netClose();NET.code=Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('');NET.role='host';onStat('Oda açılıyor...');drawOnline();
+ loadPeer(()=>{const p=NET.peer=new Peer('futbolzevki-'+NET.code,ICE);
+  p.on('open',()=>{onStat('Oda hazır. Arkadaşın bu kodu girsin: '+NET.code,1);drawOnline()});
+  p.on('error',e=>{if(e.type==='unavailable-id'){hostRoom();return}onStat('Hata: '+(e.type||e))});
+  p.on('connection',c=>{if(NET.conn&&NET.conn.open){c.close();return}NET.conn=c;c.on('open',()=>{onStat('Rakip bağlandı!',1);netSend({t:'hi',team:set.h});drawOnline()});c.on('data',onNet);c.on('close',()=>netClose('Rakip oyundan çıktı'))})})}
+function joinRoom(){const code=($('#onCode').value||'').trim().toUpperCase();if(code.length<4){onStat('Önce oda kodunu yaz');return}netClose();NET.role='guest';NET.code=code;onStat('Bağlanılıyor...');drawOnline();
+ loadPeer(()=>{const p=NET.peer=new Peer(undefined,ICE);
+  p.on('open',()=>{const c=NET.conn=p.connect('futbolzevki-'+code,{reliable:true,serialization:'json'});
+   c.on('open',()=>{onStat('Bağlandın! Oda sahibi maçı başlatacak.',1);netSend({t:'hi',team:set.h});drawOnline()});c.on('data',onNet);c.on('close',()=>netClose('Oda sahibi oyundan çıktı'))});
+  p.on('error',e=>onStat(e.type==='peer-unavailable'?'Bu kodla oda bulunamadı':'Hata: '+(e.type||e)))})}
+function hostStart(){if(!NET.conn||NET.oppTeam==null)return;const o={h:set.h,a:NET.oppTeam,form:$('#qForm')?$('#qForm').value:'4-3-3',dur:set.dur,spd:set.spd,diff:set.diff};netSend({t:'start',...o});startOnline(o,'host')}
+function startOnline(o,role){set.dur=o.dur;set.spd=o.spd;startGame();newMatch(o.h,o.a,{form:o.form,online:role});S.online=role;
+ if(role==='host'){S.R2={ctrl:S.P.filter(p=>p.t===1&&p.role!=='KL').sort((a,b)=>dist(a,S.b)-dist(b,S.b))[0],swc:0,press:0,chg:-1,cht:'n',mjx:0,mjy:0}}
+ else{S.ctrl=null;NET.snaps=[]}}
+const r1=v=>Math.round(v*10)/10;
+function hostSnap(now){if(!S||S.online!=='host'||now-NET.lastSend<50)return;NET.lastSend=now;const b=S.b,ix=p=>p?S.P.indexOf(p):-1;
+ netSend({t:'s',P:S.P.map(p=>[r1(p.x),r1(p.y),r1(p.vx),r1(p.vy),r1(p.fx),r1(p.fy),r1(p.an),r1(p.kk),r1(p.sl),r1(p.sk),p.wind?1:0,p.jk>0?1:0,r1(p.st),p.kt||0]),
+  b:[r1(b.x),r1(b.y),r1(b.z),r1(b.vx),r1(b.vy),r1(b.vz),ix(b.o),b.shot?1:0],sc:S.score,tt:r1(S.t),ph:S.phase,c0:ix(S.ctrl),c1:ix(S.R2&&S.R2.ctrl),hf:S.half,pz:paused?1:0,
+  cel:S.cel?[ix(S.cel.p),S.cel.type,r1(S.cel.t),S.cel.arr?1:0,r1(S.cel.at||0)]:null,ev:NET.evq.splice(0)})}
+function onNet(d){if(!d||!d.t)return;
+ if(d.t==='hi'){NET.oppTeam=d.team;drawOnline();return}
+ if(d.t==='start'&&NET.role==='guest'){startOnline(d,'guest');return}
+ if(d.t==='i'&&S&&S.online==='host'){inp2.jx=d.jx;inp2.jy=d.jy;inp2.sh=!!d.sh;inp2.sp=!!d.sp;inp2.prH=!!d.pr;if(d.e){const e=d.e;if(e.shD)inp2.shD=true;if(e.shU)inp2.shU=true;if(e.skE)inp2.skE=true;if(e.plE)inp2.plE=true;if(e.psE)inp2.psE=e.psE}return}
+ if(d.t==='s'&&S&&S.online==='guest'){d.at=performance.now();NET.snaps.push(d);if(NET.snaps.length>3)NET.snaps.shift();(d.ev||[]).forEach(guestEvent);return}
+ if(d.t==='end'&&S&&S.online==='guest'){S.score=d.sc;hud();S.over=false;endMatch();return}}
+function netEvent(e){if(S&&S.online==='host')NET.evq.push(e)}
+function guestEvent(e){try{if(e.k==='com')com(e.a[0],e.a[1],e.a[2],e.a[3],e.a[4]);else if(e.k==='msg')msg(e.a[0],e.a[1],e.a[2]);else if(e.k==='goal'){gban(e.a[0],e.a[1]);if(typeof goalFx==='function')goalFx(e.a[0],e.a[2])}else if(e.k==='snd')snd(e.a[0],e.a[1])}catch(err){}}
+/* guest: interpolate between the two latest host snapshots, send own input ~30x/s */
+const gEdge={};
+function guestTick(now){if(!S||S.online!=='guest')return;
+ if(now-NET.lastSend>33){NET.lastSend=now;netSend({t:'i',jx:r1(inp.jx),jy:r1(inp.jy),sh:inp.sh?1:0,sp:inp.sp?1:0,pr:inp.prH?1:0,e:{shD:inp.shD,shU:inp.shU,skE:inp.skE,plE:inp.plE,psE:inp.psE}});clearIn()}
+ const N=NET.snaps;if(!N.length)return;const B=N[N.length-1],dt_=Math.min(.1,(now-B.at)/1000);
+ S.P.forEach((p,k)=>{const q=B.P[k];if(!q)return;const tx=q[0]+q[2]*dt_,ty=q[1]+q[3]*dt_;
+  if(Math.hypot(tx-p.x,ty-p.y)>40){p.x=tx;p.y=ty}else{p.x+=(tx-p.x)*.45;p.y+=(ty-p.y)*.45}
+  p.vx=q[2];p.vy=q[3];p.fx=q[4];p.fy=q[5];p.an+=Math.hypot(q[2],q[3])*.09/60;p.kk=q[7];p.sl=q[8];p.sk=q[9];p.wind=q[10]?{t:.08,f:()=>{}}:null;p.jk=q[11];p.st=q[12];p.kt=q[13]});
+ const b=S.b,bb=B.b;b.x=bb[0]+bb[3]*dt_;b.y=bb[1]+bb[4]*dt_;b.z=Math.max(0,bb[2]+bb[5]*dt_);b.vx=bb[3];b.vy=bb[4];b.vz=bb[5];b.o=bb[6]>=0?S.P[bb[6]]:null;b.shot=bb[7];
+ if(S.score[0]!==B.sc[0]||S.score[1]!==B.sc[1]){S.score=B.sc.slice();hud()}S.t=B.tt;S.phase=B.ph;S.half=B.hf;S.ctrl=B.c1>=0?S.P[B.c1]:null;
+ S.cel=B.cel?{p:S.P[B.cel[0]],type:B.cel[1],t:B.cel[2],arr:B.cel[3],at:B.cel[4],cx:0,cy:0}:null;
+ $('#onPz').classList.toggle('on',!!B.pz)}
+function drawOnline(){const e=$('#onBody');if(!e)return;const T=TEAMS[set.h],opp=NET.oppTeam!=null?TEAMS[NET.oppTeam]:null;
+ e.innerHTML=`<div class="onTeam">${crest(set.h,'s')}<div><small>SENİN TAKIMIN</small><b>${esc(T.n)}</b></div><button class="ghost sm" id="onPick">Değiştir</button></div>
+ ${NET.role==='host'?`<div class="onCode"><small>ODA KODU</small><b>${NET.code||'...'}</b></div>`:''}
+ ${opp?`<div class="onTeam opp">${crest(NET.oppTeam,'s')}<div><small>RAKİP</small><b>${esc(opp.n)}</b></div></div>`:''}
+ ${NET.role==='host'&&opp?`<button class="big" id="onGo">MAÇI BAŞLAT</button>`:''}`;
+ $('#onPick').onclick=()=>openPicker('Online takımını seç',i=>{set.h=i;if(NET.conn)netSend({t:'hi',team:i})},'#online',null,null);
+ const g=$('#onGo');if(g)g.onclick=hostStart}
 /* ---------- goal banner + slow-motion replay ---------- */
 let GBT=0;
 function gban(t,name){try{gban_(t,name)}catch(err){}}
@@ -1017,7 +1101,7 @@ function fx4d(k){const f=FX4[k];if(!f)return;haptic(f[0]);if(f[1]&&typeof G3!=='
 /* full player names for the commentator (data keeps the short form for shirts/labels) */
 const FULLN={"E. Martínez": "Emiliano Martínez", "G. Montiel": "Gonzalo Montiel", "L. Balerdi": "Leonardo Balerdi", "N. Tagliafico": "Nicolás Tagliafico", "Ez. Fernández": "Exequiel Fernández", "E. Fernández": "Enzo Fernández", "A. Mac Allister": "Alexis Mac Allister", "G. Simeone": "Giuliano Simeone", "J. Álvarez": "Julián Álvarez", "N. Paz": "Nico Paz", "G. Rulli": "Gerónimo Rulli", "J. Musso": "Juan Musso", "F. Medina": "Facundo Medina", "A. Giay": "Agustín Giay", "A. Anselmino": "Aaron Anselmino", "M. Troilo": "Mariano Troilo", "M. Perrone": "Máximo Perrone", "E. Palacios": "Exequiel Palacios", "V. Barco": "Valentín Barco", "F. Mastantuono": "Franco Mastantuono", "M. Soulé": "Matías Soulé", "T. Almada": "Thiago Almada", "G. Prestianni": "Gianluca Prestianni", "S. Castro": "Santiago Castro", "M. Maignan": "Mike Maignan", "M. Gusto": "Malo Gusto", "I. Konaté": "Ibrahima Konaté", "D. Upamecano": "Dayot Upamecano", "A. Truffert": "Adrien Truffert", "A. Tchouaméni": "Aurélien Tchouaméni", "A. Rabiot": "Adrien Rabiot", "R. Cherki": "Rayan Cherki", "M. Olise": "Michael Olise", "K. Mbappé": "Kylian Mbappé", "D. Doué": "Désiré Doué", "R. Risser": "Robin Risser", "G. Restes": "Guillaume Restes", "P. Kalulu": "Pierre Kalulu", "L. Yoro": "Leny Yoro", "J. Jacquet": "Jérémy Jacquet", "A. Diouf": "Andy Diouf", "E. Camavinga": "Eduardo Camavinga", "W. Zaïre-Emery": "Warren Zaïre-Emery", "L. Da Cunha": "Lucas Da Cunha", "B. Barcola": "Bradley Barcola", "M. Thuram": "Marcus Thuram", "P. Pagis": "Pablo Pagis", "V. Reis": "Vitor Reis", "D. Santos": "Douglas Santos", "J. Gomes": "João Gomes", "B. Guimarães": "Bruno Guimarães", "L. Perri": "Lucas Perri", "P. Morisco": "Pedro Morisco", "C. Augusto": "Carlos Augusto", "A. Dias": "Alexsandro Dias", "J. Jesus": "Jefferson Jesus", "M. Gomes": "Matheus Gomes", "G. Bontempo": "Gabriel Bontempo", "A. Santana": "Alan Santana", "D. Costa": "Diogo Costa", "D. Dalot": "Diogo Dalot", "R. Dias": "Rúben Dias", "A. Silva": "António Silva", "J. Cancelo": "João Cancelo", "J. Neves": "João Neves", "B. Fernandes": "Bruno Fernandes", "B. Silva": "Bernardo Silva", "G. Ramos": "Gonçalo Ramos", "R. Leão": "Rafael Leão", "R. Silva": "Rui Silva", "S. Soares": "Samuel Soares", "T. Araújo": "Tomás Araújo", "R. Veiga": "Renato Veiga", "N. Tavares": "Nuno Tavares", "A. Costa": "Alberto Costa", "J. Palhinha": "João Palhinha", "R. Neves": "Rúben Neves", "M. Fernandes": "Mateus Fernandes", "R. Mora": "Rodrigo Mora", "F. Conceição": "Francisco Conceição", "P. Neto": "Pedro Neto", "F. Trincão": "Francisco Trincão", "G. Quenda": "Geovany Quenda", "J. Pickford": "Jordan Pickford", "T. Alexander-Arnold": "Trent Alexander-Arnold", "E. Konsa": "Ezri Konsa", "M. Guéhi": "Marc Guéhi", "L. Hall": "Lewis Hall", "E. Anderson": "Elliot Anderson", "D. Rice": "Declan Rice", "J. Bellingham": "Jude Bellingham", "M. Rogers": "Morgan Rogers", "H. Kane": "Harry Kane", "A. Gordon": "Anthony Gordon", "J. Trafford": "James Trafford", "J. Steele": "Jason Steele", "J. Branthwaite": "Jarrad Branthwaite", "J. Quansah": "Jarell Quansah", "D. Spence": "Djed Spence", "B. White": "Ben White", "J. King": "Josh King", "J. Garner": "James Garner", "E. Eze": "Eberechi Eze", "M. Lewis-Skelly": "Myles Lewis-Skelly", "M. Gibbs-White": "Morgan Gibbs-White", "D. Calvert-Lewin": "Dominic Calvert-Lewin", "R. Ngumoha": "Rio Ngumoha", "U. Simón": "Unai Simón", "P. Porro": "Pedro Porro", "P. Cubarsí": "Pau Cubarsí", "D. Huijsen": "Dean Huijsen", "M. Cucurella": "Marc Cucurella", "M. Zubimendi": "Martín Zubimendi", "F. Ruiz": "Fabián Ruiz", "L. Yamal": "Lamine Yamal", "M. Oyarzabal": "Mikel Oyarzabal", "N. Williams": "Nico Williams", "D. Raya": "David Raya", "J. García": "Joan García", "Á. Vallés": "Álvaro Vallés", "M. Pubill": "Marc Pubill", "A. Laporte": "Aymeric Laporte", "J. Ramón": "Jacobo Ramón", "A. Grimaldo": "Alejandro Grimaldo", "R. Fernández": "Rafa Fernández", "M. Merino": "Mikel Merino", "P. Barrios": "Pablo Barrios", "M. Roca": "Marc Roca", "Á. Baena": "Álex Baena", "Y. Pino": "Yeremy Pino", "F. Torres": "Ferran Torres", "A. Barrenetxea": "Ander Barrenetxea", "A. Nübel": "Alexander Nübel", "J. Kimmich": "Joshua Kimmich", "J. Tah": "Jonathan Tah", "N. Schlotterbeck": "Nico Schlotterbeck", "M. Mittelstädt": "Maximilian Mittelstädt", "A. Pavlović": "Aleksandar Pavlović", "F. Nmecha": "Felix Nmecha", "F. Wirtz": "Florian Wirtz", "L. Karl": "Lennart Karl", "K. Havertz": "Kai Havertz", "S. El Mala": "Said El Mala", "M. ter Stegen": "Marc-André ter Stegen", "J. Urbig": "Jonas Urbig", "W. Anton": "Waldemar Anton", "N. Brown": "Nathaniel Brown", "M. Thiaw": "Malick Thiaw", "F. Jeltsch": "Finn Jeltsch", "P. Treu": "Philipp Treu", "T. Bischof": "Tom Bischof", "B. Gruda": "Brajan Gruda", "N. Füllkrug": "Niclas Füllkrug", "G. Donnarumma": "Gianluigi Donnarumma", "M. Palestra": "Marco Palestra", "A. Bastoni": "Alessandro Bastoni", "R. Calafiori": "Riccardo Calafiori", "F. Dimarco": "Federico Dimarco", "S. Tonali": "Sandro Tonali", "N. Barella": "Nicolò Barella", "D. Frattesi": "Davide Frattesi", "N. Zaniolo": "Nicolò Zaniolo", "F. P. Esposito": "Francesco Pio Esposito", "N. Cambiaghi": "Nicolò Cambiaghi", "G. Vicario": "Guglielmo Vicario", "M. Carnesecchi": "Marco Carnesecchi", "G. Mancini": "Gianluca Mancini", "G. Scalvini": "Giorgio Scalvini", "M. Kayode": "Michael Kayode", "D. Ghilardi": "Daniele Ghilardi", "H. Ahanor": "Honest Ahanor", "S. Ricci": "Samuele Ricci", "N. Fagioli": "Nicolò Fagioli", "N. Pisilli": "Niccolò Pisilli", "G. Scamacca": "Gianluca Scamacca", "A. Vergara": "Antonio Vergara", "S. Esposito": "Sebastiano Esposito", "L. Koleosho": "Luca Koleosho", "B. Verbruggen": "Bart Verbruggen", "D. Dumfries": "Denzel Dumfries", "V. van Dijk": "Virgil van Dijk", "M. van de Ven": "Micky van de Ven", "I. Maatsen": "Ian Maatsen", "T. Koopmeiners": "Teun Koopmeiners", "F. de Jong": "Frenkie de Jong", "T. Reijnders": "Tijjani Reijnders", "C. Summerville": "Crysencio Summerville", "D. Malen": "Donyell Malen", "C. Gakpo": "Cody Gakpo", "R. Roefs": "Robin Roefs", "M. Flekken": "Mark Flekken", "J. Timber": "Jurriën Timber", "J. P. van Hecke": "Jan Paul van Hecke", "L. Geertruida": "Lutsharel Geertruida", "G. Til": "Guus Til", "J. Veerman": "Joey Veerman", "Q. Timber": "Quinten Timber", "G. Zechiël": "Gjivai Zechiël", "J. Kluivert": "Justin Kluivert", "N. Lang": "Noa Lang", "B. Brobbey": "Brian Brobbey", "R. van Bommel": "Ruben van Bommel", "S. Lammens": "Senne Lammens", "T. Castagne": "Timothy Castagne", "B. Mechele": "Brandon Mechele", "A. Theate": "Arthur Theate", "M. De Cuyper": "Maxim De Cuyper", "N. Raskin": "Nicolas Raskin", "Y. Tielemans": "Youri Tielemans", "K. De Bruyne": "Kevin De Bruyne", "J. Doku": "Jérémy Doku", "R. Lukaku": "Romelu Lukaku", "L. Trossard": "Leandro Trossard", "M. Vandevoordt": "Maarten Vandevoordt", "M. Penders": "Mike Penders", "N. Ngoy": "Nathan Ngoy", "J. Seys": "Joaquin Seys", "K. Sabbe": "Kyriani Sabbe", "J. Kongolo": "Josué Kongolo", "R. Lavia": "Roméo Lavia", "H. Vanaken": "Hans Vanaken", "M. Keita": "Mandela Keita", "C. De Ketelaere": "Charles De Ketelaere", "D. Lukebakio": "Dodi Lukebakio", "M. Godts": "Mika Godts", "D. Moreira": "Diego Moreira", "H. Cuypers": "Hugo Cuypers", "D. Livaković": "Dominik Livaković", "J. Stanišić": "Josip Stanišić", "L. Vušković": "Luka Vušković", "J. Šutalo": "Josip Šutalo", "J. Gvardiol": "Joško Gvardiol", "M. Kovačić": "Mateo Kovačić", "L. Modrić": "Luka Modrić", "P. Sučić": "Petar Sučić", "M. Pašalić": "Mario Pašalić", "A. Budimir": "Ante Budimir", "I. Perišić": "Ivan Perišić", "I. Pandur": "Ivor Pandur", "D. Kotarski": "Dominik Kotarski", "M. Pongračić": "Marin Pongračić", "D. Ćaleta-Car": "Duje Ćaleta-Car", "N. Galešić": "Niko Galešić", "L. Majer": "Lovro Majer", "N. Vlašić": "Nikola Vlašić", "M. Baturina": "Martin Baturina", "L. Sučić": "Luka Sučić", "K. Jakić": "Kristijan Jakić", "A. Kramarić": "Andrej Kramarić", "P. Musa": "Petar Musa", "I. Matanović": "Igor Matanović", "D. Beljo": "Dion Beljo", "S. Mele": "Santiago Mele", "R. Araújo": "Ronald Araújo", "J. Giménez": "José María Giménez", "M. Olivera": "Mathías Olivera", "R. Bentancur": "Rodrigo Bentancur", "F. Valverde": "Federico Valverde", "G. De Arrascaeta": "Giorgian De Arrascaeta", "F. Pellistri": "Facundo Pellistri", "D. Núñez": "Darwin Núñez", "M. Araújo": "Maximiliano Araújo", "C. Fiermarín": "Cristopher Fiermarín", "S. Mouriño": "Santiago Mouriño", "S. Cáceres": "Sebastián Cáceres", "J. Piquerez": "Joaquín Piquerez", "L. Torreira": "Lucas Torreira", "N. De la Cruz": "Nicolás De la Cruz", "R. Zalazar": "Rodrigo Zalazar", "A. Canobbio": "Agustín Canobbio", "M. Satriano": "Martín Satriano", "R. Aguirre": "Rodrigo Aguirre", "F. Viñas": "Federico Viñas", "C. Vargas": "Camilo Vargas", "D. Muñoz": "Daniel Muñoz", "D. Sánchez": "Davinson Sánchez", "J. Lucumí": "Jhon Lucumí", "J. Cabal": "Juan David Cabal", "J. Lerma": "Jefferson Lerma", "G. Puerta": "Gustavo Puerta", "J. Campaz": "Jaminton Campaz", "J. Arias": "Jhon Arias", "L. Suárez": "Luis Suárez", "Y. Asprilla": "Yáser Asprilla", "K. Andrade": "Kevin Andrade", "J. Solís": "Jhon Solís", "J. M. Rengifo": "Juan Manuel Rengifo", "N. Deossa": "Nelson Deossa", "C. Durán": "Jhon Durán", "D. Mosquera": "Daniel Mosquera", "C. Mena": "Carlos Mena", "Y. Bounou": "Yassine Bounou", "A. Hakimi": "Achraf Hakimi", "N. Aguerd": "Nayef Aguerd", "I. Diop": "Issa Diop", "N. Mazraoui": "Noussair Mazraoui", "A. Bouaddi": "Ayyoub Bouaddi", "N. El Aynaoui": "Neil El Aynaoui", "B. El Khannouss": "Bilal El Khannouss", "B. Díaz": "Brahim Díaz", "Y. En-Nesyri": "Youssef En-Nesyri", "A. Ezzalzouli": "Abde Ezzalzouli", "A. R. Tagnaouti": "Ahmed Reda Tagnaouti", "A. Salah-Eddine": "Anass Salah-Eddine", "S. El Karouani": "Souffian El Karouani", "A. Aït Boudlal": "Abdelhamid Aït Boudlal", "O. Targhalline": "Oussama Targhalline", "R. Belahyane": "Reda Belahyane", "A. Sbaï": "Amine Sbaï", "Y. Gessime": "Yassine Gessime", "Y. Zabiri": "Yanis Zabiri", "A. Oufkir": "Adam Oufkir", "Z. Suzuki": "Zion Suzuki", "Y. Sugawara": "Yukinari Sugawara", "K. Itakura": "Ko Itakura", "S. Taniguchi": "Shogo Taniguchi", "H. Ito": "Hiroki Ito", "A. Tanaka": "Ao Tanaka", "D. Kamada": "Daichi Kamada", "K. Sano": "Kaishu Sano", "T. Kubo": "Takefusa Kubo", "K. Ogawa": "Koki Ogawa", "D. Maeda": "Daizen Maeda", "T. Hayakawa": "Tomoki Hayakawa", "K. Osako": "Keisuke Osako", "K. Machida": "Kota Machida", "T. Minamino": "Takumi Minamino", "Ko. Sano": "Kodai Sano", "K. Nakamura": "Keito Nakamura", "R. Doan": "Ritsu Doan", "T. Sakamoto": "Tatsuhiro Sakamoto", "Y. Soma": "Yuki Soma", "K. Goto": "Keisuke Goto", "W. Singo": "Wilfried Singo", "A. Bardakcı": "Abdülkerim Bardakcı", "I. Jakobs": "Ismail Jakobs", "M. Lemina": "Mario Lemina", "L. Ugochukwu": "Lesley Ugochukwu", "İ. Gündoğan": "İlkay Gündoğan", "L. Sané": "Leroy Sané", "V. Osimhen": "Victor Osimhen", "G. Güvenç": "Günay Güvenç", "E. Elmalı": "Eren Elmalı", "R. Sallai": "Roland Sallai", "G. Sara": "Gabriel Sara", "A. Batrakov": "Aleksei Batrakov", "Y. Akgün": "Yunus Akgün", "B. A. Yılmaz": "Barış Alper Yılmaz", "D. Gül": "Deniz Gül", "N. Semedo": "Nélson Semedo", "M. Škriniar": "Milan Škriniar", "N. Aké": "Nathan Aké", "A. Brown": "Archie Brown", "N. Kanté": "N'Golo Kanté", "M. Guendouzi": "Mattéo Guendouzi", "İ. Yüksek": "İsmail Yüksek", "M. Greenwood": "Mason Greenwood", "K. Aktürkoğlu": "Kerem Aktürkoğlu", "M. Günok": "Mert Günok", "M. Müldür": "Mert Müldür", "K. P. Oppong": "Kevin Paul Oppong", "M. Asensio": "Marco Asensio", "İ. C. Kahveci": "İrfan Can Kahveci", "D. Nene": "Dorgeles Nene", "V. Muriqi": "Vedat Muriqi", "O. Aydın": "Oğuz Aydın", "A. Murillo": "Amir Murillo", "E. Agbadou": "Emmanuel Agbadou", "T. Djaló": "Tiago Djaló", "K. Ouattara": "Kassim Ouattara", "W. Ndidi": "Wilfred Ndidi", "O. Kökçü": "Orkun Kökçü", "S. Özcan": "Salih Özcan", "E. Poku": "Ernest Poku", "D. Vlahović": "Dušan Vlahović", "D. Alemdar": "Doğan Alemdar", "E. Topçu": "Emirhan Topçu", "R. Yılmaz": "Rıdvan Yılmaz", "A. Hadžiahmetović": "Amir Hadžiahmetović", "F. Miretti": "Fabio Miretti", "J. Olaitan": "Jota Olaitan", "M. Rashica": "Milot Rashica", "V. Černý": "Václav Černý", "H. Oh": "Hyeon-gyu Oh", "A. Onana": "André Onana", "S. Savić": "Stefan Savić", "C. Nwaiwu": "Chibuike Nwaiwu", "B. Bouchouari": "Benjamin Bouchouari", "E. Muçi": "Ernest Muçi", "P. Onuachu": "Paul Onuachu", "A. Şimşir": "Aral Şimşir", "C. Özkacar": "Cenk Özkacar", "O. Tufan": "Ozan Tufan", "T. Courtois": "Thibaut Courtois", "É. Militão": "Éder Militão", "Á. Carreras": "Álvaro Carreras", "A. Güler": "Arda Güler", "A. Lunin": "Andriy Lunin", "A. Rüdiger": "Antonio Rüdiger", "J. Koundé": "Jules Koundé", "E. García": "Eric García", "A. Balde": "Alejandro Balde", "W. Szczęsny": "Wojciech Szczęsny", "A. Christensen": "Andreas Christensen", "G. Martín": "Gerard Martín", "D. Olmo": "Dani Olmo", "K. Adeyemi": "Karim Adeyemi", "G. Jesus": "Gabriel Jesus", "J. Oblak": "Jan Oblak", "M. Llorente": "Marcos Llorente", "C. Romero": "Cristian Romero", "R. Le Normand": "Robin Le Normand", "D. Hancko": "Dávid Hancko", "M. Hjulmand": "Morten Hjulmand", "A. Lookman": "Ademola Lookman", "J. Cardoso": "Johnny Cardoso", "K. Lee": "Kang-in Lee", "A. Sørloth": "Alexander Sørloth", "J. David": "Jonathan David", "J. Frimpong": "Jeremie Frimpong", "M. Kerkez": "Milos Kerkez", "D. Szoboszlai": "Dominik Szoboszlai", "R. Gravenberch": "Ryan Gravenberch", "A. Isak": "Alexander Isak", "G. Mamardashvili": "Giorgi Mamardashvili", "J. Gomez": "Joe Gomez", "C. Bradley": "Conor Bradley", "H. Ekitike": "Hugo Ekitike", "W. Saliba": "William Saliba", "P. Hincapié": "Piero Hincapié", "M. Ødegaard": "Martin Ødegaard", "B. Saka": "Bukayo Saka", "V. Gyökeres": "Viktor Gyökeres", "C. Mosquera": "Cristhian Mosquera", "N. Madueke": "Noni Madueke", "R. Sánchez": "Robert Sánchez", "R. James": "Reece James", "L. Colwill": "Levi Colwill", "M. Lacroix": "Maxence Lacroix", "J. Hato": "Jorrel Hato", "M. Caicedo": "Moisés Caicedo", "C. Palmer": "Cole Palmer", "J. Pedro": "João Pedro", "J. Gittens": "Jamie Gittens", "F. Jørgensen": "Filip Jørgensen", "T. Chalobah": "Trevoh Chalobah", "J. Acheampong": "Josh Acheampong", "J. Henderson": "Jordan Henderson", "L. Delap": "Liam Delap", "M. de Ligt": "Matthijs de Ligt", "L. Shaw": "Luke Shaw", "C. Baleba": "Carlos Baleba", "K. Mainoo": "Kobbie Mainoo", "B. Mbeumo": "Bryan Mbeumo", "B. Šeško": "Benjamin Šeško", "M. Cunha": "Matheus Cunha", "K. Darlow": "Karl Darlow", "H. Maguire": "Harry Maguire", "M. Ugarte": "Manuel Ugarte", "M. Mount": "Mason Mount", "A. Diallo": "Amad Diallo", "M. Rashford": "Marcus Rashford", "J. Zirkzee": "Joshua Zirkzee", "M. Neuer": "Manuel Neuer", "K. Laimer": "Konrad Laimer", "A. Davies": "Alphonso Davies", "J. Musiala": "Jamal Musiala", "L. Díaz": "Luis Díaz", "M. Kim": "Min-jae Kim", "S. Gnabry": "Serge Gnabry", "G. Kobel": "Gregor Kobel", "J. Ryerson": "Julian Ryerson", "D. Svensson": "Daniel Svensson", "M. Sabitzer": "Marcel Sabitzer", "E. Nwaneri": "Ethan Nwaneri", "S. Guirassy": "Serhou Guirassy", "M. Beier": "Maximilian Beier", "A. Meyer": "Alexander Meyer", "R. Bensebaini": "Ramy Bensebaini", "J. Gadou": "Joane Gadou", "C. Chukwuemeka": "Carney Chukwuemeka", "K. Karetsas": "Konstantinos Karetsas", "F. Silva": "Fábio Silva", "L. Chevalier": "Lucas Chevalier", "W. Pacho": "Willian Pacho", "N. Mendes": "Nuno Mendes", "O. Dembélé": "Ousmane Dembélé", "K. Kvaratskhelia": "Khvicha Kvaratskhelia", "M. Safonov": "Matvey Safonov", "I. Zabarnyi": "Illia Zabarnyi", "L. Hernández": "Lucas Hernández", "L. Beraldo": "Lucas Beraldo", "M. Akliouche": "Maghnes Akliouche", "S. Mayulu": "Senny Mayulu", "J. Martínez": "Josep Martínez", "B. Pavard": "Benjamin Pavard", "M. Akanji": "Manuel Akanji", "H. Çalhanoğlu": "Hakan Çalhanoğlu", "L. Henrique": "Luis Henrique", "I. Provedel": "Ivan Provedel", "J. Stones": "John Stones", "Y. Bisseck": "Yann Bisseck", "P. Zieliński": "Piotr Zieliński", "H. Mkhitaryan": "Henrikh Mkhitaryan", "C. Jones": "Curtis Jones", "A. Bonny": "Ange-Yoan Bonny", "P. Esposito": "Pio Esposito", "M. Salah": "Mohamed Salah"};
 const spk=s=>s==null?s:(FULLN[s]||String(s).replace(/(^|[\s(])(?:[A-ZÁÉÍÓÚÇŞĞÜÖİÉ][a-zçşğüöı]?\.\s)+/g,'$1'));
-function com(k,a,b,c,x){fx4d(k);a=spk(a);b=spk(b);if(!S||!set.com||!COML[k])return;const now=performance.now(),lv=LV[k]||1,speak=set.com===2&&window.speechSynthesis,busy=speak?speechSynthesis.speaking||speechSynthesis.pending:now<COMBUSY;
+function com(k,a,b,c,x){netEvent({k:'com',a:[k,a,b,c,x]});fx4d(k);a=spk(a);b=spk(b);if(!S||!set.com||!COML[k])return;const now=performance.now(),lv=LV[k]||1,speak=set.com===2&&window.speechSynthesis,busy=speak?speechSynthesis.speaking||speechSynthesis.pending:now<COMBUSY;
  if(busy&&lv<=COMLV&&lv<3)return;if(busy&&lv<2)return;
  const L=COML[k];let i=Math.random()*L.length|0;if(L.length>1&&i===COMPREV[k])i=(i+1)%L.length;COMPREV[k]=i;
  let t=L[i];for(const[kk,v]of Object.entries(Object.assign({a,b,c},x||{})))t=t.split('{'+kk+'}').join(v==null?'':v);
@@ -1059,7 +1143,7 @@ function kickoff(team){S.P.forEach(p=>p.wind=null);
 }
 function clearAround(p,R){const b=S.b;for(const q of S.P){if(q.t===p.t)continue;const d=dist(q,b);if(d<R){const k=(R-d)/(d||1);q.x=clamp(q.x+(q.x-b.x)*k,5,W-5);q.y=clamp(q.y+(q.y-b.y)*k,5,H-5)}}}
 function touch(p){if(S.lastP===p)return;S.prevP=S.lastP&&S.lastP.t===p.t?S.lastP:null;S.lastP=p}
-function give(p){const b=S.b;b.shot=0;b.chip=0;b.cv=0;b.pen=0;b.o=p;b.tg=null;b.land=null;b.x=p.x+p.fx*10;b.y=p.y+p.fy*10;b.z=b.vz=0;S.last=p.t;touch(p);if(p.role==='KL')clearAround(p,90);if(p.t===0&&p.role!=='KL'&&!S.lock)S.ctrl=p}
+function give(p){const b=S.b;b.shot=0;b.chip=0;b.cv=0;b.pen=0;b.o=p;b.tg=null;b.land=null;b.x=p.x+p.fx*10;b.y=p.y+p.fy*10;b.z=b.vz=0;S.last=p.t;touch(p);if(p.role==='KL')clearAround(p,90);if(p.t===0&&p.role!=='KL'&&!S.lock)S.ctrl=p;if(S.R2&&p.t===1&&p.role!=='KL')S.R2.ctrl=p}
 function nearest(t,x,y,out,ex,ex2){let bp=null,bd=1e12;for(const p of S.P){if(p.t!==t||p===ex||p===ex2||(out&&p.role==='KL'))continue;const d=(p.x-x)**2+(p.y-y)**2;if(d<bd){bd=d;bp=p}}return bp}
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function icpt(p){const b=S.b;if(b.land&&b.z>0)return b.land;const v2=b.vx*b.vx+b.vy*b.vy;if(v2<400)return{x:b.x,y:b.y};const t=Math.max(0,((p.x-b.x)*b.vx+(p.y-b.y)*b.vy)/v2);return{x:b.x+b.vx*t,y:b.y+b.vy*t}}
@@ -1264,7 +1348,7 @@ function cornerTarget(k,aim){const gx=k.t?0:W;const c=S.P.filter(p=>p.t===k.t&&p
 function takeCorner(k,short){const q=short?null:cornerTarget(k,S.mjy);if(q)cross(k,q);else{pass(k,unit(k,{x:W/2,y:H/2}));S.phase='play'}S.ck=null}
 function goal(t){const b=S.b,sc=S.lastP;S.score[t]++;S.phase='goal';S.pt=2.8;S.next=1-t;b.o=null;b.pen=0;S.chg=-1;S.penY=null;
  if(sc&&sc.t===t){if(sc===S.lock)S.ms.g++;else if(S.prevP&&S.prevP===S.lock)S.ms.a++}
- gban(t,sc&&sc.t===t?sc.name:S.tm[t].n);saveGoal(t,sc&&sc.t===t?sc.name:S.tm[t].n,b.x>W/2?1:-1);if(typeof goalFx==='function')goalFx(t,b.x>W/2?1:-1);S.repSide=b.x>W/2?1:-1;snd('roar');snd('wh',1);hud();com('goal',sc&&sc.t===t?sc.name:S.tm[t].n,scl());
+ gban(t,sc&&sc.t===t?sc.name:S.tm[t].n);netEvent({k:'goal',a:[t,sc&&sc.t===t?sc.name:S.tm[t].n,b.x>W/2?1:-1]});saveGoal(t,sc&&sc.t===t?sc.name:S.tm[t].n,b.x>W/2?1:-1);if(typeof goalFx==='function')goalFx(t,b.x>W/2?1:-1);S.repSide=b.x>W/2?1:-1;snd('roar');snd('wh',1);hud();com('goal',sc&&sc.t===t?sc.name:S.tm[t].n,scl());
  const cp=sc&&sc.t===t?sc:S.P.filter(q=>q.t===t&&q.role==='FV')[0]||S.P.find(q=>q.t===t);
  S.cel={p:cp,type:celType(cp),t:0,at:0,arr:0,ang:0,tx:t?150:W-150,ty:cp.y<H/2?H*.3:H*.7};S.pt=5.4;
  if(S.golden){S.endAfter=true;S.pt=4}}
@@ -1286,6 +1370,34 @@ function celebrate(dt,rdt){const c=S.cel;if(!c)return;c.t+=rdt;const P0=c.p;
 
 /* ---------- step ---------- */
 function readKeys(){if(jid!==null)return;let x=(K_.ArrowRight||K_.d?1:0)-(K_.ArrowLeft||K_.a?1:0),y=(K_.ArrowDown||K_.s?1:0)-(K_.ArrowUp||K_.w?1:0);const m=Math.hypot(x,y)||1;inp.jx=x/m;inp.jy=y/m}
+/* one human controller: t = team, I = its input, st = its control state (S for the local player, S.R2 for the online opponent) */
+function humanCtl(dt,rdt,t,I,st,L){const b=S.b;
+ st.swc-=dt;st.press=Math.max(0,st.press-dt);
+ if(!L&&(!b.o||b.o.t!==t)&&!(b.tg&&b.tg.t===t)&&st.swc<=0){const n=nearest(t,b.x,b.y,true);if(n!==st.ctrl&&dist(n,b)<dist(st.ctrl,b)-50){st.ctrl=n;st.swc=.6}}
+ const h=st.ctrl,own=b.o===h,jx=st.mjx,jy=st.mjy,jm=Math.hypot(jx,jy),hs=stf(h);
+ if(h.sl<=0&&h.sk<=0){const sp=(I.sp&&h.st>.2?SPR:RUN)*h.spd*hs*(own?.9:1);
+  if(!b.o&&b.tg===h){const ip=icpt(h),dx=ip.x-h.x,dy=ip.y-h.y,d=Math.hypot(dx,dy),as=SPR*.85*h.spd*hs*Math.min(1,d/30);h.tvx=(d>3?dx/d*as:0)+jx*sp*.3;h.tvy=(d>3?dy/d*as:0)+jy*sp*.3}
+  else{h.tvx=jx*sp;h.tvy=jy*sp}
+  /* PRES: while held (or for a few seconds after a tap) the controlled player sprints at the ball carrier on his own */
+  const prs=(st.press>0||I.prH)&&b.o&&b.o.t!==h.t&&b.o.role!=='KL';
+  if(prs&&!own){const o=b.o,dc=dist(h,o),ex=o.x+o.vx*.3,ey=o.y+o.vy*.3,gx=(h.t?W:0)-ex,gy=H/2-ey,gd=Math.hypot(gx,gy)||1,
+    gs=dc>60?8:22,tx=ex+gx/gd*gs,ty=ey+gy/gd*gs,dx=tx-h.x,dy=ty-h.y,d=Math.hypot(dx,dy)||1,os=Math.hypot(o.vx,o.vy);
+   /* close down at a sprint, check the run when near, then shuffle goal-side matching the carrier's pace */
+   let ps=dc>90?(h.st>.2?SPR:RUN)*h.spd*hs:dc>40?RUN*1.05*h.spd*hs:Math.min(RUN*.95*h.spd*hs,os+45);ps=Math.min(ps,d*7);
+   if(jm<.25){h.tvx=dx/d*ps;h.tvy=dy/d*ps}else{h.tvx=h.tvx*.6+dx/d*ps*.4;h.tvy=h.tvy*.6+dy/d*ps*.4}
+   if(dc<55)h.jk=1;h.st=Math.max(.15,h.st-dt*.012)}}
+ if(I.skE){if(own){if(h.skc<=0)skill(h,jx,jy)}else{st.press=3.5;msg('PRES','',.6);com('press',h.name)}}
+ if(I.plE&&own&&st.chg<0){const a_=Math.abs(jy)>.2?jy:(h.y<H/2?.75:-.75);wind(h,()=>finesse(h,a_));I.shD=false}
+ if(I.shD){if(own){st.chg=0;st.cht=I.sp?'c':'n'}else if(h.sl<=0)slide(h,jm>.2?jx:h.fx,jm>.2?jy:h.fy)}
+ if(st.chg>=0){if(!own)st.chg=-1;else{st.chg=Math.min(1,st.chg+rdt/.85);if(I.shU||!I.sh){const aim=Math.abs(jy)>.2?jy:(h.y<H/2?.75:-.75);
+   {const cg=st.chg,ch=st.cht==='c'||I.sp,jj=Math.abs(jy)>.2?jy:0;wind(h,()=>{if(ch)chip(h,jj);else if(cg<.2)finesse(h,aim);else shoot(h,cg,aim)})}st.chg=-1}}}
+ if(I.psE){const k=I.psE;
+  if(own)pass(h,jm>.2?{x:jx/jm,y:jy/jm}:{x:h.fx,y:h.fy},k);
+  else if(L){if(b.o&&b.o.t===t&&b.o.role!=='KL'){b.o.ask=1;b.o.ai=0}}
+  else{const n=nearest(t,b.x,b.y,true,h);if(n){st.ctrl=n;st.swc=1.2}}}
+}
+const inp2={jx:0,jy:0,sh:false,shD:false,shU:false,psE:null,sp:false,skE:false,plE:false,prH:false};
+function clearIn2(){inp2.shD=inp2.shU=inp2.skE=inp2.plE=false;inp2.psE=null}
 function clearIn(){inp.shD=inp.shU=inp.skE=inp.plE=false;inp.psE=null}
 function mapInput(){/* player camera: screen up = where the camera looks (forward or back) */
  if(!S.pcam)S.yawT=0;
@@ -1328,34 +1440,14 @@ function step(dt,rdt){
  if(m>=90){if(S.ko&&S.score[0]===S.score[1]){if(!S.golden){S.golden=true;msg('ALTIN GOL','İlk golü atan kazanır',2.2);snd('wh',2)}}else{endMatch();return}}
  if(m>=60&&S.aisub===0){S.aisub=1;aiSubs(1);if(S.lock||S.cm==='pl')aiSubs(0)}if(m>=75&&S.aisub===1){S.aisub=2;aiSubs(1);if(S.lock)aiSubs(0)}
  for(const p of S.P){p.cd=Math.max(0,p.cd-dt);p.skc=Math.max(0,p.skc-dt);const s=Math.hypot(p.vx,p.vy);p.st=clamp(p.st-gm*(p.role==='KL'?.001:s>RUN*1.15?.016:s>40?.0055:-.004),.15,1)}
- S.swc-=dt;S.press=Math.max(0,S.press-dt);
- if(!S.lock&&(!b.o||b.o.t===1)&&!(b.tg&&b.tg.t===0)&&S.swc<=0){const n=nearest(0,b.x,b.y,true);if(n!==S.ctrl&&dist(n,b)<dist(S.ctrl,b)-50){S.ctrl=n;S.swc=.6}}
- const h=S.ctrl,own=b.o===h,jx=S.mjx,jy=S.mjy,jm=Math.hypot(jx,jy),hs=stf(h);
- if(h.sl<=0&&h.sk<=0){const sp=(inp.sp&&h.st>.2?SPR:RUN)*h.spd*hs*(own?.9:1);
-  if(!b.o&&b.tg===h){const ip=icpt(h),dx=ip.x-h.x,dy=ip.y-h.y,d=Math.hypot(dx,dy),as=SPR*.85*h.spd*hs*Math.min(1,d/30);h.tvx=(d>3?dx/d*as:0)+jx*sp*.3;h.tvy=(d>3?dy/d*as:0)+jy*sp*.3}
-  else{h.tvx=jx*sp;h.tvy=jy*sp}
-  /* PRES: while held (or for a few seconds after a tap) the controlled player sprints at the ball carrier on his own */
-  const prs=(S.press>0||inp.prH)&&b.o&&b.o.t!==h.t&&b.o.role!=='KL';
-  if(prs&&!own){const o=b.o,dc=dist(h,o),ex=o.x+o.vx*.3,ey=o.y+o.vy*.3,gx=(h.t?W:0)-ex,gy=H/2-ey,gd=Math.hypot(gx,gy)||1,
-    gs=dc>60?8:22,tx=ex+gx/gd*gs,ty=ey+gy/gd*gs,dx=tx-h.x,dy=ty-h.y,d=Math.hypot(dx,dy)||1,os=Math.hypot(o.vx,o.vy);
-   /* close down at a sprint, check the run when near, then shuffle goal-side matching the carrier's pace */
-   let ps=dc>90?(h.st>.2?SPR:RUN)*h.spd*hs:dc>40?RUN*1.05*h.spd*hs:Math.min(RUN*.95*h.spd*hs,os+45);ps=Math.min(ps,d*7);
-   if(jm<.25){h.tvx=dx/d*ps;h.tvy=dy/d*ps}else{h.tvx=h.tvx*.6+dx/d*ps*.4;h.tvy=h.tvy*.6+dy/d*ps*.4}
-   if(dc<55)h.jk=1;h.st=Math.max(.15,h.st-dt*.012)}}
- if(inp.skE){if(own){if(h.skc<=0)skill(h,jx,jy)}else{S.press=3.5;msg('PRES','',.6);com('press',h.name)}}
- if(inp.plE&&own&&S.chg<0){const a_=Math.abs(jy)>.2?jy:(h.y<H/2?.75:-.75);wind(h,()=>finesse(h,a_));inp.shD=false}
- if(inp.shD){if(own){S.chg=0;S.cht=inp.sp?'c':'n'}else if(h.sl<=0)slide(h,jm>.2?jx:h.fx,jm>.2?jy:h.fy)}
- if(S.chg>=0){if(!own)S.chg=-1;else{S.chg=Math.min(1,S.chg+rdt/.85);if(inp.shU||!inp.sh){const aim=Math.abs(jy)>.2?jy:(h.y<H/2?.75:-.75);
-   {const cg=S.chg,ch=S.cht==='c'||inp.sp,jj=Math.abs(jy)>.2?jy:0;wind(h,()=>{if(ch)chip(h,jj);else if(cg<.2)finesse(h,aim);else shoot(h,cg,aim)})}S.chg=-1}}}
- if(inp.psE){const k=inp.psE;
-  if(own)pass(h,jm>.2?{x:jx/jm,y:jy/jm}:{x:h.fx,y:h.fy},k);
-  else if(S.lock){if(b.o&&b.o.t===0&&b.o.role!=='KL'){b.o.ask=1;b.o.ai=0}}
-  else{const n=nearest(0,b.x,b.y,true,h);if(n){S.ctrl=n;S.swc=1.2}}}
+ humanCtl(dt,rdt,0,inp,S,S.lock);
+ if(S.R2){S.R2.mjx=inp2.jx;S.R2.mjy=inp2.jy;humanCtl(dt,rdt,1,inp2,S.R2,null);clearIn2()}
  clearIn();
+ const h=S.ctrl;
  const ch=[null,null];for(let t=0;t<2;t++)if(!b.o||b.o.t!==t)ch[t]=nearest(t,b.x+b.vx*.25,b.y+b.vy*.25,true);
  S.ch2=b.o&&b.o.t===1&&(S.press>0||Math.random()<0)?nearest(0,b.x,b.y,true,S.ctrl,ch[0]):null;
- if(ch[0]===S.ctrl)ch[0]=null;
- for(const p of S.P)if(p!==S.ctrl)ai(p,dt,ch);
+ if(ch[0]===S.ctrl)ch[0]=null;if(S.R2&&ch[1]===S.R2.ctrl)ch[1]=null;
+ for(const p of S.P)if(p!==S.ctrl&&!(S.R2&&p===S.R2.ctrl))ai(p,dt,ch);
  for(const p of S.P){
   if(p.wind){p.vx*=1-6*dt;p.vy*=1-6*dt;p.wind.t-=dt;if(p.wind.t<=0){const w=p.wind;p.wind=null;if(b.o===p&&S.phase==='play')w.f()}}
   if(p.sl>0){p.sl-=dt;p.vx*=1-3*dt;p.vy*=1-3*dt}else if(p.sk>0){p.sk-=dt}else{const a=Math.min(1,8*dt);p.vx+=(p.tvx-p.vx)*a;p.vy+=(p.tvy-p.vy)*a}
@@ -1370,7 +1462,7 @@ function step(dt,rdt){
  if(b.o){const o=b.o;S.poss[o.t]+=dt;
   for(const p of S.P){if(p.t===o.t)continue;const d=dist(p,b);
    if(p.sl>0&&d<20){p.sl=0;if(Math.random()<(o.sk>0?.3:.7)){o.cd=.6;give(p);snd('kick',.5)}else if(dist(p,o)<24&&Math.random()<.7){foul(p,o);return}break}
-   if(o.sk<=0&&d<(p.role==='KL'?24:p.t===0&&(S.press>0||inp.prH)&&(p===h||p===S.ch2)?17:15)&&p.cd<=0&&o.role!=='KL'){const os_=Math.hypot(o.vx,o.vy),pz=p.t===0&&(S.press>0||inp.prH)&&(p===h||p===S.ch2)?(os_<RUN*.6?1.9:os_>RUN*1.1?.85:1.35):1,r=(p.role==='KL'?4:p.t?D.st:(p===h?2.4:1.5))*pz*(1+(p.ov-o.ov)*.02);if(Math.random()<r*dt){o.cd=.6;give(p);break}}}}
+   if(o.sk<=0&&d<(p.role==='KL'?24:p.t===0&&(S.press>0||inp.prH)&&(p===h||p===S.ch2)?17:15)&&p.cd<=0&&o.role!=='KL'){const os_=Math.hypot(o.vx,o.vy),pz=p.t===0&&(S.press>0||inp.prH)&&(p===h||p===S.ch2)?(os_<RUN*.6?1.9:os_>RUN*1.1?.85:1.35):1,r=(p.role==='KL'?4:p.t?(S.R2&&p===S.R2.ctrl?2.4:D.st):(p===h?2.4:1.5))*pz*(1+(p.ov-o.ov)*.02);if(Math.random()<r*dt){o.cd=.6;give(p);break}}}}
  else if(b.z<BAR+8&&!b.pen){
   let done=false;const fast=b.shot&&Math.hypot(b.vx,b.vy)>330;
   if(b.z>=13&&b.z<40)for(const p of S.P){if(p.cd>0||p.role==='KL'||(fast&&p.t===S.last))continue;if(dist(p,b)<16){const near=Math.hypot((p.t?0:W)-p.x,H/2-p.y)<300;if(p.t===S.last&&!(b.cross&&near))give(p);else header(p);done=true;break}}
@@ -1400,7 +1492,7 @@ function ballPhys(dt){
  if(S.phase==='goal'){b.cv=0;if(b.x>W+24){b.x=W+24;b.vx*=-.2}if(b.x<-24){b.x=-24;b.vx*=-.2}if(b.x>W||b.x<0){b.y=clamp(b.y,GT+3,GB-3);b.z=Math.min(b.z,BAR-4)}}
 }
 function endMatch(){
- if(S.over)return;S.over=true;snd('wh',3);com('end','',scl());const[a,c]=S.score,T=S.tm,ps=S.poss[0]+S.poss[1]||1,p0=Math.round(S.poss[0]/ps*100);
+ if(S.over)return;S.over=true;snd('wh',3);if(S.online==='host')netSend({t:'end',sc:S.score});com('end','',scl());const[a,c]=S.score,T=S.tm,ps=S.poss[0]+S.poss[1]||1,p0=Math.round(S.poss[0]/ps*100);
  $('#eT').textContent=a>c?'KAZANDIN!':a<c?'KAYBETTİN':'BERABERE';
  $('#eS').textContent=`${T[0].a} ${a} - ${c} ${T[1].a}`;
  $('#eSt').innerHTML=`<b>${S.shots[0]}</b><span>Şut</span><b>${S.shots[1]}</b><b>%${p0}</b><span>Topla oynama</span><b>%${100-p0}</b><b>${S.fouls[0]}</b><span>Faul</span><b>${S.fouls[1]}</b><b>${S.cards[0]}</b><span>Sarı kart</span><b>${S.cards[1]}</b>`;
@@ -1409,7 +1501,7 @@ function endMatch(){
  setTimeout(()=>show('#end',1),900);
 }
 function hud(){const e=$('#sc'),t=`${S.score[0]} - ${S.score[1]}`;if(e.textContent!==t&&S.t>0){try{e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}catch(err){}}e.textContent=t}
-function msg(t,s,d){const m=$('#msg');m.querySelector('b').textContent=t;m.querySelector('small').textContent=s;m.classList.add('on');clearTimeout(msgT);msgT=setTimeout(()=>m.classList.remove('on'),d*1000)}
+function msg(t,s,d){netEvent({k:'msg',a:[t,s,d]});const m=$('#msg');m.querySelector('b').textContent=t;m.querySelector('small').textContent=s;m.classList.add('on');clearTimeout(msgT);msgT=setTimeout(()=>m.classList.remove('on'),d*1000)}
 
 /* ---------- 3D ---------- */
 const GL=$('#gl');let R=null,SC,CAM,G3={};
@@ -1836,7 +1928,9 @@ function perf(dt){/* auto-lower graphics if the device can't keep up */
    $('#gfx').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.v===Math.max(0,set.gfx)));tip('Oyun akıcı olsun diye grafik otomatik düşürüldü',2.5)}}}
 function loop(ts){requestAnimationFrame(loop);const dt=Math.min(.05,(ts-lt)/1000||0);lt=ts;
  if(S&&S.rep&&S.rep.mode==='view'){acc+=dt;while(acc>=1/60&&S.rep){replayStep(1/60);acc-=1/60}}
+ else if(S&&S.online==='guest'){guestTick(performance.now())}
  else if(S&&!paused&&!S.over){acc+=dt;while(acc>=1/60){step(set.spd/60,1/60);acc-=1/60;if(!S||S.over)break}}
+ if(S&&S.online==='host')hostSnap(performance.now());
  if(ts-ld<14)return;perf((ts-ld)/1000);ld=ts;
  try{draw()}catch(e){console.error(e)}}
 requestAnimationFrame(loop);
